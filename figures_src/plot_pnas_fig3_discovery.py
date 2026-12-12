@@ -59,7 +59,8 @@ PAL = {
 def configure_style() -> None:
     mpl.rcParams.update({
         "font.family": "serif",
-        "font.serif": ["Times New Roman", "Times", "STIXGeneral", "DejaVu Serif"],
+        "font.serif": ["Times New Roman", "Nimbus Roman", "Liberation Serif", "Times", "STIXGeneral", "DejaVu Serif"],
+        "mathtext.fontset": "stix",
         "font.size": 8.0,
         "axes.titlesize": 8.4,
         "axes.titleweight": "bold",
@@ -142,7 +143,7 @@ def make_discovery_figure(rev_root: Path, out_pdf: Path, out_png: Path) -> None:
     )
 
     top_gs = GridSpecFromSubplotSpec(1, 2, subplot_spec=outer[0], width_ratios=[1.08, 1.0], wspace=0.29)
-    bot_gs = GridSpecFromSubplotSpec(1, 2, subplot_spec=outer[1], width_ratios=[1.44, 0.76], wspace=0.20)
+    bot_gs = GridSpecFromSubplotSpec(1, 2, subplot_spec=outer[1], width_ratios=[1.42, 0.78], wspace=0.20)
 
     ax_a = fig.add_subplot(top_gs[0, 0])
     ax_b = fig.add_subplot(top_gs[0, 1])
@@ -237,10 +238,10 @@ def make_discovery_figure(rev_root: Path, out_pdf: Path, out_png: Path) -> None:
     ax_a.tick_params(length=0)
     for sp in ax_a.spines.values():
         sp.set_visible(False)
-    add_panel_header(ax_a, "A", "Mechanistic phase map (960 pairs)", x=-0.27, y=1.06)
+    add_panel_header(ax_a, "A", "Mechanistic phase map", x=-0.27, y=1.06)
 
     # =========================================================================
-    # PANEL B: Linear Scaling of Certified Driver Gap (vs Thm. 3 benchmark)
+    # PANEL B: Linear Scaling of Driver Gap (vs Thm. 3 benchmark)
     # =========================================================================
     n_line = np.linspace(10, 126, 200)
     ax_b.plot(n_line, (n_line - 1.0) / 3.0, color=PAL["blue"], lw=1.05, ls="--", alpha=0.90, zorder=2)
@@ -290,8 +291,8 @@ def make_discovery_figure(rev_root: Path, out_pdf: Path, out_png: Path) -> None:
     ax_b.text(122, -7.2, "2 → 1", fontsize=7.0, color=PAL["red_dark"], fontweight="bold", ha="right")
 
     leg_b = [
-        Line2D([0], [0], color=PAL["ink"], lw=2.0, marker="o", ms=3.3, label="Primary (n ≤ 100)"),
-        Line2D([0], [0], color=PAL["ink"], lw=1.1, marker="s", ms=3.3, mfc="white", mec=PAL["ink"], mew=0.85, label="Replication (n ≤ 120)"),
+        Line2D([0], [0], color=PAL["ink"], lw=2.0, marker="o", ms=3.3, label="Primary ($n \\leq 100$)"),
+        Line2D([0], [0], color=PAL["ink"], lw=1.1, marker="s", ms=3.3, mfc="white", mec=PAL["ink"], mew=0.85, label="Replication ($n \\leq 120$)"),
         Line2D([0], [0], color=PAL["slate"], lw=1.0, ls="--", label="Thm. 3 benchmark"),
     ]
     ax_b.legend(handles=leg_b, loc="upper left", bbox_to_anchor=(0.01, 0.99), handlelength=1.4, fontsize=6.2, labelspacing=0.3)
@@ -304,7 +305,7 @@ def make_discovery_figure(rev_root: Path, out_pdf: Path, out_png: Path) -> None:
     ax_b.set_ylabel(r"Driver difference $\Delta$ (nodes)")
     for sp in ("top", "right"):
         ax_b.spines[sp].set_visible(False)
-    add_panel_header(ax_b, "B", "Linear scaling of certified driver gap", x=-0.18, y=1.06)
+    add_panel_header(ax_b, "B", "Linear scaling of driver gap", x=-0.18, y=1.06)
 
     # =========================================================================
     # PANEL C: 100% Mechanistic Partition (zero new manuscript parameters)
@@ -372,10 +373,10 @@ def make_discovery_figure(rev_root: Path, out_pdf: Path, out_png: Path) -> None:
     ax_c.set_ylabel("Averaged incidence-bound margin (pp)")
     for sp in ("top", "right"):
         ax_c.spines[sp].set_visible(False)
-    add_panel_header(ax_c, "C", "Complete mechanistic partition (960 pairs)", x=-0.18, y=1.06)
+    add_panel_header(ax_c, "C", "Complete mechanistic partition", x=-0.18, y=1.06)
 
     # =========================================================================
-    # PANEL D: 100% Certified Composition & Coverage by Structural Regime
+    # PANEL D: Classification Coverage by Structural Regime
     # =========================================================================
     regimes_d = [
         ("0 1",   "1 → 2"),
@@ -408,13 +409,13 @@ def make_discovery_figure(rev_root: Path, out_pdf: Path, out_png: Path) -> None:
                 ax_d.barh(y, val, left=left, height=0.58, color=col, edgecolor="white", lw=0.45, zorder=3)
                 left += val
 
-        ax_d.text(103.0, y, f"{p_res:.0f}%", va="center", ha="left", fontsize=6.4,
+        ax_d.text(103.5, y, f"{p_res:.0f}%", va="center", ha="left", fontsize=6.4,
                   color=PAL["ink"], fontweight="semibold")
 
-    ax_d.text(103.0, 5.58, "Cert.", va="bottom", ha="left", fontsize=6.1, color=PAL["slate"], fontweight="semibold")
+    ax_d.text(103.5, 5.58, "Resolved", va="bottom", ha="left", fontsize=5.9, color=PAL["slate"], fontweight="semibold")
     ax_d.set_yticks(ys_d)
     ax_d.set_yticklabels([x[1] for x in regimes_d], fontsize=6.9, fontweight="semibold")
-    ax_d.set_xlim(0, 121)
+    ax_d.set_xlim(0, 134)
     ax_d.set_xticks([0, 50, 100])
     ax_d.set_xticklabels(["0", "50", "100"])
     ax_d.set_ylim(-0.65, len(regimes_d) - 0.02)
@@ -432,7 +433,7 @@ def make_discovery_figure(rev_root: Path, out_pdf: Path, out_png: Path) -> None:
     )
     for sp in ("top", "right"):
         ax_d.spines[sp].set_visible(False)
-    add_panel_header(ax_d, "D", "Certified coverage", x=-0.26, y=1.06)
+    add_panel_header(ax_d, "D", "Classification coverage", x=-0.26, y=1.06)
 
     out_pdf.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_pdf, format="pdf")

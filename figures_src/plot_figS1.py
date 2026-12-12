@@ -18,7 +18,7 @@ FIGS.mkdir(parents=True, exist_ok=True)
 
 mpl.rcParams.update({
     'font.family': 'serif',
-    'font.serif': ['Times New Roman', 'Times', 'STIXGeneral', 'DejaVu Serif'],
+    'font.serif': ['Times New Roman', 'Nimbus Roman', 'Liberation Serif', 'Times', 'STIXGeneral', 'DejaVu Serif'],
     'mathtext.fontset': 'stix',
     'font.size': 9,
     'axes.spines.top': False,
@@ -86,5 +86,6 @@ for k, (ax, title) in enumerate(zip(axs, titles)):
 
 out_pdf = FIGS / 'figS1_constructions.pdf'
 fig.savefig(out_pdf, bbox_inches='tight')
+fig.savefig(FIGS / 'figS1_constructions.png', dpi=220, bbox_inches='tight')
 plt.close(fig)
 print(f'Saved {out_pdf}')

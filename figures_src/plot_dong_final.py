@@ -30,7 +30,7 @@ sizes = sorted({int(r['n']) for r in rows})
 
 plt.rcParams.update({
     'font.family': 'serif',
-    'font.serif': ['Times New Roman', 'Times', 'STIXGeneral', 'DejaVu Serif'],
+    'font.serif': ['Times New Roman', 'Nimbus Roman', 'Liberation Serif', 'Times', 'STIXGeneral', 'DejaVu Serif'],
     'mathtext.fontset': 'stix',
     'font.size': 7.8,
     'text.color': '#1B4965',
@@ -53,9 +53,9 @@ for r in rows:
                            'rank_unresolved', 'deadline_exceeded')
 
 titles = [
-    'A   Full dimension certified',
-    'B   Dimension bounds (replayed)',
-    'C   Capped wall time'
+    'A   Full-dimension success',
+    'B   Reachable dimension',
+    'C   Runtime'
 ]
 for a, title in zip(axs, titles):
     a.set_title(title, loc='left', fontsize=8.8, weight='bold', color='#1B4965', pad=9)
@@ -104,15 +104,15 @@ for j, (m, color, marker) in enumerate(zip(methods, colors, markers)):
 
 axs[0].set(ylim=(-0.5, 10.65), yticks=[0, 2, 4, 6, 8, 10], ylabel='Tasks out of 10')
 axs[1].set(ylim=(70, 102.5), yticks=[70, 80, 90, 100], ylabel='Mean terminal dimension (%)')
-axs[2].set(ylim=(-0.9, 31.6), yticks=[0, 10, 20, 30], ylabel='Mean capped time (s)')
+axs[2].set(ylim=(-0.9, 31.6), yticks=[0, 10, 20, 30], ylabel='Mean runtime (s)')
 
-axs[1].text(0.03, 0.06, 'Labels show k/10 replayed\n(unlabeled = 10/10); faded < 5/10',
+axs[1].text(0.03, 0.06, 'Labels show k/10 completed\n(unlabeled = 10/10); faded < 5/10',
             transform=axs[1].transAxes, fontsize=6.3, color='#5B6B73', va='bottom', ha='left')
 
 fig.legend(*axs[0].get_legend_handles_labels(), loc='lower center', bbox_to_anchor=(0.51, 0.095),
            frameon=False, ncol=3, handlelength=1.6, columnspacing=1.6, fontsize=8.0)
 fig.text(0.51, 0.022,
-         'Two budgets per size  ·  Panel B averages only tasks returning a replayed rank record  ·  shared-load wall time, 30 s cap',
+         'Two budgets per size  ·  Panel B averages runs completing within 30 s  ·  Panel C counts timeouts at 30 s',
          ha='center', color='#5B6B73', fontsize=6.9)
 
 fig.savefig(OUT_DIR / 'fig2_dong.pdf')
