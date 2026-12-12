@@ -1,0 +1,547 @@
+{
+  "case_id": "ep_threads-ask-ubuntu_n20_q1_uniform_partition",
+  "case_sha256": "a1ab1c260b68e62236dce850b0e6f7f2f74ac2a03cc00334896618576a4193cd",
+  "case_metadata_sha256": "31da8a30a3fcf13c7172050e151d8ffa2b4f68de334266bb3ea6f06664b5309c",
+  "metric": "thac_forward",
+  "replicate": 0,
+  "scope": "point",
+  "drivers": [
+    1,
+    4,
+    5,
+    6,
+    10,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    19
+  ],
+  "rank_record": {
+    "lower": 20,
+    "upper": 20,
+    "drivers": [
+      1,
+      4,
+      5,
+      6,
+      10,
+      12,
+      13,
+      14,
+      16,
+      17,
+      18,
+      19
+    ],
+    "proofs": [
+      {
+        "case": {
+          "n": 20,
+          "node_ids": [
+            13217,
+            13561,
+            20494,
+            21293,
+            23443,
+            42058,
+            53173,
+            57291,
+            57976,
+            58137,
+            58196,
+            58214,
+            58264,
+            58541,
+            58614,
+            58959,
+            58960,
+            58962,
+            58992,
+            59046
+          ],
+          "snapshots": [
+            [
+              {
+                "tail": [
+                  1
+                ],
+                "head": [
+                  8
+                ],
+                "parameter": "event_15181",
+                "gain": "1026226063/1275230226",
+                "raw_event_id": 15181,
+                "timestamp": "106343493203",
+                "gain_factor": "1026226063/1275230226",
+                "free": true
+              },
+              {
+                "tail": [
+                  10
+                ],
+                "head": [
+                  2
+                ],
+                "parameter": "event_174689",
+                "gain": "1026226063/1275230226",
+                "raw_event_id": 174689,
+                "timestamp": "106553650533",
+                "gain_factor": "1026226063/1275230226",
+                "free": true
+              },
+              {
+                "tail": [
+                  12
+                ],
+                "head": [
+                  7,
+                  9
+                ],
+                "parameter": "event_143177",
+                "gain": "1026226063/1275230226",
+                "raw_event_id": 143177,
+                "timestamp": "106622409196",
+                "gain_factor": "1026226063/1275230226",
+                "free": true
+              },
+              {
+                "tail": [
+                  1,
+                  5
+                ],
+                "head": [
+                  2,
+                  7
+                ],
+                "parameter": "event_84967",
+                "gain": "1026226063/1275230226",
+                "raw_event_id": 84967,
+                "timestamp": "106653522646",
+                "gain_factor": "1026226063/1275230226",
+                "free": true
+              }
+            ],
+            [
+              {
+                "tail": [
+                  1
+                ],
+                "head": [
+                  11
+                ],
+                "parameter": "event_45167",
+                "gain": "1026226063/1006349640",
+                "raw_event_id": 45167,
+                "timestamp": "106671078873",
+                "gain_factor": "1026226063/1006349640",
+                "free": true
+              },
+              {
+                "tail": [
+                  13
+                ],
+                "head": [
+                  2
+                ],
+                "parameter": "event_187040",
+                "gain": "1026226063/1006349640",
+                "raw_event_id": 187040,
+                "timestamp": "106842009763",
+                "gain_factor": "1026226063/1006349640",
+                "free": true
+              },
+              {
+                "tail": [
+                  14
+                ],
+                "head": [
+                  1
+                ],
+                "parameter": "event_63187",
+                "gain": "1026226063/1006349640",
+                "raw_event_id": 63187,
+                "timestamp": "106907983496",
+                "gain_factor": "1026226063/1006349640",
+                "free": true
+              }
+            ],
+            [
+              {
+                "tail": [
+                  1
+                ],
+                "head": [
+                  4
+                ],
+                "parameter": "event_188777",
+                "gain": "1026226063/1476025974",
+                "raw_event_id": 188777,
+                "timestamp": "106919792843",
+                "gain_factor": "1026226063/1476025974",
+                "free": true
+              },
+              {
+                "tail": [
+                  6
+                ],
+                "head": [
+                  1
+                ],
+                "parameter": "event_69203",
+                "gain": "1026226063/1476025974",
+                "raw_event_id": 69203,
+                "timestamp": "107175033753",
+                "gain_factor": "1026226063/1476025974",
+                "free": true
+              },
+              {
+                "tail": [
+                  1
+                ],
+                "head": [
+                  3
+                ],
+                "parameter": "event_64968",
+                "gain": "1026226063/1476025974",
+                "raw_event_id": 64968,
+                "timestamp": "107177769710",
+                "gain_factor": "1026226063/1476025974",
+                "free": true
+              },
+              {
+                "tail": [
+                  1
+                ],
+                "head": [
+                  16
+                ],
+                "parameter": "event_37350",
+                "gain": "1026226063/1476025974",
+                "raw_event_id": 37350,
+                "timestamp": "107281842070",
+                "gain_factor": "1026226063/1476025974",
+                "free": true
+              }
+            ],
+            [
+              {
+                "tail": [
+                  1,
+                  17
+                ],
+                "head": [
+                  15
+                ],
+                "parameter": "event_117732",
+                "gain": "1026226063/347298412",
+                "raw_event_id": 117732,
+                "timestamp": "107283947256",
+                "gain_factor": "1026226063/347298412",
+                "free": true
+              },
+              {
+                "tail": [
+                  18
+                ],
+                "head": [
+                  2
+                ],
+                "parameter": "event_183184",
+                "gain": "1026226063/347298412",
+                "raw_event_id": 183184,
+                "timestamp": "107316267396",
+                "gain_factor": "1026226063/347298412",
+                "free": true
+              },
+              {
+                "tail": [
+                  1
+                ],
+                "head": [
+                  0
+                ],
+                "parameter": "event_73079",
+                "gain": "1026226063/347298412",
+                "raw_event_id": 73079,
+                "timestamp": "107366568963",
+                "gain_factor": "1026226063/347298412",
+                "free": true
+              },
+              {
+                "tail": [
+                  19
+                ],
+                "head": [
+                  1
+                ],
+                "parameter": "event_177901",
+                "gain": "1026226063/347298412",
+                "raw_event_id": 177901,
+                "timestamp": "107369719266",
+                "gain_factor": "1026226063/347298412",
+                "free": true
+              }
+            ]
+          ],
+          "durations": [
+            "1275230226/1026226063",
+            "1006349640/1026226063",
+            "1476025974/1026226063",
+            "347298412/1026226063"
+          ],
+          "drivers": [
+            1,
+            4,
+            5,
+            6,
+            10,
+            12,
+            13,
+            14,
+            16,
+            17,
+            18,
+            19
+          ],
+          "metadata": {
+            "occurrence_parameter_scale": "inverse_dwell",
+            "source": "empirical",
+            "dataset": "ep_threads-ask-ubuntu_n20_q1_uniform_partition",
+            "provenance": {
+              "path": "/home/qiyimeng/workspace/Switching_Hypergraph_V17/dataset/threads-ask-ubuntu.tar.gz",
+              "sha256": "5cc8caf81c330c25f8815be78208c4a313077226be2f68c170a05e7178779b1f",
+              "selection": "archive_precedence",
+              "streams": {
+                "nverts.txt": "threads-ask-ubuntu/threads-ask-ubuntu-nverts.txt",
+                "simplices.txt": "threads-ask-ubuntu/threads-ask-ubuntu-simplices.txt",
+                "times.txt": "threads-ask-ubuntu/threads-ask-ubuntu-times.txt"
+              },
+              "dataset": "threads-ask-ubuntu",
+              "source_family": "threads-ask-ubuntu"
+            },
+            "audit": {
+              "interaction_nodes": 20,
+              "isolated_state_nodes": 0,
+              "interaction_retention": 1.0,
+              "raw_events": 15,
+              "raw_nodes": 20,
+              "state_nodes": 20,
+              "induced_core_k": null,
+              "induced_core_policy": "explicit_node_induced_complete_interactions",
+              "interaction_occurrences": 15,
+              "dropped_outside_core_events": 0,
+              "noninteraction_observation_ids": [],
+              "group_size_histogram": {
+                "2": 12,
+                "3": 2,
+                "4": 1
+              },
+              "all_nodes_preserved": false,
+              "all_observations_preserved": false,
+              "duplicates_preserved": true,
+              "core_members_retained_even_if_isolated": true,
+              "time_ties_split": false
+            },
+            "source_family": "threads-ask-ubuntu",
+            "model_node_labels": [
+              "13217",
+              "13561",
+              "20494",
+              "21293",
+              "23443",
+              "42058",
+              "53173",
+              "57291",
+              "57976",
+              "58137",
+              "58196",
+              "58214",
+              "58264",
+              "58541",
+              "58614",
+              "58959",
+              "58960",
+              "58962",
+              "58992",
+              "59046"
+            ],
+            "node_label_semantics": "source_event_node_ids",
+            "window_event_ids": [
+              [
+                15181,
+                174689,
+                143177,
+                84967
+              ],
+              [
+                45167,
+                187040,
+                63187
+              ],
+              [
+                188777,
+                69203,
+                64968,
+                37350
+              ],
+              [
+                117732,
+                183184,
+                73079,
+                177901
+              ]
+            ],
+            "orientation_law": "uniform_partition",
+            "orientation_seed": 2874293407150948293,
+            "orientation_is_observed": false,
+            "role_persistence": "stable_within_group",
+            "parameter_family": "independent_occurrence_parameters; declared_positive_realization",
+            "binning": "event_count_physical",
+            "boundaries": [
+              "106343493203",
+              "213324601519/2",
+              "213827776339/2",
+              "107282894663",
+              "107369719266"
+            ],
+            "exposure": "integrated_occurrence_one",
+            "event_count_basis": "retained_complete_interactions",
+            "noninteraction_policy": "retain_observations",
+            "window_semantics": "all_assigned_interactions_active_for_entire_model_window",
+            "total_duration": "4"
+          },
+          "schema": "paper_e1_e6_full_state_v2"
+        },
+        "record": {
+          "case_sha256": "9f375c06cf3a0caaa16e5defff05e9d83e589523c17679713a2c9d52ed6639f3",
+          "n": 20,
+          "drivers": [
+            1,
+            4,
+            5,
+            6,
+            10,
+            12,
+            13,
+            14,
+            16,
+            17,
+            18,
+            19
+          ],
+          "rho_lower": 20,
+          "rho_upper": 20,
+          "necessary": {
+            "rho_upper": 20,
+            "activation": [
+              [
+                1,
+                2,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                12,
+                13,
+                14,
+                16,
+                17,
+                18,
+                19
+              ],
+              [
+                1,
+                2,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                16,
+                17,
+                18,
+                19
+              ],
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                16,
+                17,
+                18,
+                19
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ]
+            ],
+            "active_incidence_rank": 8,
+            "active_columns": 13,
+            "scope": "fixed_realization_all_admissible_controls"
+          },
+          "upper_proof_kind": "graph_screen",
+          "certificates": [
+            {
+              "kind": "actuated_flux_span",
+              "case_sha256": "9f375c06cf3a0caaa16e5defff05e9d83e589523c17679713a2c9d52ed6639f3",
+              "rank_lower": 20,
+              "dimension_exact": true,
+              "qualified_windows": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "failures": [],
+          "status": "certified_accessible"
+        }
+      }
+    ],
+    "scope": "point",
+    "upper_proof": "screen"
+  }
+}

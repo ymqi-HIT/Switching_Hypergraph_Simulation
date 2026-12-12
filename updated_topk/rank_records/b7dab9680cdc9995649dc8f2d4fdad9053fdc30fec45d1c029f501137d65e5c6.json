@@ -1,0 +1,595 @@
+{
+  "case_id": "ep_congress-bills_n20_q3_uniform_partition",
+  "case_sha256": "a0ea0f350739a078e159dcdac350d9cfc340d0277c5ae361aa5a7ee934bb84ee",
+  "case_metadata_sha256": "0062553f5ab350c5ec1b428220db665136f52a869740f6c6c1c707d35881b4b1",
+  "metric": "temporal_closeness",
+  "replicate": 0,
+  "scope": "point",
+  "drivers": [
+    1,
+    3,
+    4,
+    6,
+    7,
+    11,
+    13,
+    16,
+    17,
+    19
+  ],
+  "rank_record": {
+    "lower": 15,
+    "upper": 15,
+    "drivers": [
+      1,
+      3,
+      4,
+      6,
+      7,
+      11,
+      13,
+      16,
+      17,
+      19
+    ],
+    "proofs": [
+      {
+        "case": {
+          "n": 20,
+          "node_ids": [
+            84,
+            497,
+            562,
+            711,
+            717,
+            802,
+            1542,
+            1551,
+            1555,
+            1620,
+            1636,
+            1638,
+            1647,
+            1651,
+            1655,
+            1663,
+            1664,
+            1672,
+            1679,
+            1680
+          ],
+          "snapshots": [
+            [
+              {
+                "tail": [
+                  1,
+                  4,
+                  8,
+                  11,
+                  15,
+                  19
+                ],
+                "head": [
+                  6,
+                  7,
+                  12
+                ],
+                "parameter": "event_196965",
+                "gain": "11/10",
+                "raw_event_id": 196965,
+                "timestamp": "728438",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  12
+                ],
+                "head": [
+                  8
+                ],
+                "parameter": "event_196967",
+                "gain": "11/10",
+                "raw_event_id": 196967,
+                "timestamp": "728438",
+                "gain_factor": "11/10",
+                "free": true
+              }
+            ],
+            [
+              {
+                "tail": [
+                  3,
+                  6,
+                  16,
+                  17
+                ],
+                "head": [
+                  5,
+                  14,
+                  18
+                ],
+                "parameter": "event_197029",
+                "gain": "33/74",
+                "raw_event_id": 197029,
+                "timestamp": "728453",
+                "gain_factor": "33/74",
+                "free": true
+              },
+              {
+                "tail": [
+                  18
+                ],
+                "head": [
+                  5
+                ],
+                "parameter": "event_238674",
+                "gain": "33/74",
+                "raw_event_id": 238674,
+                "timestamp": "728463",
+                "gain_factor": "33/74",
+                "free": true
+              }
+            ],
+            [
+              {
+                "tail": [
+                  13
+                ],
+                "head": [
+                  9,
+                  18
+                ],
+                "parameter": "event_238694",
+                "gain": "11/6",
+                "raw_event_id": 238694,
+                "timestamp": "728465",
+                "gain_factor": "11/6",
+                "free": true
+              },
+              {
+                "tail": [
+                  4,
+                  6,
+                  7,
+                  8,
+                  11,
+                  19
+                ],
+                "head": [
+                  1,
+                  2,
+                  12,
+                  15
+                ],
+                "parameter": "event_197072",
+                "gain": "11/6",
+                "raw_event_id": 197072,
+                "timestamp": "728466",
+                "gain_factor": "11/6",
+                "free": true
+              },
+              {
+                "tail": [
+                  1,
+                  9
+                ],
+                "head": [
+                  10
+                ],
+                "parameter": "event_238717",
+                "gain": "11/6",
+                "raw_event_id": 238717,
+                "timestamp": "728466",
+                "gain_factor": "11/6",
+                "free": true
+              }
+            ],
+            [
+              {
+                "tail": [
+                  13
+                ],
+                "head": [
+                  0
+                ],
+                "parameter": "event_238730",
+                "gain": "33/10",
+                "raw_event_id": 238730,
+                "timestamp": "728471",
+                "gain_factor": "33/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  13
+                ],
+                "head": [
+                  0
+                ],
+                "parameter": "event_238731",
+                "gain": "33/10",
+                "raw_event_id": 238731,
+                "timestamp": "728471",
+                "gain_factor": "33/10",
+                "free": true
+              }
+            ]
+          ],
+          "durations": [
+            "10/11",
+            "74/33",
+            "6/11",
+            "10/33"
+          ],
+          "drivers": [
+            1,
+            3,
+            4,
+            6,
+            7,
+            11,
+            13,
+            16,
+            17,
+            19
+          ],
+          "metadata": {
+            "occurrence_parameter_scale": "inverse_dwell",
+            "source": "empirical",
+            "dataset": "ep_congress-bills_n20_q3_uniform_partition",
+            "provenance": {
+              "path": "/home/qiyimeng/workspace/Switching_Hypergraph_V17/dataset/congress-bills.tar.gz",
+              "sha256": "e5a43bcc2815f86c96e8f6e64802bdcb19adcfd630106aba91b282eb746049cf",
+              "selection": "archive_precedence",
+              "streams": {
+                "nverts.txt": "congress-bills/congress-bills-nverts.txt",
+                "simplices.txt": "congress-bills/congress-bills-simplices.txt",
+                "times.txt": "congress-bills/congress-bills-times.txt"
+              },
+              "dataset": "congress-bills",
+              "source_family": "congress-bills"
+            },
+            "audit": {
+              "interaction_nodes": 20,
+              "isolated_state_nodes": 0,
+              "interaction_retention": 1.0,
+              "raw_events": 9,
+              "raw_nodes": 20,
+              "state_nodes": 20,
+              "induced_core_k": null,
+              "induced_core_policy": "explicit_node_induced_complete_interactions",
+              "interaction_occurrences": 9,
+              "dropped_outside_core_events": 0,
+              "noninteraction_observation_ids": [],
+              "group_size_histogram": {
+                "9": 1,
+                "2": 4,
+                "7": 1,
+                "3": 2,
+                "10": 1
+              },
+              "all_nodes_preserved": false,
+              "all_observations_preserved": false,
+              "duplicates_preserved": true,
+              "core_members_retained_even_if_isolated": true,
+              "time_ties_split": false
+            },
+            "source_family": "congress-bills",
+            "model_node_labels": [
+              "84",
+              "497",
+              "562",
+              "711",
+              "717",
+              "802",
+              "1542",
+              "1551",
+              "1555",
+              "1620",
+              "1636",
+              "1638",
+              "1647",
+              "1651",
+              "1655",
+              "1663",
+              "1664",
+              "1672",
+              "1679",
+              "1680"
+            ],
+            "node_label_semantics": "source_event_node_ids",
+            "window_event_ids": [
+              [
+                196965,
+                196967
+              ],
+              [
+                197029,
+                238674
+              ],
+              [
+                238694,
+                197072,
+                238717
+              ],
+              [
+                238730,
+                238731
+              ]
+            ],
+            "orientation_law": "uniform_partition",
+            "orientation_seed": 13294079034981377027,
+            "orientation_is_observed": false,
+            "role_persistence": "stable_within_group",
+            "parameter_family": "independent_occurrence_parameters; declared_positive_realization",
+            "binning": "event_count_physical",
+            "boundaries": [
+              "728438",
+              "1456891/2",
+              "728464",
+              "1456937/2",
+              "728471"
+            ],
+            "exposure": "integrated_occurrence_one",
+            "event_count_basis": "retained_complete_interactions",
+            "noninteraction_policy": "retain_observations",
+            "window_semantics": "all_assigned_interactions_active_for_entire_model_window",
+            "total_duration": "4"
+          },
+          "schema": "paper_e1_e6_full_state_v2"
+        },
+        "record": {
+          "case_sha256": "e5a37369fcf389ebff99c0318a70ebddc18ee2f33e782c2a1d99c13c71604bd6",
+          "n": 20,
+          "drivers": [
+            1,
+            3,
+            4,
+            6,
+            7,
+            11,
+            13,
+            16,
+            17,
+            19
+          ],
+          "rho_lower": 15,
+          "rho_upper": 15,
+          "necessary": {
+            "rho_upper": 15,
+            "activation": [
+              [
+                1,
+                3,
+                4,
+                6,
+                7,
+                11,
+                13,
+                16,
+                17,
+                19
+              ],
+              [
+                1,
+                3,
+                4,
+                5,
+                6,
+                7,
+                11,
+                13,
+                14,
+                16,
+                17,
+                18,
+                19
+              ],
+              [
+                1,
+                3,
+                4,
+                5,
+                6,
+                7,
+                9,
+                10,
+                11,
+                13,
+                14,
+                16,
+                17,
+                18,
+                19
+              ],
+              [
+                0,
+                1,
+                3,
+                4,
+                5,
+                6,
+                7,
+                9,
+                10,
+                11,
+                13,
+                14,
+                16,
+                17,
+                18,
+                19
+              ]
+            ],
+            "active_incidence_rank": 5,
+            "active_columns": 5,
+            "scope": "fixed_realization_all_admissible_controls"
+          },
+          "upper_proof_kind": "graph_screen",
+          "certificates": [
+            {
+              "kind": "feedback_amplitude_jet",
+              "case_sha256": "e5a37369fcf389ebff99c0318a70ebddc18ee2f33e782c2a1d99c13c71604bd6",
+              "rank_lower": 15,
+              "scope": "fixed_duration_dimension_lower_bound",
+              "rank_strategy": "row_precision",
+              "pivot_rows": [
+                0,
+                1,
+                3,
+                4,
+                6,
+                7,
+                9,
+                11,
+                13,
+                16,
+                17,
+                19,
+                10,
+                18,
+                5
+              ],
+              "pivot_columns": [
+                6,
+                0,
+                1,
+                2,
+                3,
+                4,
+                26,
+                5,
+                36,
+                7,
+                8,
+                9,
+                20,
+                11,
+                13
+              ],
+              "reduced_jet": {
+                "kind": "fixed_amplitude_jet",
+                "case_sha256": "4960f6149343819cab053f233c8154865e075d23d9ec7c44ad9d0c1a693270c8",
+                "rank_lower": 15,
+                "prime": 65521,
+                "order": 8,
+                "max_degree": 4096,
+                "witness": [
+                  [
+                    {
+                      "length": "10/11",
+                      "amplitudes": [
+                        "-2",
+                        "-1",
+                        "3/2",
+                        "1",
+                        "1",
+                        "3",
+                        "-1",
+                        "1",
+                        "3",
+                        "-2"
+                      ]
+                    }
+                  ],
+                  [
+                    {
+                      "length": "74/33",
+                      "amplitudes": [
+                        "3",
+                        "-2",
+                        "-1/2",
+                        "2/3",
+                        "2",
+                        "1",
+                        "2",
+                        "-2",
+                        "-1",
+                        "2"
+                      ]
+                    }
+                  ],
+                  [
+                    {
+                      "length": "6/11",
+                      "amplitudes": [
+                        "-1",
+                        "-1/2",
+                        "1/3",
+                        "-1/3",
+                        "-1",
+                        "-3/2",
+                        "2/3",
+                        "1",
+                        "-1",
+                        "2/3"
+                      ]
+                    }
+                  ],
+                  [
+                    {
+                      "length": "10/33",
+                      "amplitudes": [
+                        "1",
+                        "-2",
+                        "-1",
+                        "-1",
+                        "-1",
+                        "1/2",
+                        "-1/2",
+                        "-1",
+                        "1/3",
+                        "-2"
+                      ]
+                    }
+                  ]
+                ],
+                "scope": "fixed_duration_dimension_lower_bound",
+                "rank_strategy": "row_precision",
+                "pivot_rows": [
+                  0,
+                  1,
+                  3,
+                  4,
+                  6,
+                  7,
+                  9,
+                  11,
+                  13,
+                  16,
+                  17,
+                  19,
+                  10,
+                  18,
+                  5
+                ],
+                "pivot_columns": [
+                  6,
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  26,
+                  5,
+                  36,
+                  7,
+                  8,
+                  9,
+                  20,
+                  11,
+                  13
+                ]
+              }
+            }
+          ],
+          "failures": [],
+          "status": "certified_inaccessible"
+        }
+      }
+    ],
+    "scope": "point",
+    "upper_proof": "screen"
+  }
+}

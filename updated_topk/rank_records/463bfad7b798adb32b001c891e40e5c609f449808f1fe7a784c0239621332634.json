@@ -1,0 +1,784 @@
+{
+  "case_id": "ep_threads-ask-ubuntu_n30_q1_uniform_partition",
+  "case_sha256": "5482285462d12763690030ef34a8ba488555377600afd7a720c92315d5707df6",
+  "case_metadata_sha256": "5f791099477b7b503f41da2b6d183f508728fe26e9d4f561a8b4327438d4a286",
+  "metric": "temporal_broadcast_ratio",
+  "replicate": 0,
+  "scope": "point",
+  "drivers": [
+    0,
+    1,
+    4,
+    5,
+    6,
+    8,
+    11,
+    13,
+    14,
+    15,
+    16,
+    18,
+    21,
+    22,
+    23,
+    24,
+    26,
+    28
+  ],
+  "rank_record": {
+    "lower": 28,
+    "upper": 28,
+    "drivers": [
+      0,
+      1,
+      4,
+      5,
+      6,
+      8,
+      11,
+      13,
+      14,
+      15,
+      16,
+      18,
+      21,
+      22,
+      23,
+      24,
+      26,
+      28
+    ],
+    "proofs": [
+      {
+        "case": {
+          "n": 30,
+          "node_ids": [
+            209,
+            1223,
+            1535,
+            4156,
+            4500,
+            18857,
+            54504,
+            57503,
+            60840,
+            65725,
+            66965,
+            68984,
+            70694,
+            74245,
+            75465,
+            76638,
+            76868,
+            77224,
+            78191,
+            78303,
+            78397,
+            78634,
+            78783,
+            78798,
+            78866,
+            78868,
+            78873,
+            78912,
+            78973,
+            79539
+          ],
+          "snapshots": [
+            [
+              {
+                "tail": [
+                  14,
+                  16
+                ],
+                "head": [
+                  17
+                ],
+                "parameter": "event_6214",
+                "gain": "1365560673/949940180",
+                "raw_event_id": 6214,
+                "timestamp": "124959332153",
+                "gain_factor": "1365560673/949940180",
+                "free": true
+              },
+              {
+                "tail": [
+                  13
+                ],
+                "head": [
+                  4
+                ],
+                "parameter": "event_114475",
+                "gain": "1365560673/949940180",
+                "raw_event_id": 114475,
+                "timestamp": "124989472380",
+                "gain_factor": "1365560673/949940180",
+                "free": true
+              },
+              {
+                "tail": [
+                  18
+                ],
+                "head": [
+                  17
+                ],
+                "parameter": "event_136002",
+                "gain": "1365560673/949940180",
+                "raw_event_id": 136002,
+                "timestamp": "124995971693",
+                "gain_factor": "1365560673/949940180",
+                "free": true
+              },
+              {
+                "tail": [
+                  17
+                ],
+                "head": [
+                  2,
+                  3
+                ],
+                "parameter": "event_145975",
+                "gain": "1365560673/949940180",
+                "raw_event_id": 145975,
+                "timestamp": "125071588130",
+                "gain_factor": "1365560673/949940180",
+                "free": true
+              },
+              {
+                "tail": [
+                  8,
+                  12,
+                  15
+                ],
+                "head": [
+                  19
+                ],
+                "parameter": "event_113060",
+                "gain": "1365560673/949940180",
+                "raw_event_id": 113060,
+                "timestamp": "125081032876",
+                "gain_factor": "1365560673/949940180",
+                "free": true
+              }
+            ],
+            [
+              {
+                "tail": [
+                  3
+                ],
+                "head": [
+                  16
+                ],
+                "parameter": "event_80164",
+                "gain": "1365560673/1091033440",
+                "raw_event_id": 80164,
+                "timestamp": "125312601520",
+                "gain_factor": "1365560673/1091033440",
+                "free": true
+              },
+              {
+                "tail": [
+                  4,
+                  21
+                ],
+                "head": [
+                  17
+                ],
+                "parameter": "event_108393",
+                "gain": "1365560673/1091033440",
+                "raw_event_id": 108393,
+                "timestamp": "125406553186",
+                "gain_factor": "1365560673/1091033440",
+                "free": true
+              },
+              {
+                "tail": [
+                  1,
+                  6
+                ],
+                "head": [
+                  12
+                ],
+                "parameter": "event_169141",
+                "gain": "1365560673/1091033440",
+                "raw_event_id": 169141,
+                "timestamp": "125433170980",
+                "gain_factor": "1365560673/1091033440",
+                "free": true
+              },
+              {
+                "tail": [
+                  17
+                ],
+                "head": [
+                  10
+                ],
+                "parameter": "event_76412",
+                "gain": "1365560673/1091033440",
+                "raw_event_id": 76412,
+                "timestamp": "125438615880",
+                "gain_factor": "1365560673/1091033440",
+                "free": true
+              }
+            ],
+            [
+              {
+                "tail": [
+                  12
+                ],
+                "head": [
+                  9
+                ],
+                "parameter": "event_66232",
+                "gain": "1365560673/626958526",
+                "raw_event_id": 66232,
+                "timestamp": "125500535236",
+                "gain_factor": "1365560673/626958526",
+                "free": true
+              },
+              {
+                "tail": [
+                  22
+                ],
+                "head": [
+                  1,
+                  8
+                ],
+                "parameter": "event_178214",
+                "gain": "1365560673/626958526",
+                "raw_event_id": 178214,
+                "timestamp": "125517518556",
+                "gain_factor": "1365560673/626958526",
+                "free": true
+              },
+              {
+                "tail": [
+                  23
+                ],
+                "head": [
+                  3
+                ],
+                "parameter": "event_131282",
+                "gain": "1365560673/626958526",
+                "raw_event_id": 131282,
+                "timestamp": "125532663250",
+                "gain_factor": "1365560673/626958526",
+                "free": true
+              },
+              {
+                "tail": [
+                  0
+                ],
+                "head": [
+                  17
+                ],
+                "parameter": "event_14871",
+                "gain": "1365560673/626958526",
+                "raw_event_id": 14871,
+                "timestamp": "125578908243",
+                "gain_factor": "1365560673/626958526",
+                "free": true
+              },
+              {
+                "tail": [
+                  24,
+                  26
+                ],
+                "head": [
+                  12,
+                  25
+                ],
+                "parameter": "event_142237",
+                "gain": "1365560673/626958526",
+                "raw_event_id": 142237,
+                "timestamp": "125597313073",
+                "gain_factor": "1365560673/626958526",
+                "free": true
+              }
+            ],
+            [
+              {
+                "tail": [
+                  4
+                ],
+                "head": [
+                  27
+                ],
+                "parameter": "event_1548",
+                "gain": "1365560673/2794310546",
+                "raw_event_id": 1548,
+                "timestamp": "125655317306",
+                "gain_factor": "1365560673/2794310546",
+                "free": true
+              },
+              {
+                "tail": [
+                  11
+                ],
+                "head": [
+                  17
+                ],
+                "parameter": "event_65135",
+                "gain": "1365560673/2794310546",
+                "raw_event_id": 65135,
+                "timestamp": "125665083916",
+                "gain_factor": "1365560673/2794310546",
+                "free": true
+              },
+              {
+                "tail": [
+                  5,
+                  17
+                ],
+                "head": [
+                  7,
+                  20
+                ],
+                "parameter": "event_151834",
+                "gain": "1365560673/2794310546",
+                "raw_event_id": 151834,
+                "timestamp": "125674077170",
+                "gain_factor": "1365560673/2794310546",
+                "free": true
+              },
+              {
+                "tail": [
+                  17,
+                  28
+                ],
+                "head": [
+                  12
+                ],
+                "parameter": "event_187235",
+                "gain": "1365560673/2794310546",
+                "raw_event_id": 187235,
+                "timestamp": "125710231293",
+                "gain_factor": "1365560673/2794310546",
+                "free": true
+              },
+              {
+                "tail": [
+                  13
+                ],
+                "head": [
+                  29
+                ],
+                "parameter": "event_175401",
+                "gain": "1365560673/2794310546",
+                "raw_event_id": 175401,
+                "timestamp": "126324892826",
+                "gain_factor": "1365560673/2794310546",
+                "free": true
+              }
+            ]
+          ],
+          "durations": [
+            "949940180/1365560673",
+            "1091033440/1365560673",
+            "626958526/1365560673",
+            "2794310546/1365560673"
+          ],
+          "drivers": [
+            0,
+            1,
+            4,
+            5,
+            6,
+            8,
+            11,
+            13,
+            14,
+            15,
+            16,
+            18,
+            21,
+            22,
+            23,
+            24,
+            26,
+            28
+          ],
+          "metadata": {
+            "occurrence_parameter_scale": "inverse_dwell",
+            "source": "empirical",
+            "dataset": "ep_threads-ask-ubuntu_n30_q1_uniform_partition",
+            "provenance": {
+              "path": "/home/qiyimeng/workspace/Switching_Hypergraph_V17/dataset/threads-ask-ubuntu.tar.gz",
+              "sha256": "5cc8caf81c330c25f8815be78208c4a313077226be2f68c170a05e7178779b1f",
+              "selection": "archive_precedence",
+              "streams": {
+                "nverts.txt": "threads-ask-ubuntu/threads-ask-ubuntu-nverts.txt",
+                "simplices.txt": "threads-ask-ubuntu/threads-ask-ubuntu-simplices.txt",
+                "times.txt": "threads-ask-ubuntu/threads-ask-ubuntu-times.txt"
+              },
+              "dataset": "threads-ask-ubuntu",
+              "source_family": "threads-ask-ubuntu"
+            },
+            "audit": {
+              "interaction_nodes": 30,
+              "isolated_state_nodes": 0,
+              "interaction_retention": 1.0,
+              "raw_events": 19,
+              "raw_nodes": 30,
+              "state_nodes": 30,
+              "induced_core_k": null,
+              "induced_core_policy": "explicit_node_induced_complete_interactions",
+              "interaction_occurrences": 19,
+              "dropped_outside_core_events": 0,
+              "noninteraction_observation_ids": [],
+              "group_size_histogram": {
+                "3": 6,
+                "2": 10,
+                "4": 3
+              },
+              "all_nodes_preserved": false,
+              "all_observations_preserved": false,
+              "duplicates_preserved": true,
+              "core_members_retained_even_if_isolated": true,
+              "time_ties_split": false
+            },
+            "source_family": "threads-ask-ubuntu",
+            "model_node_labels": [
+              "209",
+              "1223",
+              "1535",
+              "4156",
+              "4500",
+              "18857",
+              "54504",
+              "57503",
+              "60840",
+              "65725",
+              "66965",
+              "68984",
+              "70694",
+              "74245",
+              "75465",
+              "76638",
+              "76868",
+              "77224",
+              "78191",
+              "78303",
+              "78397",
+              "78634",
+              "78783",
+              "78798",
+              "78866",
+              "78868",
+              "78873",
+              "78912",
+              "78973",
+              "79539"
+            ],
+            "node_label_semantics": "source_event_node_ids",
+            "window_event_ids": [
+              [
+                6214,
+                114475,
+                136002,
+                145975,
+                113060
+              ],
+              [
+                80164,
+                108393,
+                169141,
+                76412
+              ],
+              [
+                66232,
+                178214,
+                131282,
+                14871,
+                142237
+              ],
+              [
+                1548,
+                65135,
+                151834,
+                187235,
+                175401
+              ]
+            ],
+            "orientation_law": "uniform_partition",
+            "orientation_seed": 16212383596368481302,
+            "orientation_is_observed": false,
+            "role_persistence": "stable_within_group",
+            "parameter_family": "independent_occurrence_parameters; declared_positive_realization",
+            "binning": "event_count_physical",
+            "boundaries": [
+              "124959332153",
+              "125196817198",
+              "125469575558",
+              "251252630379/2",
+              "126324892826"
+            ],
+            "exposure": "integrated_occurrence_one",
+            "event_count_basis": "retained_complete_interactions",
+            "noninteraction_policy": "retain_observations",
+            "window_semantics": "all_assigned_interactions_active_for_entire_model_window",
+            "total_duration": "4"
+          },
+          "schema": "paper_e1_e6_full_state_v2"
+        },
+        "record": {
+          "case_sha256": "65e058e77f51a02cb568dd40fe80cfee71c9b6e9977f059deb105afc1b20e849",
+          "n": 30,
+          "drivers": [
+            0,
+            1,
+            4,
+            5,
+            6,
+            8,
+            11,
+            13,
+            14,
+            15,
+            16,
+            18,
+            21,
+            22,
+            23,
+            24,
+            26,
+            28
+          ],
+          "rho_lower": 28,
+          "rho_upper": 28,
+          "necessary": {
+            "rho_upper": 28,
+            "activation": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                8,
+                11,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                21,
+                22,
+                23,
+                24,
+                26,
+                28
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                8,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                21,
+                22,
+                23,
+                24,
+                26,
+                28
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                28
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29
+              ]
+            ],
+            "active_incidence_rank": 10,
+            "active_columns": 18,
+            "scope": "fixed_realization_all_admissible_controls"
+          },
+          "upper_proof_kind": "graph_screen",
+          "certificates": [
+            {
+              "kind": "modular_dag_endpoint",
+              "case_sha256": "65e058e77f51a02cb568dd40fe80cfee71c9b6e9977f059deb105afc1b20e849",
+              "rank_lower": 28,
+              "prime": 65521,
+              "max_degree": 1024,
+              "witness": [
+                [
+                  {
+                    "length": "949940180/1365560673",
+                    "amplitudes": [
+                      "-2",
+                      "-1/3",
+                      "-1",
+                      "-1/3",
+                      "2",
+                      "-1",
+                      "1",
+                      "3",
+                      "2",
+                      "-1",
+                      "3",
+                      "-1/2",
+                      "3",
+                      "3/2",
+                      "-2/3",
+                      "1",
+                      "-3",
+                      "-2/3"
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "length": "1091033440/1365560673",
+                    "amplitudes": [
+                      "3/2",
+                      "1/3",
+                      "1/3",
+                      "1",
+                      "-1",
+                      "-1",
+                      "-2",
+                      "-3/2",
+                      "1/2",
+                      "3",
+                      "-2",
+                      "-1",
+                      "-1/3",
+                      "-3/2",
+                      "1/2",
+                      "-2/3",
+                      "-1/3",
+                      "-1/2"
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "length": "626958526/1365560673",
+                    "amplitudes": [
+                      "-1",
+                      "1/3",
+                      "3",
+                      "1/3",
+                      "-1",
+                      "1/2",
+                      "1",
+                      "1",
+                      "1/2",
+                      "3/2",
+                      "-1",
+                      "-1/3",
+                      "1/2",
+                      "2/3",
+                      "-2/3",
+                      "-1/3",
+                      "1/3",
+                      "1"
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "length": "2794310546/1365560673",
+                    "amplitudes": [
+                      "1",
+                      "1",
+                      "-3/2",
+                      "1",
+                      "1",
+                      "-2/3",
+                      "1/2",
+                      "-2/3",
+                      "3",
+                      "-2/3",
+                      "1",
+                      "1",
+                      "1",
+                      "-1/3",
+                      "1",
+                      "-3/2",
+                      "-1",
+                      "-2"
+                    ]
+                  }
+                ]
+              ],
+              "scope": "fixed_duration_dimension_lower_bound"
+            }
+          ],
+          "failures": [],
+          "status": "certified_inaccessible"
+        }
+      }
+    ],
+    "scope": "point",
+    "upper_proof": "screen"
+  }
+}

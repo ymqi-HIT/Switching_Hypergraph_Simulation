@@ -1,0 +1,283 @@
+{
+  "plan_sha256": "385f1d0b3f43242a975353030517ca9fba39b1cde930aa0638ee7929c401db68",
+  "task_id": "switching_n6_r0_b4_dong_snapshot_extension",
+  "status": "verified_full",
+  "native_rank": 23,
+  "native_target": 24,
+  "selection_seconds": 0.005724378000024899,
+  "selection_slice_overrun": false,
+  "drivers": [
+    0,
+    2,
+    3,
+    4
+  ],
+  "scoring_seconds": 0.0031843920000369508,
+  "rank_evidence": {
+    "lower": 6,
+    "upper": 6,
+    "drivers": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "proofs": [
+      {
+        "case": {
+          "n": 6,
+          "snapshots": [
+            [
+              {
+                "tail": [
+                  0
+                ],
+                "head": [
+                  2,
+                  4
+                ],
+                "parameter": "w_0_0",
+                "gain": "1",
+                "free": true
+              },
+              {
+                "tail": [
+                  2,
+                  4
+                ],
+                "head": [
+                  1
+                ],
+                "parameter": "w_0_1",
+                "gain": "3",
+                "free": true
+              },
+              {
+                "tail": [
+                  3
+                ],
+                "head": [
+                  5
+                ],
+                "parameter": "w_0_2",
+                "gain": "2",
+                "free": true
+              }
+            ],
+            [
+              {
+                "tail": [
+                  0
+                ],
+                "head": [
+                  2,
+                  4
+                ],
+                "parameter": "w_0_0",
+                "gain": "1",
+                "free": true
+              },
+              {
+                "tail": [
+                  2,
+                  3
+                ],
+                "head": [
+                  1
+                ],
+                "parameter": "w_1_1",
+                "gain": "3",
+                "free": true
+              },
+              {
+                "tail": [
+                  3
+                ],
+                "head": [
+                  5
+                ],
+                "parameter": "w_0_2",
+                "gain": "2",
+                "free": true
+              }
+            ],
+            [
+              {
+                "tail": [
+                  4
+                ],
+                "head": [
+                  3,
+                  5
+                ],
+                "parameter": "w_2_0",
+                "gain": "1",
+                "free": true
+              },
+              {
+                "tail": [
+                  2,
+                  3
+                ],
+                "head": [
+                  1
+                ],
+                "parameter": "w_1_1",
+                "gain": "3",
+                "free": true
+              },
+              {
+                "tail": [
+                  3
+                ],
+                "head": [
+                  5
+                ],
+                "parameter": "w_0_2",
+                "gain": "2",
+                "free": true
+              }
+            ],
+            [
+              {
+                "tail": [
+                  4
+                ],
+                "head": [
+                  3,
+                  5
+                ],
+                "parameter": "w_2_0",
+                "gain": "1",
+                "free": true
+              },
+              {
+                "tail": [
+                  0,
+                  4
+                ],
+                "head": [
+                  2
+                ],
+                "parameter": "w_3_1",
+                "gain": "3",
+                "free": true
+              },
+              {
+                "tail": [
+                  3
+                ],
+                "head": [
+                  5
+                ],
+                "parameter": "w_0_2",
+                "gain": "2",
+                "free": true
+              }
+            ]
+          ],
+          "durations": [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "drivers": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "metadata": {
+            "source": "synthetic",
+            "family": "factorial",
+            "seed": 14600238959672724705,
+            "tail_fraction_requested": "1/2",
+            "head_fraction_requested": "1/2",
+            "renewal_requested": "1/2",
+            "multi_tail_fraction_realized": "1/3",
+            "multi_head_fraction_realized": "1/3",
+            "renewal_slot_fraction_realized": "1/3"
+          },
+          "schema": "paper_e1_e6_full_state_v2"
+        },
+        "record": {
+          "case_sha256": "fc43f2666b4e35511e8ef86d7c1e92481662640742c636bb32f4faf05219cca8",
+          "n": 6,
+          "drivers": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "rho_lower": 6,
+          "rho_upper": 6,
+          "necessary": {
+            "rho_upper": 6,
+            "activation": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            ],
+            "active_incidence_rank": 2,
+            "active_columns": 12,
+            "scope": "fixed_realization_all_admissible_controls"
+          },
+          "upper_proof_kind": "graph_screen",
+          "certificates": [
+            {
+              "kind": "actuated_flux_span",
+              "case_sha256": "fc43f2666b4e35511e8ef86d7c1e92481662640742c636bb32f4faf05219cca8",
+              "rank_lower": 6,
+              "dimension_exact": true,
+              "qualified_windows": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "failures": [],
+          "status": "certified_accessible"
+        }
+      }
+    ],
+    "scope": "point",
+    "upper_proof": "screen"
+  },
+  "scoring_slice_overrun": false,
+  "replay_seconds": 0.0005183270000088669,
+  "completion_seconds": 0.6027163759999894,
+  "rank_lower": 6,
+  "rank_upper": 6
+}

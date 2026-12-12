@@ -1,0 +1,491 @@
+{
+  "case_id": "ep_email-Eu_n20_q0_event_single_tail",
+  "case_sha256": "292f18725d64f7f17be1334ea707352cd6119daa27d4b82826044463e70791f6",
+  "case_metadata_sha256": "490104bd3468f2e8839a9112471358857a8ae312e0b748ad7d581f987cbe88f8",
+  "metric": "net_exposure",
+  "replicate": 0,
+  "scope": "point",
+  "drivers": [
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    18
+  ],
+  "rank_record": {
+    "lower": 9,
+    "upper": 11,
+    "drivers": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      18
+    ],
+    "proofs": [
+      {
+        "case": {
+          "n": 20,
+          "node_ids": [
+            2,
+            18,
+            19,
+            22,
+            74,
+            75,
+            178,
+            216,
+            219,
+            220,
+            222,
+            223,
+            224,
+            225,
+            226,
+            227,
+            228,
+            229,
+            261,
+            315
+          ],
+          "snapshots": [
+            [
+              {
+                "tail": [
+                  2
+                ],
+                "head": [
+                  1
+                ],
+                "parameter": "event_12",
+                "gain": "55177/31140",
+                "raw_event_id": 12,
+                "timestamp": "1064042826",
+                "gain_factor": "55177/31140",
+                "free": true
+              },
+              {
+                "tail": [
+                  4
+                ],
+                "head": [
+                  5
+                ],
+                "parameter": "event_38",
+                "gain": "55177/31140",
+                "raw_event_id": 38,
+                "timestamp": "1064047018",
+                "gain_factor": "55177/31140",
+                "free": true
+              },
+              {
+                "tail": [
+                  11
+                ],
+                "head": [
+                  5
+                ],
+                "parameter": "event_211",
+                "gain": "55177/31140",
+                "raw_event_id": 211,
+                "timestamp": "1064058348",
+                "gain_factor": "55177/31140",
+                "free": true
+              }
+            ],
+            [
+              {
+                "tail": [
+                  8
+                ],
+                "head": [
+                  1
+                ],
+                "parameter": "event_214",
+                "gain": "55177/160952",
+                "raw_event_id": 214,
+                "timestamp": "1064058444",
+                "gain_factor": "55177/160952",
+                "free": true
+              },
+              {
+                "tail": [
+                  5
+                ],
+                "head": [
+                  11
+                ],
+                "parameter": "event_336",
+                "gain": "55177/160952",
+                "raw_event_id": 336,
+                "timestamp": "1064064143",
+                "gain_factor": "55177/160952",
+                "free": true
+              },
+              {
+                "tail": [
+                  7
+                ],
+                "head": [
+                  1
+                ],
+                "parameter": "event_681",
+                "gain": "55177/160952",
+                "raw_event_id": 681,
+                "timestamp": "1064135114",
+                "gain_factor": "55177/160952",
+                "free": true
+              }
+            ],
+            [
+              {
+                "tail": [
+                  1
+                ],
+                "head": [
+                  0,
+                  2,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17
+                ],
+                "parameter": "event_799",
+                "gain": "55177/15933",
+                "raw_event_id": 799,
+                "timestamp": "1064142630",
+                "gain_factor": "55177/15933",
+                "free": true
+              },
+              {
+                "tail": [
+                  4
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_840",
+                "gain": "55177/15933",
+                "raw_event_id": 840,
+                "timestamp": "1064144836",
+                "gain_factor": "55177/15933",
+                "free": true
+              },
+              {
+                "tail": [
+                  4
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_843",
+                "gain": "55177/15933",
+                "raw_event_id": 843,
+                "timestamp": "1064145061",
+                "gain_factor": "55177/15933",
+                "free": true
+              },
+              {
+                "tail": [
+                  3
+                ],
+                "head": [
+                  5
+                ],
+                "parameter": "event_857",
+                "gain": "55177/15933",
+                "raw_event_id": 857,
+                "timestamp": "1064146281",
+                "gain_factor": "55177/15933",
+                "free": true
+              }
+            ],
+            [
+              {
+                "tail": [
+                  18
+                ],
+                "head": [
+                  5
+                ],
+                "parameter": "event_877",
+                "gain": "55177/12683",
+                "raw_event_id": 877,
+                "timestamp": "1064147396",
+                "gain_factor": "55177/12683",
+                "free": true
+              },
+              {
+                "tail": [
+                  19
+                ],
+                "head": [
+                  1
+                ],
+                "parameter": "event_940",
+                "gain": "55177/12683",
+                "raw_event_id": 940,
+                "timestamp": "1064152943",
+                "gain_factor": "55177/12683",
+                "free": true
+              },
+              {
+                "tail": [
+                  1
+                ],
+                "head": [
+                  19
+                ],
+                "parameter": "event_941",
+                "gain": "55177/12683",
+                "raw_event_id": 941,
+                "timestamp": "1064153180",
+                "gain_factor": "55177/12683",
+                "free": true
+              }
+            ]
+          ],
+          "durations": [
+            "31140/55177",
+            "160952/55177",
+            "15933/55177",
+            "12683/55177"
+          ],
+          "drivers": [
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            18
+          ],
+          "metadata": {
+            "occurrence_parameter_scale": "inverse_dwell",
+            "source": "empirical",
+            "dataset": "ep_email-Eu_n20_q0_event_single_tail",
+            "provenance": {
+              "path": "/home/qiyimeng/workspace/Switching_Hypergraph_V17/dataset/email-Eu.tar.gz",
+              "sha256": "cf6632dfffd64739ed252ea8c0fbf29bf450fd3119bf9ac7358477ec832f0e17",
+              "selection": "archive_precedence",
+              "streams": {
+                "nverts.txt": "email-Eu/email-Eu-nverts.txt",
+                "simplices.txt": "email-Eu/email-Eu-simplices.txt",
+                "times.txt": "email-Eu/email-Eu-times.txt"
+              },
+              "dataset": "email-Eu",
+              "source_family": "email-Eu"
+            },
+            "audit": {
+              "interaction_nodes": 20,
+              "isolated_state_nodes": 0,
+              "interaction_retention": 1.0,
+              "raw_events": 13,
+              "raw_nodes": 20,
+              "state_nodes": 20,
+              "induced_core_k": null,
+              "induced_core_policy": "explicit_node_induced_complete_interactions",
+              "interaction_occurrences": 13,
+              "dropped_outside_core_events": 0,
+              "noninteraction_observation_ids": [],
+              "group_size_histogram": {
+                "2": 12,
+                "16": 1
+              },
+              "all_nodes_preserved": false,
+              "all_observations_preserved": false,
+              "duplicates_preserved": true,
+              "core_members_retained_even_if_isolated": true,
+              "time_ties_split": false
+            },
+            "source_family": "email-Eu",
+            "model_node_labels": [
+              "2",
+              "18",
+              "19",
+              "22",
+              "74",
+              "75",
+              "178",
+              "216",
+              "219",
+              "220",
+              "222",
+              "223",
+              "224",
+              "225",
+              "226",
+              "227",
+              "228",
+              "229",
+              "261",
+              "315"
+            ],
+            "node_label_semantics": "source_event_node_ids",
+            "window_event_ids": [
+              [
+                12,
+                38,
+                211
+              ],
+              [
+                214,
+                336,
+                681
+              ],
+              [
+                799,
+                840,
+                843,
+                857
+              ],
+              [
+                877,
+                940,
+                941
+              ]
+            ],
+            "orientation_law": "event_single_tail",
+            "orientation_seed": 13658575745570594076,
+            "orientation_is_observed": false,
+            "role_persistence": "event_varying",
+            "parameter_family": "independent_occurrence_parameters; declared_positive_realization",
+            "binning": "event_count_physical",
+            "boundaries": [
+              "1064042826",
+              "1064058396",
+              "1064138872",
+              "2128293677/2",
+              "1064153180"
+            ],
+            "exposure": "integrated_occurrence_one",
+            "event_count_basis": "retained_complete_interactions",
+            "noninteraction_policy": "retain_observations",
+            "window_semantics": "all_assigned_interactions_active_for_entire_model_window",
+            "total_duration": "4"
+          },
+          "schema": "paper_e1_e6_full_state_v2"
+        },
+        "record": {
+          "case_sha256": "61e0c4be663366dcdc469eca97b9aebca435511c21d0e7c02d894251ba7071fe",
+          "n": 20,
+          "drivers": [
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            18
+          ],
+          "rho_lower": 9,
+          "rho_upper": 11,
+          "necessary": {
+            "rho_upper": 11,
+            "activation": [
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                7,
+                8,
+                18
+              ],
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                7,
+                8,
+                11,
+                18
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ]
+            ],
+            "active_incidence_rank": 4,
+            "active_columns": 11,
+            "scope": "fixed_realization_all_admissible_controls"
+          },
+          "upper_proof_kind": "graph_screen",
+          "certificates": [
+            {
+              "kind": "switching_linear_space",
+              "case_sha256": "61e0c4be663366dcdc469eca97b9aebca435511c21d0e7c02d894251ba7071fe",
+              "rank_lower": 9,
+              "dimension_exact": false
+            }
+          ],
+          "failures": [],
+          "status": "certified_inaccessible",
+          "invariants": {
+            "rho_upper": 11,
+            "degree_searched": 1,
+            "linear_independent_constraints": 9,
+            "scope": "exact_common_linear_first_integrals_via_left_kernel_dimension"
+          }
+        }
+      }
+    ],
+    "scope": "point",
+    "upper_proof": "screen"
+  }
+}

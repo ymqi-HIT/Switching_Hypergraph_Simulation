@@ -1,0 +1,172 @@
+{
+  "n": 6,
+  "snapshots": [
+    [
+      {
+        "tail": [
+          2
+        ],
+        "head": [
+          5
+        ],
+        "parameter": "w_0_0",
+        "gain": "3",
+        "free": true
+      },
+      {
+        "tail": [
+          0,
+          3
+        ],
+        "head": [
+          1,
+          4
+        ],
+        "parameter": "w_0_1",
+        "gain": "3",
+        "free": true
+      },
+      {
+        "tail": [
+          0
+        ],
+        "head": [
+          4
+        ],
+        "parameter": "w_0_2",
+        "gain": "3",
+        "free": true
+      }
+    ],
+    [
+      {
+        "tail": [
+          2
+        ],
+        "head": [
+          5
+        ],
+        "parameter": "w_0_0",
+        "gain": "3",
+        "free": true
+      },
+      {
+        "tail": [
+          0,
+          3
+        ],
+        "head": [
+          1,
+          4
+        ],
+        "parameter": "w_0_1",
+        "gain": "3",
+        "free": true
+      },
+      {
+        "tail": [
+          3
+        ],
+        "head": [
+          5
+        ],
+        "parameter": "w_1_2",
+        "gain": "3",
+        "free": true
+      }
+    ],
+    [
+      {
+        "tail": [
+          2
+        ],
+        "head": [
+          5
+        ],
+        "parameter": "w_0_0",
+        "gain": "3",
+        "free": true
+      },
+      {
+        "tail": [
+          3,
+          5
+        ],
+        "head": [
+          1,
+          2
+        ],
+        "parameter": "w_2_1",
+        "gain": "3",
+        "free": true
+      },
+      {
+        "tail": [
+          3
+        ],
+        "head": [
+          5
+        ],
+        "parameter": "w_1_2",
+        "gain": "3",
+        "free": true
+      }
+    ],
+    [
+      {
+        "tail": [
+          1
+        ],
+        "head": [
+          2
+        ],
+        "parameter": "w_3_0",
+        "gain": "3",
+        "free": true
+      },
+      {
+        "tail": [
+          3,
+          5
+        ],
+        "head": [
+          1,
+          2
+        ],
+        "parameter": "w_2_1",
+        "gain": "3",
+        "free": true
+      },
+      {
+        "tail": [
+          3
+        ],
+        "head": [
+          5
+        ],
+        "parameter": "w_1_2",
+        "gain": "3",
+        "free": true
+      }
+    ]
+  ],
+  "durations": [
+    "1",
+    "1",
+    "1",
+    "1"
+  ],
+  "drivers": [],
+  "metadata": {
+    "source": "synthetic",
+    "family": "factorial",
+    "seed": 18371669057757880153,
+    "tail_fraction_requested": "1/2",
+    "head_fraction_requested": "1/2",
+    "renewal_requested": "1/2",
+    "multi_tail_fraction_realized": "1/3",
+    "multi_head_fraction_realized": "1/3",
+    "renewal_slot_fraction_realized": "1/3"
+  },
+  "schema": "paper_e1_e6_full_state_v2"
+}

@@ -1,0 +1,2341 @@
+{
+  "cohort": "discovery_episode",
+  "experiments": [
+    "E6"
+  ],
+  "data_sources": {
+    "contact-high-school": {
+      "path": "/workspace/scratch/bc686281c526/submission_case/raw/contact-high-school.tar.gz",
+      "sha256": "b0ce4f74cf27544d0af85e645f6b823fab02e671b869785f6b6cf730a468b7fe",
+      "selection": "archive_precedence",
+      "streams": {
+        "nverts.txt": "contact-high-school/contact-high-school-nverts.txt",
+        "simplices.txt": "contact-high-school/contact-high-school-simplices.txt",
+        "times.txt": "contact-high-school/contact-high-school-times.txt"
+      },
+      "dataset": "contact-high-school",
+      "source_family": "contact-high-school"
+    },
+    "contact-primary-school": {
+      "path": "/workspace/scratch/bc686281c526/submission_case/raw/contact-primary-school.tar.gz",
+      "sha256": "61586d1f66c00a55f084c072266ebb3bfc5de4cb30672ec535264d3bdf009e26",
+      "selection": "archive_precedence",
+      "streams": {
+        "nverts.txt": "contact-primary-school/contact-primary-school-nverts.txt",
+        "simplices.txt": "contact-primary-school/contact-primary-school-simplices.txt",
+        "times.txt": "contact-primary-school/contact-primary-school-times.txt"
+      },
+      "dataset": "contact-primary-school",
+      "source_family": "contact-primary-school"
+    },
+    "congress-bills": {
+      "path": "/workspace/scratch/bc686281c526/submission_case/raw/congress-bills.tar.gz",
+      "sha256": "e5a43bcc2815f86c96e8f6e64802bdcb19adcfd630106aba91b282eb746049cf",
+      "selection": "archive_precedence",
+      "streams": {
+        "nverts.txt": "congress-bills/congress-bills-nverts.txt",
+        "simplices.txt": "congress-bills/congress-bills-simplices.txt",
+        "times.txt": "congress-bills/congress-bills-times.txt"
+      },
+      "dataset": "congress-bills",
+      "source_family": "congress-bills"
+    },
+    "NDC-classes": {
+      "path": "/workspace/scratch/bc686281c526/submission_case/raw/NDC-classes.tar.gz",
+      "sha256": "421975a4af52263045bbf710e55b73536af284acba4e5afc9390f877f180ff6f",
+      "selection": "archive_precedence",
+      "streams": {
+        "nverts.txt": "NDC-classes/NDC-classes-nverts.txt",
+        "simplices.txt": "NDC-classes/NDC-classes-simplices.txt",
+        "times.txt": "NDC-classes/NDC-classes-times.txt"
+      },
+      "dataset": "NDC-classes",
+      "source_family": "NDC-classes"
+    }
+  },
+  "demand_scopes": [
+    "point",
+    "generic_fixed"
+  ],
+  "sampling": {
+    "seed": 20261201,
+    "sizes": [
+      20,
+      30,
+      50
+    ],
+    "blocks_per_size": 4,
+    "windows": 4,
+    "binning": "event_count_physical",
+    "edges_per_node_window": 2.0,
+    "episode_multiplier": 6.0
+  },
+  "source_sha256": "5b2dc8e68d107efead8e1a698fcd8bca0a5beb2cd767568464addc3eb2e5ac2e",
+  "config_sha256": "eb6ab9bc445ce62c701a93b360dcf324da4e591d913c86f54d52b413fe6ea509",
+  "config": {
+    "certificate": {
+      "modules": [
+        "zero",
+        "dag",
+        "clamp",
+        "nonlinear"
+      ],
+      "clamp_nonuniform": true,
+      "pieces": [
+        1,
+        2,
+        4
+      ],
+      "patterns": [
+        "ones",
+        "alternating",
+        "asymmetric",
+        "rational_random"
+      ],
+      "seed": 20261118,
+      "tie_seed": null,
+      "module_seconds": {
+        "zero": 10,
+        "dag": 12,
+        "clamp": 6,
+        "nonlinear": 15
+      },
+      "exact_limits": {
+        "max_degree": 1024,
+        "max_operations": 20000000,
+        "max_bits": 65536
+      },
+      "nonlinear_steps": [
+        16,
+        64,
+        256
+      ],
+      "nonlinear_max_steps": 100000,
+      "picard_iterations": 32,
+      "invariant_degree": 1,
+      "amplitude_scales": [
+        "1",
+        "1/16",
+        "1/256"
+      ],
+      "clamp_max_size": 4,
+      "subset_budget": 120,
+      "ideal_max_determinant_terms": 100000,
+      "exact_static_linear": true,
+      "restricted_subset_budget": 100,
+      "positive_flux_incumbent": true,
+      "structural_enum_max_n": 8,
+      "combined_exclusions": true,
+      "greedy_scan": "ceiling",
+      "clamp_smart_order": true,
+      "stage2_tie_break": "multitail_unlock",
+      "reverse_seed_seconds": 12,
+      "reverse_seed_attempts": 16,
+      "structural_point_seconds": 60,
+      "activation_seed_seconds": 4,
+      "activation_seed_operations": 120000,
+      "exact_static_quadratic": true,
+      "switching_linear_space": true,
+      "modular_dag_first": true,
+      "actuated_flux_span": true,
+      "strong_lie_fast": true,
+      "strong_lie_seconds": 0.7,
+      "v32_high_order": {
+        "orders": [
+          2,
+          4,
+          6,
+          8,
+          12,
+          16,
+          24
+        ],
+        "initial_order": 8,
+        "max_degree": 4096,
+        "dag_seconds": 2,
+        "jet_seconds": 12,
+        "lift_orders": [
+          3,
+          5,
+          8
+        ],
+        "lift_seconds": 5,
+        "lift_monomials": 2400,
+        "proposal_seconds": 1,
+        "taylor_draws": 1,
+        "taylor_seconds": 5,
+        "max_jet_trials": 3,
+        "feedback_jet": true,
+        "prefer_feedback_dag": true,
+        "fallback_low_order": true,
+        "v35_adaptive_witness": true,
+        "v36_retain_minors": true,
+        "v37_portfolio": true,
+        "v37_log": true
+      },
+      "v34_static_modular": true,
+      "v34_mixed_zero": true
+    },
+    "empirical": {
+      "datasets": [
+        "congress-bills",
+        "contact-high-school",
+        "contact-primary-school",
+        "email-Enron",
+        "email-Eu",
+        "NDC-classes",
+        "threads-ask-ubuntu",
+        "Witvliet_hyperedges",
+        "SoCal_hyperedges",
+        "DFA_hyperedges_naive",
+        "DFA_hyperedges_prime",
+        "DFA_hyperedges_lin28+",
+        "DFA_hyperedges_lin28-"
+      ],
+      "exposure": "integrated_occurrence_one",
+      "include_full": false,
+      "p3_sampling": {
+        "sizes": [
+          20,
+          30,
+          50,
+          75,
+          100
+        ],
+        "interaction_draws": 4,
+        "growth_attempts": 48,
+        "min_nonempty_windows": 2,
+        "min_active_fraction": "1/2",
+        "role_size_max": 50,
+        "large_subset_budget": 64,
+        "resolution_sensitivity": 8,
+        "orientation_profiles": {
+          "congress-bills": {
+            "primary": "uniform_partition",
+            "sensitivity": [
+              "single_tail",
+              "single_head"
+            ]
+          },
+          "contact-high-school": {
+            "primary": "uniform_partition",
+            "sensitivity": [
+              "single_tail",
+              "single_head"
+            ]
+          },
+          "contact-primary-school": {
+            "primary": "uniform_partition",
+            "sensitivity": [
+              "single_tail",
+              "single_head"
+            ]
+          },
+          "email-Enron": {
+            "primary": "event_single_tail",
+            "sensitivity": [
+              "uniform_partition",
+              "single_head"
+            ]
+          },
+          "email-Eu": {
+            "primary": "event_single_tail",
+            "sensitivity": [
+              "uniform_partition",
+              "single_head"
+            ]
+          },
+          "NDC-classes": {
+            "primary": "uniform_partition",
+            "sensitivity": [
+              "single_tail",
+              "single_head"
+            ]
+          },
+          "threads-ask-ubuntu": {
+            "primary": "uniform_partition",
+            "sensitivity": [
+              "single_tail",
+              "single_head"
+            ]
+          },
+          "Witvliet_hyperedges": {
+            "primary": "native_roles",
+            "sensitivity": []
+          },
+          "SoCal_hyperedges": {
+            "primary": "native_roles",
+            "sensitivity": []
+          },
+          "DFA_hyperedges_naive": {
+            "primary": "native_roles",
+            "sensitivity": []
+          },
+          "DFA_hyperedges_prime": {
+            "primary": "native_roles",
+            "sensitivity": []
+          },
+          "DFA_hyperedges_lin28+": {
+            "primary": "native_roles",
+            "sensitivity": []
+          },
+          "DFA_hyperedges_lin28-": {
+            "primary": "native_roles",
+            "sensitivity": []
+          }
+        },
+        "sensitivity_policy": "all"
+      }
+    },
+    "memory_mb": 4096,
+    "seed": 2026113001,
+    "sizes": [
+      20,
+      30,
+      50,
+      75,
+      100
+    ],
+    "population_sizes": [
+      20,
+      30,
+      50,
+      75,
+      100
+    ],
+    "truth_sizes": [
+      5,
+      8,
+      20,
+      30,
+      50,
+      75,
+      100
+    ],
+    "coupling_sizes": [
+      27,
+      54,
+      99
+    ],
+    "replicates": 8,
+    "efficiency_repeats": 4,
+    "selection_repeats": 2,
+    "permutations": 1,
+    "links_per_module": [
+      0,
+      1,
+      4
+    ],
+    "identity_links": [
+      1
+    ],
+    "density_levels": [
+      "1/2",
+      "1"
+    ],
+    "budget_fractions": [
+      "1/2",
+      "2/3"
+    ],
+    "reference_draws": 6,
+    "marginal_draws": 2,
+    "rewire_attempts": 5,
+    "parameter_draws": 3,
+    "starts": 2,
+    "candidate_cap": 12,
+    "family_cap": 256,
+    "repair_cap": 64,
+    "candidate_seconds": 12,
+    "replay_seconds": 8,
+    "screen_seconds": 8,
+    "budget_search_seconds": 20,
+    "activation_operations": 240000,
+    "column_cap": 100000,
+    "validation_min_seconds": 35,
+    "efficiency_native_seconds": 45,
+    "seconds": {
+      "validation": 180,
+      "published_dong": 15,
+      "minimum": 135,
+      "family": 120,
+      "analytic": 20,
+      "screens": 30,
+      "features": 180,
+      "budget_pair": 30,
+      "efficiency": 90,
+      "efficiency_check": 100,
+      "minimum_transfer": 30,
+      "budget_selection": 25,
+      "dynamic_features": 90,
+      "budget_transfer": 25
+    },
+    "verify_seconds": 120,
+    "bootstrap_draws": 2000,
+    "census_max_n": 12,
+    "minimum_trial_seconds": 12,
+    "role_seconds": 2,
+    "role_cap": 40,
+    "family_census_seconds": 25,
+    "heterogeneous_replicates": 8,
+    "max_nominal_hours": 5000,
+    "transfer_seconds": 8,
+    "v32_selection": {
+      "batch": 2,
+      "seconds": 0.35
+    },
+    "v32_dynamic_features": {
+      "draws": 2,
+      "seconds": 1,
+      "jet_orders": [
+        2,
+        4,
+        8,
+        12
+      ],
+      "jet_seconds": 4,
+      "marginal_nodes": 3
+    },
+    "v32_independent_transfer": true,
+    "v32_cross_task_cache": true,
+    "v32_coordinate_completion": true,
+    "v33_invariant_motifs": true,
+    "v33_linear_greedy": true,
+    "v33_cycle_augmentation": true,
+    "v33_linear_seconds": 4,
+    "v33_revision": true,
+    "v33_formal": true,
+    "v33_restart_rounds": 3,
+    "v33_aux_clusters": 2,
+    "v33_primary_budget": "1/2",
+    "v33_aux_repeats": 3,
+    "v33_tail_levels": [
+      "0",
+      "1/2",
+      "1"
+    ],
+    "v33_min_bootstrap_clusters": 6,
+    "v33_feedback_profiles": true,
+    "v33_coupling_replicates": 4,
+    "v33_identity_replicates": 4,
+    "v33_deferred_screen_replay": true,
+    "v34_revision": true,
+    "v34_symbolic_seconds": 2,
+    "v34_symbolic_max_n": 8,
+    "v34_timing_interventions": true,
+    "v34_timing_clusters": 2,
+    "v34_gate_full": true,
+    "v35_revision": true,
+    "screen_layer_enumeration_cap": 131072,
+    "v35_activation_max_operations": 8000000,
+    "v35_directed_seconds": 30,
+    "v35_minor_candidates": 32,
+    "v36_revision": true,
+    "v36_activation_operations": 256000000,
+    "v36_activation_seconds": 12,
+    "v36_large_n": 75,
+    "v36_depth_seconds": 5,
+    "v36_broadcast_screen_seconds": 18,
+    "v36_screen_resume_seconds": 24,
+    "v37_revision": true,
+    "v37_portfolio": true,
+    "v37_neighborhood": true,
+    "v37_pair_deletion": true,
+    "v37_feedback_score": true,
+    "v37_neighborhood_total_seconds": 28,
+    "v37_neighborhood_slice_seconds": 10,
+    "v37_neighborhood_candidate_seconds": 3,
+    "v37_neighborhood_cap": 160,
+    "v37_neighborhood_trials": 12,
+    "v37_activation_resume": true,
+    "v37_activation_resume_seconds": 20,
+    "v37_activation_resume_operations": 256000000
+  },
+  "case_ids": [
+    "84d846b673d318b8097cd45c2e0a75179965d7f2271794ac6a2e6e0999902e1f",
+    "04221bc6c47b39b0533f93526646a3c593bde91f6c126036769dc53912da9ad1",
+    "3860c4dcac9de58dcaf5116e130fb63e4acead55b991e07a5af71f5e5305a00f",
+    "e4159737096ee2a8d88b16442775718ec5547f17c4fcd8d870a32beff52e402b",
+    "09e3e4d3f5bc40b778689fc8ce426864e6269be6e049e89a247f1c79e506c468",
+    "3acc115271737bec33a466e0cb451dc075a2fdb3c9d2d5a7e510bfb41348841f",
+    "f51d967b8f2f40eb383dda24b9bb13310ed221ce0a0af1bff358234757f2e6e5",
+    "0ff10063efea709c19383bec6b313db29bc7e80c99238b2e577338cec03191ca",
+    "b40f6708b2c515b0696f9197b0a138993341f75431f304200f9a2ab9ac4a5fcd",
+    "51419daf3b9e8820cd888a05059eee0216ba24e5e1cf8a426b0d2b041bbb06e1",
+    "fc720f30fddec6402b115ea616bf45e848d6ea82c26f396dd31c45a97e8151f1",
+    "1780d53520f4ffb7959ba684c1336f098573d4c44973373f035470ba6f3b9454",
+    "08a90aa8bdf4370e0ef86a2c5a454970beb0ccbb8577f591d6a1827aef443d72",
+    "33de144ba509b459656d209dfa776caf15cf328c0b7072ce854d99eeafcd2091",
+    "faa855454ac111c9c9cfb41d54ae8113bc450c929166942e1a6bb13e775bdc03",
+    "719ffba8dd58f55762974e3d3317c2d0f00db98bc25f554a12ed22e4a2ae8951",
+    "4ce509af0af8566cbd04e1a73f71222fea0cdd14f5d845a8e7ef1d16451c3797",
+    "3f326a69b278e07c91d2651749eac7ce3f3fdb7b78c73ae24f8688f178ece863",
+    "1efd11a2e04097e8ac88823840901e193f9fca33af23204516b29a77dc7b158c",
+    "c2caeec39ff5ff5ccff2d02986d68b956c3e5e222b69c3e7b6b33f3ffe4d08a2",
+    "39fa2b6297464bcb0b046a98a63fc9c2f8ef224b1f5920e0e9fc02184ac9dc60",
+    "3970867c080dd11d3b222f6923f850386a220839402c2040ab72dfad0c197ea8",
+    "6f07672bcb5124bdfc550c35808b090261f65806c2f4894b3312aa80eddb2be0",
+    "4e098e56a990e087392d0e875bbfb54a92dbd093fb0b7197d71d49d076bab170",
+    "a39ac32672c2212ee2694f87beaa4b885d3e83599dd81bbe6e4be7581b416274",
+    "d3af192f89742bbd37e12f236282eecfcde395ee7a86049510c10c848721e57c",
+    "68e7f23574704206d3041aedf3c31bbffb787332638539f8df59690a71f930f3",
+    "10eb0759e733cf100465c3423be5edaf6843fe09c07cdfbf8cc89a1b41d01451",
+    "c574f0e9f4048d557814d4fe2fcc2abe7fa3b21cf0bd3073292511f18d9d5933",
+    "3cffc153bb2427a25e9bb3a9123bc8700bdf593ea24bd55219e4c4e7579dd173",
+    "89256412b99c8642fad3a1e6a831e491a092a67e7526166c4148a2c34424ee09",
+    "758c3a123d9b7dc8fc96c8f76d0118c0e3c17b5899d476a6090a9736f932476a",
+    "189ad06e63cd80487ae91b460dfff687322f674e469c37a05896a46f683fc797",
+    "0d2f9956c2176280168cec2d298fd76478ad4db2299697bc75d299b3b61c279f",
+    "20f2bb9847e88128bcb892ed98eb050a9107ef5a0c609d4ceedae44ae73afe82",
+    "80040a658a71ec28b33c3c42a3e450c48e00d4d88a8881018c43859bac2644f8",
+    "7917c1b7e9f34c14eee43748da4827a7e32072bb7657744a7ca7639afc123410",
+    "07da9069ad481b2550b1791fcab210fdcc4cfca105738c35bc458fee1f2628b6",
+    "581e9010e0416c5c8a5d949fa7167331170ea38437f728f4328b4dc5d6f4808a",
+    "a0ea0f350739a078e159dcdac350d9cfc340d0277c5ae361aa5a7ee934bb84ee",
+    "4cccc1d1f08e264aa4d27986516e5627598a650778c05dea7cf986128822fcc4",
+    "1f08ff81d26423eb1793959c108e24dc00ccad4092f7974354f1b5be7105e5d6",
+    "dbf0bf1234d1e710fc1a7ad50699f33f4416f96aa0b44ff06f3c7b6b70f8ea1c",
+    "97f4d5c35e9c745befd4f864ad5e93c10c686188974ecb6f734df6bbcd243acb",
+    "77654260c4ba142e6c034a0fab9ae9cdbae1f207308b9040f8b901628e1fe4f5",
+    "948d33968796bf5060c748e300c0b727ae5182db94d72ecc0cd9eae5e7ac6ebd",
+    "157832c318f783bc307d1f20ca5983c49c77e1c68faf6ceb08b4ae470c792d39",
+    "61f4175c9a81254b03870221465de9fa480758f9513fda3ba934bf298bb763ad",
+    "57a2dc8794f8fe4473e73d697929de307a8ce5eadd0e3066967df6b7f101163d",
+    "87f7033ce642b57c0fa0068170036fd75e59b072112537ee0e1c254d888ba734",
+    "569cbf6b9dfe1ef2ce4c1e93444dfb3cd7f0bc667690540ab2cc74c4842acdc1",
+    "7f0011f2a584c69f12aff0b3efb48cb52f74fa4ede28da2c7710d8cf9871a993",
+    "c5fe25458760b827963ec9efa4c56eb42c272e6f06cf557663ea8be49204b978",
+    "23c6023a1ec5fc1ab6ea23584e59b80947d334dd61e17b8a14434d98affeea2a",
+    "39e7ce2277a2ca0dae51cb70c15f903593655463153893d1c491f337d62c854a",
+    "2309b367c2b4019745765a8bad024e0b045b876a28aa7b2ba4885d1104a2533a",
+    "14d5e7803dbeb44ea185852df80c559f28738eb3afb87331d69c0608f042d807",
+    "aa3da092b211188e050699f550dde2ac3a842966ef723f54515acc89fb58070c",
+    "8449b0abb2e7e6a892c81779d8b61e99a559c578d3f878a1a8ab08d0bbc170a9",
+    "797e58ca2ad13b6221c82bac6999a477d2c237bb1e4ce11cfd24727b5f7cefce",
+    "bae3b6ae53003b505f14538ece439a6003b4441dd3e8a2366e675e664706d3fe",
+    "76bbc6e0293c3b0ca7ee76ee603d7a34e0afe23e51f1fc0c2d35ec93f343fc24",
+    "7cdcaa5a9fa0fc8e1cdf71f57e396b5c445d266d0e5a4e00526838e2eab238dc",
+    "653181e95cc720c9b520d7099ef160fd7ac115a33472b56121c2c6b54584e384",
+    "1106bcf1939fc6f0c9b1a6171b3fa662ae2555e6c1d79be4ff137a255c371ae3",
+    "683187a80e26cdfddcc95a2925ee85d28226c1b3c0ac0b5fa807f05700593a70",
+    "444e4325e4e91f2d7028ace1778fbe1010f2f3690a93ccb8bbb11ea68693e614",
+    "478a0a9fc29b04bb3dbb26ebe426a8995b0bddbe1cc18682f985f3764bf5f49f",
+    "d6a0ec9c6a7b5fa644c8d26bc54b26a5de3c622ee43cc93357f1c4a9f1b96493",
+    "59c059124dce2f7268b27eafa250e01371fa64d466ace302f4eacde0658a746d",
+    "f826b75b20ca8e42d58d72bf9c7b8f66a62c388a9e0ac43a6330a83e41afe2d3",
+    "93bee822615299c5f6e812180ae9c57a08195321d4ce9fb9e03bc15079830de3",
+    "fe984067d71e565b5c6a54d5d9c8ac2ce4bb7966c8022dfe80475f84d046eac9",
+    "ac420259986ecf4015c57db97227ef5dcee87080476ef253878a260b32847f6d",
+    "e33fbe3a0c75a156e71c488652fb53084b824ba57e2b0d9f0efa09acf5be4bb4",
+    "7fc517929c9836cfe2f5d8fd07fb2f3260ff6a973964f2d4ed6b88e95d0dab4f",
+    "467b4afdcfc21292f724246e6f7de5d5b0a8ed4785025fb6b31dc440b9e5063a",
+    "d1d6df1fbf2b112b6c4201691ed87deb4d29bf70e49807e535b3dbacbbd9c846",
+    "17736c141193fd6fd42d1ea2f1eaaf61978c86bd81370559a579a15c2f0a37e5",
+    "b4557c0b8607cb17e5e5dd018f785501e1194047d365c6a2ff8af272a25a8153",
+    "cb5c55c852dad2ffb18dfe9167a5ace2f3f66ae1d95fed60e5b2ab87ce592ad8",
+    "bb0a807bdae2544bf11d662fb4ec770402e5ec1b2c3c4aa5e78e505b1143898e",
+    "02e2cca1f116b7b2dc4cddb3c102bcb5fba39ee675bd5ccc0e278b14bf83949d",
+    "2cab0f988de7bf9e65fc8ffb7da3b53c10b3c2804c6cf1a61083fc5441068f05",
+    "c2e86e09abceb581e96a12133e526bb9b18001721c80771eb4fc63563971829b",
+    "8fe658581d39a7aa7cdcfcd812cda195d6aed665193b1f06effd0319a99e39d4",
+    "550602a4a1d19c65d8ac1a98eb286121f4e100a7480cdf2c79bc58c3997187b1",
+    "e82e250add3b7f8776cfbccf809cf6ff1e4f7f85e95620feb7efe6fca88d7298",
+    "2640b537b509d42cdce2815aa5eaa63c43b7a892dd6db7ff18b00bfab3a9cd5c",
+    "d6189af6a9b0484a1c8f80b8c0b51f5bdf87def78ba213c5fac12e2f1bbb9a82",
+    "ec869cefe89fcdd85876c992f5a681d277e018cb4e39fd659c3972b98f89c3e8",
+    "473536db9e80076a9b388b3bd80ff3b19e586fefe45f6c2576c1cb1e2c00a99e",
+    "731054061fc343034ec13ecb0b8c35488e50e2e93b843e10226dfb762b9955cd"
+  ],
+  "groups": [
+    {
+      "experiment": "E6",
+      "family": "empirical_episode",
+      "base": "ep_contact-high-school_n20_q0_uniform_partition",
+      "n": 20,
+      "models": {
+        "original": "84d846b673d318b8097cd45c2e0a75179965d7f2271794ac6a2e6e0999902e1f",
+        "static": "04221bc6c47b39b0533f93526646a3c593bde91f6c126036769dc53912da9ad1",
+        "reverse": "3860c4dcac9de58dcaf5116e130fb63e4acead55b991e07a5af71f5e5305a00f"
+      },
+      "detail": {
+        "family": "empirical_episode",
+        "dataset": "contact-high-school",
+        "core": "ep_contact-high-school_n20_q0_uniform_partition",
+        "orientation": "primary",
+        "orientation_law": "uniform_partition",
+        "resolution": "primary",
+        "subnetwork_scope": "episode",
+        "quantile": 0.0,
+        "binning": "event_count_physical",
+        "requested_binning": "event_count_physical",
+        "source_family": "contact-high-school",
+        "original_case_metadata_sha256": "90e29cf6716fd1d46d75e0ccb56a8b7a73c379203b843087a26eccf65e46ed46",
+        "raw_block_events": 940,
+        "raw_block_sha256": "b9e8399aaf2ef446aeb31135999f34358c786dd5e05caeb18da56605f52d6cf4",
+        "model_durations": [
+          "26/23",
+          "20/23",
+          "20/23",
+          "26/23"
+        ],
+        "snapshot_block_mode": false,
+        "seed": 20261201,
+        "induced_events": 151
+      }
+    },
+    {
+      "experiment": "E6",
+      "family": "empirical_episode",
+      "base": "ep_contact-high-school_n50_q2_uniform_partition",
+      "n": 50,
+      "models": {
+        "original": "e4159737096ee2a8d88b16442775718ec5547f17c4fcd8d870a32beff52e402b",
+        "static": "09e3e4d3f5bc40b778689fc8ce426864e6269be6e049e89a247f1c79e506c468",
+        "reverse": "3acc115271737bec33a466e0cb451dc075a2fdb3c9d2d5a7e510bfb41348841f"
+      },
+      "detail": {
+        "family": "empirical_episode",
+        "dataset": "contact-high-school",
+        "core": "ep_contact-high-school_n50_q2_uniform_partition",
+        "orientation": "primary",
+        "orientation_law": "uniform_partition",
+        "resolution": "primary",
+        "subnetwork_scope": "episode",
+        "quantile": 0.666667,
+        "binning": "event_count_physical",
+        "requested_binning": "event_count_physical",
+        "source_family": "contact-high-school",
+        "original_case_metadata_sha256": "bf196b02b5a6defd144b781efc95da81cc84633350b7bdcbfb34c29040ed31d8",
+        "raw_block_events": 2397,
+        "raw_block_sha256": "fe9809d7a4cc62a8fbf29f7aa54f83018eb362be0fe13f7a9fb9cef906a9b894",
+        "model_durations": [
+          "38/49",
+          "60/49",
+          "52/49",
+          "46/49"
+        ],
+        "snapshot_block_mode": false,
+        "seed": 20261201,
+        "induced_events": 375
+      }
+    },
+    {
+      "experiment": "E6",
+      "family": "empirical_episode",
+      "base": "ep_contact-primary-school_n20_q0_uniform_partition",
+      "n": 20,
+      "models": {
+        "original": "f51d967b8f2f40eb383dda24b9bb13310ed221ce0a0af1bff358234757f2e6e5",
+        "static": "0ff10063efea709c19383bec6b313db29bc7e80c99238b2e577338cec03191ca",
+        "reverse": "b40f6708b2c515b0696f9197b0a138993341f75431f304200f9a2ab9ac4a5fcd"
+      },
+      "detail": {
+        "family": "empirical_episode",
+        "dataset": "contact-primary-school",
+        "core": "ep_contact-primary-school_n20_q0_uniform_partition",
+        "orientation": "primary",
+        "orientation_law": "uniform_partition",
+        "resolution": "primary",
+        "subnetwork_scope": "episode",
+        "quantile": 0.0,
+        "binning": "event_count_physical",
+        "requested_binning": "event_count_physical",
+        "source_family": "contact-primary-school",
+        "original_case_metadata_sha256": "75cb6a42eb62e76b744056615ff1169f89f281837967de1a747fe6a2b3e58a2c",
+        "raw_block_events": 937,
+        "raw_block_sha256": "a4bc10a404731790a3b46e6c17aa46f7a911e842cb2232784a740c14e17daf2f",
+        "model_durations": [
+          "53/25",
+          "16/25",
+          "2/5",
+          "21/25"
+        ],
+        "snapshot_block_mode": false,
+        "seed": 20261201,
+        "induced_events": 67
+      }
+    },
+    {
+      "experiment": "E6",
+      "family": "empirical_episode",
+      "base": "ep_contact-primary-school_n20_q1_uniform_partition",
+      "n": 20,
+      "models": {
+        "original": "51419daf3b9e8820cd888a05059eee0216ba24e5e1cf8a426b0d2b041bbb06e1",
+        "static": "fc720f30fddec6402b115ea616bf45e848d6ea82c26f396dd31c45a97e8151f1",
+        "reverse": "1780d53520f4ffb7959ba684c1336f098573d4c44973373f035470ba6f3b9454"
+      },
+      "detail": {
+        "family": "empirical_episode",
+        "dataset": "contact-primary-school",
+        "core": "ep_contact-primary-school_n20_q1_uniform_partition",
+        "orientation": "primary",
+        "orientation_law": "uniform_partition",
+        "resolution": "primary",
+        "subnetwork_scope": "episode",
+        "quantile": 0.25,
+        "binning": "event_count_physical",
+        "requested_binning": "event_count_physical",
+        "source_family": "contact-primary-school",
+        "original_case_metadata_sha256": "288d257d51a7233f2ce691f0b023b556937f95b6d7d24c1e6a72aa59d2cf1399",
+        "raw_block_events": 956,
+        "raw_block_sha256": "8556d135ee655e845d4ebcb8e47b3abb2c6be7e748837faf28f0f14cda3e9252",
+        "model_durations": [
+          "14/19",
+          "20/19",
+          "20/19",
+          "22/19"
+        ],
+        "snapshot_block_mode": false,
+        "seed": 20261201,
+        "induced_events": 160
+      }
+    },
+    {
+      "experiment": "E6",
+      "family": "empirical_episode",
+      "base": "ep_contact-primary-school_n20_q2_uniform_partition",
+      "n": 20,
+      "models": {
+        "original": "08a90aa8bdf4370e0ef86a2c5a454970beb0ccbb8577f591d6a1827aef443d72",
+        "static": "33de144ba509b459656d209dfa776caf15cf328c0b7072ce854d99eeafcd2091",
+        "reverse": "faa855454ac111c9c9cfb41d54ae8113bc450c929166942e1a6bb13e775bdc03"
+      },
+      "detail": {
+        "family": "empirical_episode",
+        "dataset": "contact-primary-school",
+        "core": "ep_contact-primary-school_n20_q2_uniform_partition",
+        "orientation": "primary",
+        "orientation_law": "uniform_partition",
+        "resolution": "primary",
+        "subnetwork_scope": "episode",
+        "quantile": 0.5,
+        "binning": "event_count_physical",
+        "requested_binning": "event_count_physical",
+        "source_family": "contact-primary-school",
+        "original_case_metadata_sha256": "28ac7fe6921da43707b4574098fc882059c7db290eaca06be8ca606bba305521",
+        "raw_block_events": 950,
+        "raw_block_sha256": "25b0b1ca4e93ad5eb2ef9baac4cc59cb2970dd0ab8491ab35950af2cf7145363",
+        "model_durations": [
+          "19/14",
+          "1",
+          "1",
+          "9/14"
+        ],
+        "snapshot_block_mode": false,
+        "seed": 20261201,
+        "induced_events": 160
+      }
+    },
+    {
+      "experiment": "E6",
+      "family": "empirical_episode",
+      "base": "ep_contact-primary-school_n20_q3_uniform_partition",
+      "n": 20,
+      "models": {
+        "original": "719ffba8dd58f55762974e3d3317c2d0f00db98bc25f554a12ed22e4a2ae8951",
+        "static": "4ce509af0af8566cbd04e1a73f71222fea0cdd14f5d845a8e7ef1d16451c3797",
+        "reverse": "3f326a69b278e07c91d2651749eac7ce3f3fdb7b78c73ae24f8688f178ece863"
+      },
+      "detail": {
+        "family": "empirical_episode",
+        "dataset": "contact-primary-school",
+        "core": "ep_contact-primary-school_n20_q3_uniform_partition",
+        "orientation": "primary",
+        "orientation_law": "uniform_partition",
+        "resolution": "primary",
+        "subnetwork_scope": "episode",
+        "quantile": 0.75,
+        "binning": "event_count_physical",
+        "requested_binning": "event_count_physical",
+        "source_family": "contact-primary-school",
+        "original_case_metadata_sha256": "7281f2884b874939be43a56bc6b52dae4a03d89cbe3d094ee7c5b72b64955e5b",
+        "raw_block_events": 950,
+        "raw_block_sha256": "174459a0aaae7674c99f9bd6ded8bef6b2c670361f4a47675a5a3be506d5a32a",
+        "model_durations": [
+          "22/19",
+          "16/19",
+          "20/19",
+          "18/19"
+        ],
+        "snapshot_block_mode": false,
+        "seed": 20261201,
+        "induced_events": 160
+      }
+    },
+    {
+      "experiment": "E6",
+      "family": "empirical_episode",
+      "base": "ep_contact-primary-school_n30_q0_uniform_partition",
+      "n": 30,
+      "models": {
+        "original": "1efd11a2e04097e8ac88823840901e193f9fca33af23204516b29a77dc7b158c",
+        "static": "c2caeec39ff5ff5ccff2d02986d68b956c3e5e222b69c3e7b6b33f3ffe4d08a2",
+        "reverse": "39fa2b6297464bcb0b046a98a63fc9c2f8ef224b1f5920e0e9fc02184ac9dc60"
+      },
+      "detail": {
+        "family": "empirical_episode",
+        "dataset": "contact-primary-school",
+        "core": "ep_contact-primary-school_n30_q0_uniform_partition",
+        "orientation": "primary",
+        "orientation_law": "uniform_partition",
+        "resolution": "primary",
+        "subnetwork_scope": "episode",
+        "quantile": 0.083333,
+        "binning": "event_count_physical",
+        "requested_binning": "event_count_physical",
+        "source_family": "contact-primary-school",
+        "original_case_metadata_sha256": "100bbf1099c0de52deca0879e9cb414aee7ea4e4f7cc155938785264375aff9d",
+        "raw_block_events": 1399,
+        "raw_block_sha256": "ad70fcb28d6045c824c1b3e37bb52366df10e42cade69aada3df25d0e2874f39",
+        "model_durations": [
+          "13/15",
+          "16/15",
+          "14/15",
+          "17/15"
+        ],
+        "snapshot_block_mode": false,
+        "seed": 20261201,
+        "induced_events": 205
+      }
+    },
+    {
+      "experiment": "E6",
+      "family": "empirical_episode",
+      "base": "ep_contact-primary-school_n30_q1_uniform_partition",
+      "n": 30,
+      "models": {
+        "original": "3970867c080dd11d3b222f6923f850386a220839402c2040ab72dfad0c197ea8",
+        "static": "6f07672bcb5124bdfc550c35808b090261f65806c2f4894b3312aa80eddb2be0",
+        "reverse": "4e098e56a990e087392d0e875bbfb54a92dbd093fb0b7197d71d49d076bab170"
+      },
+      "detail": {
+        "family": "empirical_episode",
+        "dataset": "contact-primary-school",
+        "core": "ep_contact-primary-school_n30_q1_uniform_partition",
+        "orientation": "primary",
+        "orientation_law": "uniform_partition",
+        "resolution": "primary",
+        "subnetwork_scope": "episode",
+        "quantile": 0.333333,
+        "binning": "event_count_physical",
+        "requested_binning": "event_count_physical",
+        "source_family": "contact-primary-school",
+        "original_case_metadata_sha256": "4b51dacc540d1a41271fc80c8feaf69fd4ff7d7c94bfa76dd67970f5fb22106a",
+        "raw_block_events": 1433,
+        "raw_block_sha256": "6f96f8d6588db9d94edf2bf2b6d46c19414445028852a0cd6081f7994759ef23",
+        "model_durations": [
+          "29/32",
+          "11/16",
+          "9/16",
+          "59/32"
+        ],
+        "snapshot_block_mode": false,
+        "seed": 20261201,
+        "induced_events": 125
+      }
+    },
+    {
+      "experiment": "E6",
+      "family": "empirical_episode",
+      "base": "ep_contact-primary-school_n30_q2_uniform_partition",
+      "n": 30,
+      "models": {
+        "original": "a39ac32672c2212ee2694f87beaa4b885d3e83599dd81bbe6e4be7581b416274",
+        "static": "d3af192f89742bbd37e12f236282eecfcde395ee7a86049510c10c848721e57c",
+        "reverse": "68e7f23574704206d3041aedf3c31bbffb787332638539f8df59690a71f930f3"
+      },
+      "detail": {
+        "family": "empirical_episode",
+        "dataset": "contact-primary-school",
+        "core": "ep_contact-primary-school_n30_q2_uniform_partition",
+        "orientation": "primary",
+        "orientation_law": "uniform_partition",
+        "resolution": "primary",
+        "subnetwork_scope": "episode",
+        "quantile": 0.583333,
+        "binning": "event_count_physical",
+        "requested_binning": "event_count_physical",
+        "source_family": "contact-primary-school",
+        "original_case_metadata_sha256": "2128b97f16b79a7385349b575f1911383ca37b4e6d39aaab962561d588905545",
+        "raw_block_events": 1435,
+        "raw_block_sha256": "9f0a7d59fe9c5892ea4ebe0ffe285d5084a69b186519baa057caf19906da9568",
+        "model_durations": [
+          "22/21",
+          "16/21",
+          "16/21",
+          "10/7"
+        ],
+        "snapshot_block_mode": false,
+        "seed": 20261201,
+        "induced_events": 240
+      }
+    },
+    {
+      "experiment": "E6",
+      "family": "empirical_episode",
+      "base": "ep_contact-primary-school_n30_q3_uniform_partition",
+      "n": 30,
+      "models": {
+        "original": "10eb0759e733cf100465c3423be5edaf6843fe09c07cdfbf8cc89a1b41d01451",
+        "static": "c574f0e9f4048d557814d4fe2fcc2abe7fa3b21cf0bd3073292511f18d9d5933",
+        "reverse": "3cffc153bb2427a25e9bb3a9123bc8700bdf593ea24bd55219e4c4e7579dd173"
+      },
+      "detail": {
+        "family": "empirical_episode",
+        "dataset": "contact-primary-school",
+        "core": "ep_contact-primary-school_n30_q3_uniform_partition",
+        "orientation": "primary",
+        "orientation_law": "uniform_partition",
+        "resolution": "primary",
+        "subnetwork_scope": "episode",
+        "quantile": 0.833333,
+        "binning": "event_count_physical",
+        "requested_binning": "event_count_physical",
+        "source_family": "contact-primary-school",
+        "original_case_metadata_sha256": "8ceee22ecffaedf5ebe1d4793b722585ec8c4188ed598b581d20738fd3794e02",
+        "raw_block_events": 1418,
+        "raw_block_sha256": "c714d9ac491c5297f781a770c41cc1316c56ad804c93ad3225d9a0677ff80ad0",
+        "model_durations": [
+          "38/33",
+          "4/3",
+          "8/11",
+          "26/33"
+        ],
+        "snapshot_block_mode": false,
+        "seed": 20261201,
+        "induced_events": 152
+      }
+    },
+    {
+      "experiment": "E6",
+      "family": "empirical_episode",
+      "base": "ep_contact-primary-school_n50_q1_uniform_partition",
+      "n": 50,
+      "models": {
+        "original": "89256412b99c8642fad3a1e6a831e491a092a67e7526166c4148a2c34424ee09",
+        "static": "758c3a123d9b7dc8fc96c8f76d0118c0e3c17b5899d476a6090a9736f932476a",
+        "reverse": "189ad06e63cd80487ae91b460dfff687322f674e469c37a05896a46f683fc797"
+      },
+      "detail": {
+        "family": "empirical_episode",
+        "dataset": "contact-primary-school",
+        "core": "ep_contact-primary-school_n50_q1_uniform_partition",
+        "orientation": "primary",
+        "orientation_law": "uniform_partition",
+        "resolution": "primary",
+        "subnetwork_scope": "episode",
+        "quantile": 0.416667,
+        "binning": "event_count_physical",
+        "requested_binning": "event_count_physical",
+        "source_family": "contact-primary-school",
+        "original_case_metadata_sha256": "a6704f251c7ea8c5a11b9a5361e865ea6a964b5ac5fdf0a0a2802dc6da836925",
+        "raw_block_events": 2396,
+        "raw_block_sha256": "53c451e64b0b6160200b8f4cab1f6e5798ce9954bb5628c2d20e2b08df181e35",
+        "model_durations": [
+          "15/19",
+          "20/19",
+          "22/19",
+          "1"
+        ],
+        "snapshot_block_mode": false,
+        "seed": 20261201,
+        "induced_events": 400
+      }
+    },
+    {
+      "experiment": "E6",
+      "family": "empirical_episode",
+      "base": "ep_contact-primary-school_n50_q3_uniform_partition",
+      "n": 50,
+      "models": {
+        "original": "0d2f9956c2176280168cec2d298fd76478ad4db2299697bc75d299b3b61c279f",
+        "static": "20f2bb9847e88128bcb892ed98eb050a9107ef5a0c609d4ceedae44ae73afe82",
+        "reverse": "80040a658a71ec28b33c3c42a3e450c48e00d4d88a8881018c43859bac2644f8"
+      },
+      "detail": {
+        "family": "empirical_episode",
+        "dataset": "contact-primary-school",
+        "core": "ep_contact-primary-school_n50_q3_uniform_partition",
+        "orientation": "primary",
+        "orientation_law": "uniform_partition",
+        "resolution": "primary",
+        "subnetwork_scope": "episode",
+        "quantile": 0.916667,
+        "binning": "event_count_physical",
+        "requested_binning": "event_count_physical",
+        "source_family": "contact-primary-school",
+        "original_case_metadata_sha256": "f4117b3837a9d99c04333f2ab9c8ca2fcaecb674d514d6a7f06d18619b78d3c5",
+        "raw_block_events": 2399,
+        "raw_block_sha256": "3549b4191b612cc8190fe39c3fccc1015c50e422cc5a616cbea4c6a86b12be1c",
+        "model_durations": [
+          "38/33",
+          "12/11",
+          "28/33",
+          "10/11"
+        ],
+        "snapshot_block_mode": false,
+        "seed": 20261201,
+        "induced_events": 400
+      }
+    },
+    {
+      "experiment": "E6",
+      "family": "empirical_episode",
+      "base": "ep_congress-bills_n20_q2_uniform_partition",
+      "n": 20,
+      "models": {
+        "original": "7917c1b7e9f34c14eee43748da4827a7e32072bb7657744a7ca7639afc123410",
+        "static": "07da9069ad481b2550b1791fcab210fdcc4cfca105738c35bc458fee1f2628b6",
+        "reverse": "581e9010e0416c5c8a5d949fa7167331170ea38437f728f4328b4dc5d6f4808a"
+      },
+      "detail": {
+        "family": "empirical_episode",
+        "dataset": "congress-bills",
+        "core": "ep_congress-bills_n20_q2_uniform_partition",
+        "orientation": "primary",
+        "orientation_law": "uniform_partition",
+        "resolution": "primary",
+        "subnetwork_scope": "episode",
+        "quantile": 0.5,
+        "binning": "event_count_physical",
+        "requested_binning": "event_count_physical",
+        "source_family": "congress-bills",
+        "original_case_metadata_sha256": "ad13405f850fe7f44948399cc8a37f8799fe1e3102c30cea73fa102da63171fc",
+        "raw_block_events": 930,
+        "raw_block_sha256": "6a9bc1ae0b16988b824fa3fa0eb556377672cb5dc6135781d156b9577212058a",
+        "model_durations": [
+          "13/18",
+          "7/18",
+          "17/18",
+          "35/18"
+        ],
+        "snapshot_block_mode": false,
+        "seed": 20261201,
+        "induced_events": 14
+      }
+    },
+    {
+      "experiment": "E6",
+      "family": "empirical_episode",
+      "base": "ep_congress-bills_n20_q3_uniform_partition",
+      "n": 20,
+      "models": {
+        "original": "a0ea0f350739a078e159dcdac350d9cfc340d0277c5ae361aa5a7ee934bb84ee",
+        "static": "4cccc1d1f08e264aa4d27986516e5627598a650778c05dea7cf986128822fcc4",
+        "reverse": "1f08ff81d26423eb1793959c108e24dc00ccad4092f7974354f1b5be7105e5d6"
+      },
+      "detail": {
+        "family": "empirical_episode",
+        "dataset": "congress-bills",
+        "core": "ep_congress-bills_n20_q3_uniform_partition",
+        "orientation": "primary",
+        "orientation_law": "uniform_partition",
+        "resolution": "primary",
+        "subnetwork_scope": "episode",
+        "quantile": 0.75,
+        "binning": "event_count_physical",
+        "requested_binning": "event_count_physical",
+        "source_family": "congress-bills",
+        "original_case_metadata_sha256": "e2eb467fb7486f1c2a451c6646bab488f995df82b0c56401af13fb90952733a4",
+        "raw_block_events": 931,
+        "raw_block_sha256": "fc558241c2a401e355b98cf7ecf5781d058cbb293f5b9c33afc1b57e5f7480ba",
+        "model_durations": [
+          "10/11",
+          "74/33",
+          "6/11",
+          "10/33"
+        ],
+        "snapshot_block_mode": false,
+        "seed": 20261201,
+        "induced_events": 9
+      }
+    },
+    {
+      "experiment": "E6",
+      "family": "empirical_episode",
+      "base": "ep_congress-bills_n30_q0_uniform_partition",
+      "n": 30,
+      "models": {
+        "original": "dbf0bf1234d1e710fc1a7ad50699f33f4416f96aa0b44ff06f3c7b6b70f8ea1c",
+        "static": "97f4d5c35e9c745befd4f864ad5e93c10c686188974ecb6f734df6bbcd243acb",
+        "reverse": "77654260c4ba142e6c034a0fab9ae9cdbae1f207308b9040f8b901628e1fe4f5"
+      },
+      "detail": {
+        "family": "empirical_episode",
+        "dataset": "congress-bills",
+        "core": "ep_congress-bills_n30_q0_uniform_partition",
+        "orientation": "primary",
+        "orientation_law": "uniform_partition",
+        "resolution": "primary",
+        "subnetwork_scope": "episode",
+        "quantile": 0.083333,
+        "binning": "event_count_physical",
+        "requested_binning": "event_count_physical",
+        "source_family": "congress-bills",
+        "original_case_metadata_sha256": "635e6f935f7e7605d0efe72f3d279cd0def88a90942245d1ea9637790051a90f",
+        "raw_block_events": 1401,
+        "raw_block_sha256": "95b1a9f218b69fdee53691185fa0afa7d1a825e4d0c442ff693549a2c85c7818",
+        "model_durations": [
+          "5/6",
+          "4/9",
+          "31/18",
+          "1"
+        ],
+        "snapshot_block_mode": false,
+        "seed": 20261201,
+        "induced_events": 8
+      }
+    },
+    {
+      "experiment": "E6",
+      "family": "empirical_episode",
+      "base": "ep_congress-bills_n30_q2_uniform_partition",
+      "n": 30,
+      "models": {
+        "original": "948d33968796bf5060c748e300c0b727ae5182db94d72ecc0cd9eae5e7ac6ebd",
+        "static": "157832c318f783bc307d1f20ca5983c49c77e1c68faf6ceb08b4ae470c792d39",
+        "reverse": "61f4175c9a81254b03870221465de9fa480758f9513fda3ba934bf298bb763ad"
+      },
+      "detail": {
+        "family": "empirical_episode",
+        "dataset": "congress-bills",
+        "core": "ep_congress-bills_n30_q2_uniform_partition",
+        "orientation": "primary",
+        "orientation_law": "uniform_partition",
+        "resolution": "primary",
+        "subnetwork_scope": "episode",
+        "quantile": 0.583333,
+        "binning": "event_count_physical",
+        "requested_binning": "event_count_physical",
+        "source_family": "congress-bills",
+        "original_case_metadata_sha256": "915e5a65d7a8cc9785d2c0620a9a702d1a839c9dcbaa603d3d4bab333c04fdf6",
+        "raw_block_events": 1416,
+        "raw_block_sha256": "e3bc8268a8713e7a73b29c0d822aeb0a110b55444d9b2928749ee59a8bbc1607",
+        "model_durations": [
+          "2/5",
+          "2",
+          "11/10",
+          "1/2"
+        ],
+        "snapshot_block_mode": false,
+        "seed": 20261201,
+        "induced_events": 6
+      }
+    },
+    {
+      "experiment": "E6",
+      "family": "empirical_episode",
+      "base": "ep_congress-bills_n30_q3_uniform_partition",
+      "n": 30,
+      "models": {
+        "original": "57a2dc8794f8fe4473e73d697929de307a8ce5eadd0e3066967df6b7f101163d",
+        "static": "87f7033ce642b57c0fa0068170036fd75e59b072112537ee0e1c254d888ba734",
+        "reverse": "569cbf6b9dfe1ef2ce4c1e93444dfb3cd7f0bc667690540ab2cc74c4842acdc1"
+      },
+      "detail": {
+        "family": "empirical_episode",
+        "dataset": "congress-bills",
+        "core": "ep_congress-bills_n30_q3_uniform_partition",
+        "orientation": "primary",
+        "orientation_law": "uniform_partition",
+        "resolution": "primary",
+        "subnetwork_scope": "episode",
+        "quantile": 0.833333,
+        "binning": "event_count_physical",
+        "requested_binning": "event_count_physical",
+        "source_family": "congress-bills",
+        "original_case_metadata_sha256": "b249987ab1cc8ef11035f7ab91ce40e48414a74e336c9628641acd24f3a32bc5",
+        "raw_block_events": 1429,
+        "raw_block_sha256": "7eb45efbc08784438ffd564598a820aad0890cd9c81b94424ee6c19bd6ce0d91",
+        "model_durations": [
+          "22/125",
+          "218/125",
+          "182/125",
+          "78/125"
+        ],
+        "snapshot_block_mode": false,
+        "seed": 20261201,
+        "induced_events": 38
+      }
+    },
+    {
+      "experiment": "E6",
+      "family": "empirical_episode",
+      "base": "ep_congress-bills_n50_q0_uniform_partition",
+      "n": 50,
+      "models": {
+        "original": "7f0011f2a584c69f12aff0b3efb48cb52f74fa4ede28da2c7710d8cf9871a993",
+        "static": "c5fe25458760b827963ec9efa4c56eb42c272e6f06cf557663ea8be49204b978",
+        "reverse": "23c6023a1ec5fc1ab6ea23584e59b80947d334dd61e17b8a14434d98affeea2a"
+      },
+      "detail": {
+        "family": "empirical_episode",
+        "dataset": "congress-bills",
+        "core": "ep_congress-bills_n50_q0_uniform_partition",
+        "orientation": "primary",
+        "orientation_law": "uniform_partition",
+        "resolution": "primary",
+        "subnetwork_scope": "episode",
+        "quantile": 0.166667,
+        "binning": "event_count_physical",
+        "requested_binning": "event_count_physical",
+        "source_family": "congress-bills",
+        "original_case_metadata_sha256": "c17828d0f87f6382a3bd2dc4bf5b1951ab3658728f1156be1b0633e713d78867",
+        "raw_block_events": 2358,
+        "raw_block_sha256": "b07f7f397765ad47f67c1cbd221b7632a61f3a8107ae5b9434f5f8cf9d7d9342",
+        "model_durations": [
+          "64/67",
+          "54/67",
+          "74/67",
+          "76/67"
+        ],
+        "snapshot_block_mode": false,
+        "seed": 20261201,
+        "induced_events": 13
+      }
+    },
+    {
+      "experiment": "E6",
+      "family": "empirical_episode",
+      "base": "ep_congress-bills_n50_q1_uniform_partition",
+      "n": 50,
+      "models": {
+        "original": "39e7ce2277a2ca0dae51cb70c15f903593655463153893d1c491f337d62c854a",
+        "static": "2309b367c2b4019745765a8bad024e0b045b876a28aa7b2ba4885d1104a2533a",
+        "reverse": "14d5e7803dbeb44ea185852df80c559f28738eb3afb87331d69c0608f042d807"
+      },
+      "detail": {
+        "family": "empirical_episode",
+        "dataset": "congress-bills",
+        "core": "ep_congress-bills_n50_q1_uniform_partition",
+        "orientation": "primary",
+        "orientation_law": "uniform_partition",
+        "resolution": "primary",
+        "subnetwork_scope": "episode",
+        "quantile": 0.416667,
+        "binning": "event_count_physical",
+        "requested_binning": "event_count_physical",
+        "source_family": "congress-bills",
+        "original_case_metadata_sha256": "56168909a5e0cdcc52bcf5e4d51ad1ab5c16065a841269f010f6903893140518",
+        "raw_block_events": 2382,
+        "raw_block_sha256": "765ef7e865c1b9bc0830952ac40af5093c618768d588693cfd5ba6c8d64e2664",
+        "model_durations": [
+          "36/47",
+          "84/47",
+          "28/47",
+          "40/47"
+        ],
+        "snapshot_block_mode": false,
+        "seed": 20261201,
+        "induced_events": 12
+      }
+    },
+    {
+      "experiment": "E6",
+      "family": "empirical_episode",
+      "base": "ep_congress-bills_n50_q2_uniform_partition",
+      "n": 50,
+      "models": {
+        "original": "aa3da092b211188e050699f550dde2ac3a842966ef723f54515acc89fb58070c",
+        "static": "8449b0abb2e7e6a892c81779d8b61e99a559c578d3f878a1a8ab08d0bbc170a9",
+        "reverse": "797e58ca2ad13b6221c82bac6999a477d2c237bb1e4ce11cfd24727b5f7cefce"
+      },
+      "detail": {
+        "family": "empirical_episode",
+        "dataset": "congress-bills",
+        "core": "ep_congress-bills_n50_q2_uniform_partition",
+        "orientation": "primary",
+        "orientation_law": "uniform_partition",
+        "resolution": "primary",
+        "subnetwork_scope": "episode",
+        "quantile": 0.666667,
+        "binning": "event_count_physical",
+        "requested_binning": "event_count_physical",
+        "source_family": "congress-bills",
+        "original_case_metadata_sha256": "5bdfaa231b5f9af690de385cb524be14b57ee76819bda9585024544b34ee2f84",
+        "raw_block_events": 2380,
+        "raw_block_sha256": "e6310076e434a02660bd2eebd881e375de7659c61df1c4bbc050c3f4d2f10f55",
+        "model_durations": [
+          "18/23",
+          "53/46",
+          "85/46",
+          "5/23"
+        ],
+        "snapshot_block_mode": false,
+        "seed": 20261201,
+        "induced_events": 13
+      }
+    },
+    {
+      "experiment": "E6",
+      "family": "empirical_episode",
+      "base": "ep_congress-bills_n50_q3_uniform_partition",
+      "n": 50,
+      "models": {
+        "original": "bae3b6ae53003b505f14538ece439a6003b4441dd3e8a2366e675e664706d3fe",
+        "static": "76bbc6e0293c3b0ca7ee76ee603d7a34e0afe23e51f1fc0c2d35ec93f343fc24",
+        "reverse": "7cdcaa5a9fa0fc8e1cdf71f57e396b5c445d266d0e5a4e00526838e2eab238dc"
+      },
+      "detail": {
+        "family": "empirical_episode",
+        "dataset": "congress-bills",
+        "core": "ep_congress-bills_n50_q3_uniform_partition",
+        "orientation": "primary",
+        "orientation_law": "uniform_partition",
+        "resolution": "primary",
+        "subnetwork_scope": "episode",
+        "quantile": 0.916667,
+        "binning": "event_count_physical",
+        "requested_binning": "event_count_physical",
+        "source_family": "congress-bills",
+        "original_case_metadata_sha256": "48fe376f73bd8bd64f72d34f4dc986394e5874be46f5eafbc39fd7b8be554b4f",
+        "raw_block_events": 2393,
+        "raw_block_sha256": "59c04ccb8f814ed3baf9a87daacc78241da73da47fcb69c201474661084080d3",
+        "model_durations": [
+          "5/14",
+          "111/56",
+          "23/14",
+          "1/56"
+        ],
+        "snapshot_block_mode": false,
+        "seed": 20261201,
+        "induced_events": 6
+      }
+    },
+    {
+      "experiment": "E6",
+      "family": "empirical_episode",
+      "base": "ep_NDC-classes_n20_q1_uniform_partition",
+      "n": 20,
+      "models": {
+        "original": "653181e95cc720c9b520d7099ef160fd7ac115a33472b56121c2c6b54584e384",
+        "static": "1106bcf1939fc6f0c9b1a6171b3fa662ae2555e6c1d79be4ff137a255c371ae3",
+        "reverse": "683187a80e26cdfddcc95a2925ee85d28226c1b3c0ac0b5fa807f05700593a70"
+      },
+      "detail": {
+        "family": "empirical_episode",
+        "dataset": "NDC-classes",
+        "core": "ep_NDC-classes_n20_q1_uniform_partition",
+        "orientation": "primary",
+        "orientation_law": "uniform_partition",
+        "resolution": "primary",
+        "subnetwork_scope": "episode",
+        "quantile": 0.25,
+        "binning": "event_count_physical",
+        "requested_binning": "event_count_physical",
+        "source_family": "NDC-classes",
+        "original_case_metadata_sha256": "53cba622e1c7ff7514abbdb4f3f711b4c26361207f3823038d461b7d965355cf",
+        "raw_block_events": 959,
+        "raw_block_sha256": "3ca3eba961de2a315a0266e31c81b7da9b3d5ad73e0be2a0e62da4076186f310",
+        "model_durations": [
+          "97/49",
+          "155/196",
+          "51/98",
+          "139/196"
+        ],
+        "snapshot_block_mode": false,
+        "seed": 20261201,
+        "induced_events": 78
+      }
+    },
+    {
+      "experiment": "E6",
+      "family": "empirical_episode",
+      "base": "ep_NDC-classes_n20_q2_uniform_partition",
+      "n": 20,
+      "models": {
+        "original": "444e4325e4e91f2d7028ace1778fbe1010f2f3690a93ccb8bbb11ea68693e614",
+        "static": "478a0a9fc29b04bb3dbb26ebe426a8995b0bddbe1cc18682f985f3764bf5f49f",
+        "reverse": "d6a0ec9c6a7b5fa644c8d26bc54b26a5de3c622ee43cc93357f1c4a9f1b96493"
+      },
+      "detail": {
+        "family": "empirical_episode",
+        "dataset": "NDC-classes",
+        "core": "ep_NDC-classes_n20_q2_uniform_partition",
+        "orientation": "primary",
+        "orientation_law": "uniform_partition",
+        "resolution": "primary",
+        "subnetwork_scope": "episode",
+        "quantile": 0.5,
+        "binning": "event_count_physical",
+        "requested_binning": "event_count_physical",
+        "source_family": "NDC-classes",
+        "original_case_metadata_sha256": "26c3d26ce56d09114ad8d44cac49cfd3b5874acd7252afb8dd2f554c1da58f85",
+        "raw_block_events": 953,
+        "raw_block_sha256": "07ce10669ca394524df5bc43de58beebcf66765c4a10b7e6bc702e9a1345922b",
+        "model_durations": [
+          "122/89",
+          "8/89",
+          "152/89",
+          "74/89"
+        ],
+        "snapshot_block_mode": false,
+        "seed": 20261201,
+        "induced_events": 128
+      }
+    },
+    {
+      "experiment": "E6",
+      "family": "empirical_episode",
+      "base": "ep_NDC-classes_n20_q3_uniform_partition",
+      "n": 20,
+      "models": {
+        "original": "59c059124dce2f7268b27eafa250e01371fa64d466ace302f4eacde0658a746d",
+        "static": "f826b75b20ca8e42d58d72bf9c7b8f66a62c388a9e0ac43a6330a83e41afe2d3",
+        "reverse": "93bee822615299c5f6e812180ae9c57a08195321d4ce9fb9e03bc15079830de3"
+      },
+      "detail": {
+        "family": "empirical_episode",
+        "dataset": "NDC-classes",
+        "core": "ep_NDC-classes_n20_q3_uniform_partition",
+        "orientation": "primary",
+        "orientation_law": "uniform_partition",
+        "resolution": "primary",
+        "subnetwork_scope": "episode",
+        "quantile": 0.75,
+        "binning": "event_count_physical",
+        "requested_binning": "event_count_physical",
+        "source_family": "NDC-classes",
+        "original_case_metadata_sha256": "6c9ad4098b833dc1cf78f491f4f0153adc24bcdfe63bdd26b225df21d30812b4",
+        "raw_block_events": 959,
+        "raw_block_sha256": "4a26abcc2758c7c9eebb1eba6b01fce62fca6a56779f06f6be287f32f4f35a83",
+        "model_durations": [
+          "71/58",
+          "11/58",
+          "25/29",
+          "50/29"
+        ],
+        "snapshot_block_mode": false,
+        "seed": 20261201,
+        "induced_events": 65
+      }
+    },
+    {
+      "experiment": "E6",
+      "family": "empirical_episode",
+      "base": "ep_NDC-classes_n30_q0_uniform_partition",
+      "n": 30,
+      "models": {
+        "original": "fe984067d71e565b5c6a54d5d9c8ac2ce4bb7966c8022dfe80475f84d046eac9",
+        "static": "ac420259986ecf4015c57db97227ef5dcee87080476ef253878a260b32847f6d",
+        "reverse": "e33fbe3a0c75a156e71c488652fb53084b824ba57e2b0d9f0efa09acf5be4bb4"
+      },
+      "detail": {
+        "family": "empirical_episode",
+        "dataset": "NDC-classes",
+        "core": "ep_NDC-classes_n30_q0_uniform_partition",
+        "orientation": "primary",
+        "orientation_law": "uniform_partition",
+        "resolution": "primary",
+        "subnetwork_scope": "episode",
+        "quantile": 0.083333,
+        "binning": "event_count_physical",
+        "requested_binning": "event_count_physical",
+        "source_family": "NDC-classes",
+        "original_case_metadata_sha256": "82cd4d8dd227eea921e2e14612ef4a107c478610b6dd4603b240d96fb245e6f8",
+        "raw_block_events": 1440,
+        "raw_block_sha256": "f9922f1c309ec3020a359658ba1daac9a2b9a0c161086fb6af0d81386c1b19bc",
+        "model_durations": [
+          "3489/1733",
+          "358/1733",
+          "1337/1733",
+          "1748/1733"
+        ],
+        "snapshot_block_mode": false,
+        "seed": 20261201,
+        "induced_events": 111
+      }
+    },
+    {
+      "experiment": "E6",
+      "family": "empirical_episode",
+      "base": "ep_NDC-classes_n30_q1_uniform_partition",
+      "n": 30,
+      "models": {
+        "original": "7fc517929c9836cfe2f5d8fd07fb2f3260ff6a973964f2d4ed6b88e95d0dab4f",
+        "static": "467b4afdcfc21292f724246e6f7de5d5b0a8ed4785025fb6b31dc440b9e5063a",
+        "reverse": "d1d6df1fbf2b112b6c4201691ed87deb4d29bf70e49807e535b3dbacbbd9c846"
+      },
+      "detail": {
+        "family": "empirical_episode",
+        "dataset": "NDC-classes",
+        "core": "ep_NDC-classes_n30_q1_uniform_partition",
+        "orientation": "primary",
+        "orientation_law": "uniform_partition",
+        "resolution": "primary",
+        "subnetwork_scope": "episode",
+        "quantile": 0.333333,
+        "binning": "event_count_physical",
+        "requested_binning": "event_count_physical",
+        "source_family": "NDC-classes",
+        "original_case_metadata_sha256": "f58a3226004d9584eaf0212d037180c8e361dbab69752293dbb0d9a1d5f19437",
+        "raw_block_events": 1424,
+        "raw_block_sha256": "3d8f5ea61f77c96247dfde779f81eac89eaabf7a3be3e64737b953fd96a94f15",
+        "model_durations": [
+          "808/357",
+          "18/17",
+          "74/357",
+          "8/17"
+        ],
+        "snapshot_block_mode": false,
+        "seed": 20261201,
+        "induced_events": 66
+      }
+    },
+    {
+      "experiment": "E6",
+      "family": "empirical_episode",
+      "base": "ep_NDC-classes_n30_q3_uniform_partition",
+      "n": 30,
+      "models": {
+        "original": "17736c141193fd6fd42d1ea2f1eaaf61978c86bd81370559a579a15c2f0a37e5",
+        "static": "b4557c0b8607cb17e5e5dd018f785501e1194047d365c6a2ff8af272a25a8153",
+        "reverse": "cb5c55c852dad2ffb18dfe9167a5ace2f3f66ae1d95fed60e5b2ab87ce592ad8"
+      },
+      "detail": {
+        "family": "empirical_episode",
+        "dataset": "NDC-classes",
+        "core": "ep_NDC-classes_n30_q3_uniform_partition",
+        "orientation": "primary",
+        "orientation_law": "uniform_partition",
+        "resolution": "primary",
+        "subnetwork_scope": "episode",
+        "quantile": 0.833333,
+        "binning": "event_count_physical",
+        "requested_binning": "event_count_physical",
+        "source_family": "NDC-classes",
+        "original_case_metadata_sha256": "1f92c76971ecb2474d54a10f18d5571fb1e6578ad7a12faec3f53a5eb1d83bdc",
+        "raw_block_events": 1434,
+        "raw_block_sha256": "0d20d2997dc8b6d98b839281dc7d43afa2f9fe8773b11081cd71dba4862cb7f8",
+        "model_durations": [
+          "186/163",
+          "214/163",
+          "166/163",
+          "86/163"
+        ],
+        "snapshot_block_mode": false,
+        "seed": 20261201,
+        "induced_events": 169
+      }
+    },
+    {
+      "experiment": "E6",
+      "family": "empirical_episode",
+      "base": "ep_NDC-classes_n50_q0_uniform_partition",
+      "n": 50,
+      "models": {
+        "original": "bb0a807bdae2544bf11d662fb4ec770402e5ec1b2c3c4aa5e78e505b1143898e",
+        "static": "02e2cca1f116b7b2dc4cddb3c102bcb5fba39ee675bd5ccc0e278b14bf83949d",
+        "reverse": "2cab0f988de7bf9e65fc8ffb7da3b53c10b3c2804c6cf1a61083fc5441068f05"
+      },
+      "detail": {
+        "family": "empirical_episode",
+        "dataset": "NDC-classes",
+        "core": "ep_NDC-classes_n50_q0_uniform_partition",
+        "orientation": "primary",
+        "orientation_law": "uniform_partition",
+        "resolution": "primary",
+        "subnetwork_scope": "episode",
+        "quantile": 0.166667,
+        "binning": "event_count_physical",
+        "requested_binning": "event_count_physical",
+        "source_family": "NDC-classes",
+        "original_case_metadata_sha256": "dd02b686632c300ef0e55bb9ccf6506c2b465b53afdc74e4517466fbd363168d",
+        "raw_block_events": 2400,
+        "raw_block_sha256": "c4bb534ca97d535b2bdc34851f8af19a78dbb3a7d96c2ecd8124578a0ec8b987",
+        "model_durations": [
+          "1768/1533",
+          "670/1533",
+          "1426/1533",
+          "108/73"
+        ],
+        "snapshot_block_mode": false,
+        "seed": 20261201,
+        "induced_events": 375
+      }
+    },
+    {
+      "experiment": "E6",
+      "family": "empirical_episode",
+      "base": "ep_NDC-classes_n50_q1_uniform_partition",
+      "n": 50,
+      "models": {
+        "original": "c2e86e09abceb581e96a12133e526bb9b18001721c80771eb4fc63563971829b",
+        "static": "8fe658581d39a7aa7cdcfcd812cda195d6aed665193b1f06effd0319a99e39d4",
+        "reverse": "550602a4a1d19c65d8ac1a98eb286121f4e100a7480cdf2c79bc58c3997187b1"
+      },
+      "detail": {
+        "family": "empirical_episode",
+        "dataset": "NDC-classes",
+        "core": "ep_NDC-classes_n50_q1_uniform_partition",
+        "orientation": "primary",
+        "orientation_law": "uniform_partition",
+        "resolution": "primary",
+        "subnetwork_scope": "episode",
+        "quantile": 0.416667,
+        "binning": "event_count_physical",
+        "requested_binning": "event_count_physical",
+        "source_family": "NDC-classes",
+        "original_case_metadata_sha256": "24fdff15b3f3409d4869261cee4b3d806334f33865fa8581e1a2bd475bb16214",
+        "raw_block_events": 2394,
+        "raw_block_sha256": "979623a4a64056d0d6ced8b5b097bb4f5774286caa67de4905bbb7a1f257e4ce",
+        "model_durations": [
+          "532/373",
+          "624/373",
+          "158/373",
+          "178/373"
+        ],
+        "snapshot_block_mode": false,
+        "seed": 20261201,
+        "induced_events": 216
+      }
+    },
+    {
+      "experiment": "E6",
+      "family": "empirical_episode",
+      "base": "ep_NDC-classes_n50_q2_uniform_partition",
+      "n": 50,
+      "models": {
+        "original": "e82e250add3b7f8776cfbccf809cf6ff1e4f7f85e95620feb7efe6fca88d7298",
+        "static": "2640b537b509d42cdce2815aa5eaa63c43b7a892dd6db7ff18b00bfab3a9cd5c",
+        "reverse": "d6189af6a9b0484a1c8f80b8c0b51f5bdf87def78ba213c5fac12e2f1bbb9a82"
+      },
+      "detail": {
+        "family": "empirical_episode",
+        "dataset": "NDC-classes",
+        "core": "ep_NDC-classes_n50_q2_uniform_partition",
+        "orientation": "primary",
+        "orientation_law": "uniform_partition",
+        "resolution": "primary",
+        "subnetwork_scope": "episode",
+        "quantile": 0.666667,
+        "binning": "event_count_physical",
+        "requested_binning": "event_count_physical",
+        "source_family": "NDC-classes",
+        "original_case_metadata_sha256": "77db071fd8d20f67da8142172cfc6ebb1d63a88609175ff8ea59e324de0a9265",
+        "raw_block_events": 2377,
+        "raw_block_sha256": "aed08866450086529adcd9971fe91d9964241e727c82f1fd36a4c1d00fb18e27",
+        "model_durations": [
+          "372/299",
+          "314/299",
+          "210/299",
+          "300/299"
+        ],
+        "snapshot_block_mode": false,
+        "seed": 20261201,
+        "induced_events": 126
+      }
+    },
+    {
+      "experiment": "E6",
+      "family": "empirical_episode",
+      "base": "ep_NDC-classes_n50_q3_uniform_partition",
+      "n": 50,
+      "models": {
+        "original": "ec869cefe89fcdd85876c992f5a681d277e018cb4e39fd659c3972b98f89c3e8",
+        "static": "473536db9e80076a9b388b3bd80ff3b19e586fefe45f6c2576c1cb1e2c00a99e",
+        "reverse": "731054061fc343034ec13ecb0b8c35488e50e2e93b843e10226dfb762b9955cd"
+      },
+      "detail": {
+        "family": "empirical_episode",
+        "dataset": "NDC-classes",
+        "core": "ep_NDC-classes_n50_q3_uniform_partition",
+        "orientation": "primary",
+        "orientation_law": "uniform_partition",
+        "resolution": "primary",
+        "subnetwork_scope": "episode",
+        "quantile": 0.916667,
+        "binning": "event_count_physical",
+        "requested_binning": "event_count_physical",
+        "source_family": "NDC-classes",
+        "original_case_metadata_sha256": "48e4f085f92f8339e65c04d0af28333b177f49904ae2cf6df9c1432a1a419462",
+        "raw_block_events": 2389,
+        "raw_block_sha256": "b2bef445b215e62d7813a0ecd26f99bc3d0f19c8d60ce01bec1197e96e980f31",
+        "model_durations": [
+          "149/119",
+          "93/119",
+          "135/119",
+          "99/119"
+        ],
+        "snapshot_block_mode": false,
+        "seed": 20261201,
+        "induced_events": 367
+      }
+    }
+  ],
+  "planned_cases": [
+    {
+      "case_id": "ep_contact-high-school_n20_q0_uniform_partition",
+      "dataset": "contact-high-school",
+      "n": 20,
+      "episode": 0,
+      "source_family": "contact-high-school",
+      "native_direction": 0,
+      "block_events": 940,
+      "block_event_ids_sha256": "b9e8399aaf2ef446aeb31135999f34358c786dd5e05caeb18da56605f52d6cf4",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_contact-high-school_n20_q1_uniform_partition",
+      "dataset": "contact-high-school",
+      "n": 20,
+      "episode": 1,
+      "source_family": "contact-high-school",
+      "native_direction": 0,
+      "block_events": 941,
+      "block_event_ids_sha256": "ab818699409e4ba9fc2e18ba3511b682ce9a44910a69cd6d4af0a636818feb6d",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_contact-high-school_n20_q2_uniform_partition",
+      "dataset": "contact-high-school",
+      "n": 20,
+      "episode": 2,
+      "source_family": "contact-high-school",
+      "native_direction": 0,
+      "block_events": 947,
+      "block_event_ids_sha256": "ef112491827a76b89d39fa2a809d695e115f51bb6c4e87d401357467393d78f2",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_contact-high-school_n20_q3_uniform_partition",
+      "dataset": "contact-high-school",
+      "n": 20,
+      "episode": 3,
+      "source_family": "contact-high-school",
+      "native_direction": 0,
+      "block_events": 957,
+      "block_event_ids_sha256": "18617de4c78241c885a1c38c9e93cc367286e61bd365233e3b6b0ee33fd7a77a",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_contact-high-school_n30_q0_uniform_partition",
+      "dataset": "contact-high-school",
+      "n": 30,
+      "episode": 0,
+      "source_family": "contact-high-school",
+      "native_direction": 0,
+      "block_events": 1437,
+      "block_event_ids_sha256": "9be59d5ec95963bd5165e15e1cba4c9ee89bf8a0a3f36cf0b425414dfdaa613e",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_contact-high-school_n30_q1_uniform_partition",
+      "dataset": "contact-high-school",
+      "n": 30,
+      "episode": 1,
+      "source_family": "contact-high-school",
+      "native_direction": 0,
+      "block_events": 1440,
+      "block_event_ids_sha256": "473464918c5032b4d56ab79a631d1da5a4a98dd4555ad258147b6f5d80d91e98",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_contact-high-school_n30_q2_uniform_partition",
+      "dataset": "contact-high-school",
+      "n": 30,
+      "episode": 2,
+      "source_family": "contact-high-school",
+      "native_direction": 0,
+      "block_events": 1427,
+      "block_event_ids_sha256": "4309d48c3a2ff785016defb6232a6ba7ebb17b23629324f41c0bef4e4625a79b",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_contact-high-school_n30_q3_uniform_partition",
+      "dataset": "contact-high-school",
+      "n": 30,
+      "episode": 3,
+      "source_family": "contact-high-school",
+      "native_direction": 0,
+      "block_events": 1439,
+      "block_event_ids_sha256": "c048795d96959333a334253b209a34a18c6231ac8ec49e6769ed1647f21e41c8",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_contact-high-school_n50_q0_uniform_partition",
+      "dataset": "contact-high-school",
+      "n": 50,
+      "episode": 0,
+      "source_family": "contact-high-school",
+      "native_direction": 0,
+      "block_events": 2400,
+      "block_event_ids_sha256": "57326bac0f5201600347b66b0b82231c9a56e03bb41c1be7a8277ed983fd5d71",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_contact-high-school_n50_q1_uniform_partition",
+      "dataset": "contact-high-school",
+      "n": 50,
+      "episode": 1,
+      "source_family": "contact-high-school",
+      "native_direction": 0,
+      "block_events": 2397,
+      "block_event_ids_sha256": "7518db0e6c19fe07a4db52a4797dab45cb29c07c6d08a36d722ddace7fcae617",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_contact-high-school_n50_q2_uniform_partition",
+      "dataset": "contact-high-school",
+      "n": 50,
+      "episode": 2,
+      "source_family": "contact-high-school",
+      "native_direction": 0,
+      "block_events": 2397,
+      "block_event_ids_sha256": "fe9809d7a4cc62a8fbf29f7aa54f83018eb362be0fe13f7a9fb9cef906a9b894",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_contact-high-school_n50_q3_uniform_partition",
+      "dataset": "contact-high-school",
+      "n": 50,
+      "episode": 3,
+      "source_family": "contact-high-school",
+      "native_direction": 0,
+      "block_events": 2372,
+      "block_event_ids_sha256": "4a10165cf5fc84324151e7b85b2c7daabc3027cdf65ad1e4f8c4e0ec06921668",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_contact-primary-school_n20_q0_uniform_partition",
+      "dataset": "contact-primary-school",
+      "n": 20,
+      "episode": 0,
+      "source_family": "contact-primary-school",
+      "native_direction": 0,
+      "block_events": 937,
+      "block_event_ids_sha256": "a4bc10a404731790a3b46e6c17aa46f7a911e842cb2232784a740c14e17daf2f",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_contact-primary-school_n20_q1_uniform_partition",
+      "dataset": "contact-primary-school",
+      "n": 20,
+      "episode": 1,
+      "source_family": "contact-primary-school",
+      "native_direction": 0,
+      "block_events": 956,
+      "block_event_ids_sha256": "8556d135ee655e845d4ebcb8e47b3abb2c6be7e748837faf28f0f14cda3e9252",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_contact-primary-school_n20_q2_uniform_partition",
+      "dataset": "contact-primary-school",
+      "n": 20,
+      "episode": 2,
+      "source_family": "contact-primary-school",
+      "native_direction": 0,
+      "block_events": 950,
+      "block_event_ids_sha256": "25b0b1ca4e93ad5eb2ef9baac4cc59cb2970dd0ab8491ab35950af2cf7145363",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_contact-primary-school_n20_q3_uniform_partition",
+      "dataset": "contact-primary-school",
+      "n": 20,
+      "episode": 3,
+      "source_family": "contact-primary-school",
+      "native_direction": 0,
+      "block_events": 950,
+      "block_event_ids_sha256": "174459a0aaae7674c99f9bd6ded8bef6b2c670361f4a47675a5a3be506d5a32a",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_contact-primary-school_n30_q0_uniform_partition",
+      "dataset": "contact-primary-school",
+      "n": 30,
+      "episode": 0,
+      "source_family": "contact-primary-school",
+      "native_direction": 0,
+      "block_events": 1399,
+      "block_event_ids_sha256": "ad70fcb28d6045c824c1b3e37bb52366df10e42cade69aada3df25d0e2874f39",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_contact-primary-school_n30_q1_uniform_partition",
+      "dataset": "contact-primary-school",
+      "n": 30,
+      "episode": 1,
+      "source_family": "contact-primary-school",
+      "native_direction": 0,
+      "block_events": 1433,
+      "block_event_ids_sha256": "6f96f8d6588db9d94edf2bf2b6d46c19414445028852a0cd6081f7994759ef23",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_contact-primary-school_n30_q2_uniform_partition",
+      "dataset": "contact-primary-school",
+      "n": 30,
+      "episode": 2,
+      "source_family": "contact-primary-school",
+      "native_direction": 0,
+      "block_events": 1435,
+      "block_event_ids_sha256": "9f0a7d59fe9c5892ea4ebe0ffe285d5084a69b186519baa057caf19906da9568",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_contact-primary-school_n30_q3_uniform_partition",
+      "dataset": "contact-primary-school",
+      "n": 30,
+      "episode": 3,
+      "source_family": "contact-primary-school",
+      "native_direction": 0,
+      "block_events": 1418,
+      "block_event_ids_sha256": "c714d9ac491c5297f781a770c41cc1316c56ad804c93ad3225d9a0677ff80ad0",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_contact-primary-school_n50_q0_uniform_partition",
+      "dataset": "contact-primary-school",
+      "n": 50,
+      "episode": 0,
+      "source_family": "contact-primary-school",
+      "native_direction": 0,
+      "block_events": 2374,
+      "block_event_ids_sha256": "8387cf3cd08e5eb4e4bbb2f3575fe2d7ae14b2ae4e95d0a78cd40d64dd419426",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_contact-primary-school_n50_q1_uniform_partition",
+      "dataset": "contact-primary-school",
+      "n": 50,
+      "episode": 1,
+      "source_family": "contact-primary-school",
+      "native_direction": 0,
+      "block_events": 2396,
+      "block_event_ids_sha256": "53c451e64b0b6160200b8f4cab1f6e5798ce9954bb5628c2d20e2b08df181e35",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_contact-primary-school_n50_q2_uniform_partition",
+      "dataset": "contact-primary-school",
+      "n": 50,
+      "episode": 2,
+      "source_family": "contact-primary-school",
+      "native_direction": 0,
+      "block_events": 2371,
+      "block_event_ids_sha256": "8ce2f6a068fd24f7857eedd1c7cc75950707c93a5c4d523d41504f3994261162",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_contact-primary-school_n50_q3_uniform_partition",
+      "dataset": "contact-primary-school",
+      "n": 50,
+      "episode": 3,
+      "source_family": "contact-primary-school",
+      "native_direction": 0,
+      "block_events": 2399,
+      "block_event_ids_sha256": "3549b4191b612cc8190fe39c3fccc1015c50e422cc5a616cbea4c6a86b12be1c",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_congress-bills_n20_q0_uniform_partition",
+      "dataset": "congress-bills",
+      "n": 20,
+      "episode": 0,
+      "source_family": "congress-bills",
+      "native_direction": 0,
+      "block_events": 11,
+      "block_event_ids_sha256": "27b473ff0521d11a4fa44ddf6c6c15f4beb7dd6155e7b67caabfe2784f5cd41e",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_congress-bills_n20_q1_uniform_partition",
+      "dataset": "congress-bills",
+      "n": 20,
+      "episode": 1,
+      "source_family": "congress-bills",
+      "native_direction": 0,
+      "block_events": 899,
+      "block_event_ids_sha256": "9ed657f9edd961f5e4e51886c6eeefae8524e32805bf78fa5384639a844602ff",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_congress-bills_n20_q2_uniform_partition",
+      "dataset": "congress-bills",
+      "n": 20,
+      "episode": 2,
+      "source_family": "congress-bills",
+      "native_direction": 0,
+      "block_events": 930,
+      "block_event_ids_sha256": "6a9bc1ae0b16988b824fa3fa0eb556377672cb5dc6135781d156b9577212058a",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_congress-bills_n20_q3_uniform_partition",
+      "dataset": "congress-bills",
+      "n": 20,
+      "episode": 3,
+      "source_family": "congress-bills",
+      "native_direction": 0,
+      "block_events": 931,
+      "block_event_ids_sha256": "fc558241c2a401e355b98cf7ecf5781d058cbb293f5b9c33afc1b57e5f7480ba",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_congress-bills_n30_q0_uniform_partition",
+      "dataset": "congress-bills",
+      "n": 30,
+      "episode": 0,
+      "source_family": "congress-bills",
+      "native_direction": 0,
+      "block_events": 1401,
+      "block_event_ids_sha256": "95b1a9f218b69fdee53691185fa0afa7d1a825e4d0c442ff693549a2c85c7818",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_congress-bills_n30_q1_uniform_partition",
+      "dataset": "congress-bills",
+      "n": 30,
+      "episode": 1,
+      "source_family": "congress-bills",
+      "native_direction": 0,
+      "block_events": 1388,
+      "block_event_ids_sha256": "3d82255d1c5fd72cd955558c91d31d3b3123baba1e21d0b09693119b4fdfb973",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_congress-bills_n30_q2_uniform_partition",
+      "dataset": "congress-bills",
+      "n": 30,
+      "episode": 2,
+      "source_family": "congress-bills",
+      "native_direction": 0,
+      "block_events": 1416,
+      "block_event_ids_sha256": "e3bc8268a8713e7a73b29c0d822aeb0a110b55444d9b2928749ee59a8bbc1607",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_congress-bills_n30_q3_uniform_partition",
+      "dataset": "congress-bills",
+      "n": 30,
+      "episode": 3,
+      "source_family": "congress-bills",
+      "native_direction": 0,
+      "block_events": 1429,
+      "block_event_ids_sha256": "7eb45efbc08784438ffd564598a820aad0890cd9c81b94424ee6c19bd6ce0d91",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_congress-bills_n50_q0_uniform_partition",
+      "dataset": "congress-bills",
+      "n": 50,
+      "episode": 0,
+      "source_family": "congress-bills",
+      "native_direction": 0,
+      "block_events": 2358,
+      "block_event_ids_sha256": "b07f7f397765ad47f67c1cbd221b7632a61f3a8107ae5b9434f5f8cf9d7d9342",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_congress-bills_n50_q1_uniform_partition",
+      "dataset": "congress-bills",
+      "n": 50,
+      "episode": 1,
+      "source_family": "congress-bills",
+      "native_direction": 0,
+      "block_events": 2382,
+      "block_event_ids_sha256": "765ef7e865c1b9bc0830952ac40af5093c618768d588693cfd5ba6c8d64e2664",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_congress-bills_n50_q2_uniform_partition",
+      "dataset": "congress-bills",
+      "n": 50,
+      "episode": 2,
+      "source_family": "congress-bills",
+      "native_direction": 0,
+      "block_events": 2380,
+      "block_event_ids_sha256": "e6310076e434a02660bd2eebd881e375de7659c61df1c4bbc050c3f4d2f10f55",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_congress-bills_n50_q3_uniform_partition",
+      "dataset": "congress-bills",
+      "n": 50,
+      "episode": 3,
+      "source_family": "congress-bills",
+      "native_direction": 0,
+      "block_events": 2393,
+      "block_event_ids_sha256": "59c04ccb8f814ed3baf9a87daacc78241da73da47fcb69c201474661084080d3",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_NDC-classes_n20_q0_uniform_partition",
+      "dataset": "NDC-classes",
+      "n": 20,
+      "episode": 0,
+      "source_family": "NDC-classes",
+      "native_direction": 0,
+      "block_events": 562,
+      "block_event_ids_sha256": "9d167bd9b7884d54344eb12a648ee0e612e83531a859023a4fc9c5df8753ff82",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_NDC-classes_n20_q1_uniform_partition",
+      "dataset": "NDC-classes",
+      "n": 20,
+      "episode": 1,
+      "source_family": "NDC-classes",
+      "native_direction": 0,
+      "block_events": 959,
+      "block_event_ids_sha256": "3ca3eba961de2a315a0266e31c81b7da9b3d5ad73e0be2a0e62da4076186f310",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_NDC-classes_n20_q2_uniform_partition",
+      "dataset": "NDC-classes",
+      "n": 20,
+      "episode": 2,
+      "source_family": "NDC-classes",
+      "native_direction": 0,
+      "block_events": 953,
+      "block_event_ids_sha256": "07ce10669ca394524df5bc43de58beebcf66765c4a10b7e6bc702e9a1345922b",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_NDC-classes_n20_q3_uniform_partition",
+      "dataset": "NDC-classes",
+      "n": 20,
+      "episode": 3,
+      "source_family": "NDC-classes",
+      "native_direction": 0,
+      "block_events": 959,
+      "block_event_ids_sha256": "4a26abcc2758c7c9eebb1eba6b01fce62fca6a56779f06f6be287f32f4f35a83",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_NDC-classes_n30_q0_uniform_partition",
+      "dataset": "NDC-classes",
+      "n": 30,
+      "episode": 0,
+      "source_family": "NDC-classes",
+      "native_direction": 0,
+      "block_events": 1440,
+      "block_event_ids_sha256": "f9922f1c309ec3020a359658ba1daac9a2b9a0c161086fb6af0d81386c1b19bc",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_NDC-classes_n30_q1_uniform_partition",
+      "dataset": "NDC-classes",
+      "n": 30,
+      "episode": 1,
+      "source_family": "NDC-classes",
+      "native_direction": 0,
+      "block_events": 1424,
+      "block_event_ids_sha256": "3d8f5ea61f77c96247dfde779f81eac89eaabf7a3be3e64737b953fd96a94f15",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_NDC-classes_n30_q2_uniform_partition",
+      "dataset": "NDC-classes",
+      "n": 30,
+      "episode": 2,
+      "source_family": "NDC-classes",
+      "native_direction": 0,
+      "block_events": 1439,
+      "block_event_ids_sha256": "1cda320132013d9495774563a03e878fb1795c497110b7168c9ea88f8643fb7f",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_NDC-classes_n30_q3_uniform_partition",
+      "dataset": "NDC-classes",
+      "n": 30,
+      "episode": 3,
+      "source_family": "NDC-classes",
+      "native_direction": 0,
+      "block_events": 1434,
+      "block_event_ids_sha256": "0d20d2997dc8b6d98b839281dc7d43afa2f9fe8773b11081cd71dba4862cb7f8",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_NDC-classes_n50_q0_uniform_partition",
+      "dataset": "NDC-classes",
+      "n": 50,
+      "episode": 0,
+      "source_family": "NDC-classes",
+      "native_direction": 0,
+      "block_events": 2400,
+      "block_event_ids_sha256": "c4bb534ca97d535b2bdc34851f8af19a78dbb3a7d96c2ecd8124578a0ec8b987",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_NDC-classes_n50_q1_uniform_partition",
+      "dataset": "NDC-classes",
+      "n": 50,
+      "episode": 1,
+      "source_family": "NDC-classes",
+      "native_direction": 0,
+      "block_events": 2394,
+      "block_event_ids_sha256": "979623a4a64056d0d6ced8b5b097bb4f5774286caa67de4905bbb7a1f257e4ce",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_NDC-classes_n50_q2_uniform_partition",
+      "dataset": "NDC-classes",
+      "n": 50,
+      "episode": 2,
+      "source_family": "NDC-classes",
+      "native_direction": 0,
+      "block_events": 2377,
+      "block_event_ids_sha256": "aed08866450086529adcd9971fe91d9964241e727c82f1fd36a4c1d00fb18e27",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    },
+    {
+      "case_id": "ep_NDC-classes_n50_q3_uniform_partition",
+      "dataset": "NDC-classes",
+      "n": 50,
+      "episode": 3,
+      "source_family": "NDC-classes",
+      "native_direction": 0,
+      "block_events": 2389,
+      "block_event_ids_sha256": "b2bef445b215e62d7813a0ecd26f99bc3d0f19c8d60ce01bec1197e96e980f31",
+      "events_reused_from_earlier_blocks": 0,
+      "snapshot_block_mode": false
+    }
+  ],
+  "fixture_only": false,
+  "case_metadata_hashes": {
+    "84d846b673d318b8097cd45c2e0a75179965d7f2271794ac6a2e6e0999902e1f": "90e29cf6716fd1d46d75e0ccb56a8b7a73c379203b843087a26eccf65e46ed46",
+    "04221bc6c47b39b0533f93526646a3c593bde91f6c126036769dc53912da9ad1": "133bff1886aa079b81ac11240047fa6792edb4800f20273a41be3116c3f4402f",
+    "3860c4dcac9de58dcaf5116e130fb63e4acead55b991e07a5af71f5e5305a00f": "272eee6162a2ac35d6f6a8644868383e1b4ec19971ffe916f65284bebad8f03a",
+    "e4159737096ee2a8d88b16442775718ec5547f17c4fcd8d870a32beff52e402b": "bf196b02b5a6defd144b781efc95da81cc84633350b7bdcbfb34c29040ed31d8",
+    "09e3e4d3f5bc40b778689fc8ce426864e6269be6e049e89a247f1c79e506c468": "b33020f7e0c8955c330b0b87d3636b9e6bf9f86138a82a1ab0a13ec77f7d4291",
+    "3acc115271737bec33a466e0cb451dc075a2fdb3c9d2d5a7e510bfb41348841f": "244ab6935779861288fe1017ff14d40b5bf8c64cccd5b9f3b9d555898c8a71e9",
+    "f51d967b8f2f40eb383dda24b9bb13310ed221ce0a0af1bff358234757f2e6e5": "75cb6a42eb62e76b744056615ff1169f89f281837967de1a747fe6a2b3e58a2c",
+    "0ff10063efea709c19383bec6b313db29bc7e80c99238b2e577338cec03191ca": "98a19fed7b29473fbc3e1b792bd00523eda7424f444f553ef7a74cca086004e0",
+    "b40f6708b2c515b0696f9197b0a138993341f75431f304200f9a2ab9ac4a5fcd": "a81a7703fa52360cc832157e9cc7a5e8c5e468255a8e95b2a640fb70e1224592",
+    "51419daf3b9e8820cd888a05059eee0216ba24e5e1cf8a426b0d2b041bbb06e1": "288d257d51a7233f2ce691f0b023b556937f95b6d7d24c1e6a72aa59d2cf1399",
+    "fc720f30fddec6402b115ea616bf45e848d6ea82c26f396dd31c45a97e8151f1": "73508f6ae01b37d96d44200c7952c286d7eb5e1ab5b95bc16dc62fbe932b952f",
+    "1780d53520f4ffb7959ba684c1336f098573d4c44973373f035470ba6f3b9454": "be9dc4cdc477afc41823b600035e61da0b4c0505d7b364a57489835ac9793f93",
+    "08a90aa8bdf4370e0ef86a2c5a454970beb0ccbb8577f591d6a1827aef443d72": "28ac7fe6921da43707b4574098fc882059c7db290eaca06be8ca606bba305521",
+    "33de144ba509b459656d209dfa776caf15cf328c0b7072ce854d99eeafcd2091": "101306f655083dfb05ca14c2c6e085ff3f2e7115992412a5566b0d37ed216b6e",
+    "faa855454ac111c9c9cfb41d54ae8113bc450c929166942e1a6bb13e775bdc03": "150a6a0bdffc594b4e1789a8f9412fdc36f1db54cbf818b004337e6ff86d3da9",
+    "719ffba8dd58f55762974e3d3317c2d0f00db98bc25f554a12ed22e4a2ae8951": "7281f2884b874939be43a56bc6b52dae4a03d89cbe3d094ee7c5b72b64955e5b",
+    "4ce509af0af8566cbd04e1a73f71222fea0cdd14f5d845a8e7ef1d16451c3797": "626875a0b8c6ad5df49be7074af64eb1e135b70d26d91c6528e9d6e0c3240331",
+    "3f326a69b278e07c91d2651749eac7ce3f3fdb7b78c73ae24f8688f178ece863": "8fad15f04ef06361406e5febbec175b442639a88115bf340ee4a034436d9f830",
+    "1efd11a2e04097e8ac88823840901e193f9fca33af23204516b29a77dc7b158c": "100bbf1099c0de52deca0879e9cb414aee7ea4e4f7cc155938785264375aff9d",
+    "c2caeec39ff5ff5ccff2d02986d68b956c3e5e222b69c3e7b6b33f3ffe4d08a2": "a06699ff4626f9056f3209c2517c7305dd428dfc103219828fc7be9523b1bbe2",
+    "39fa2b6297464bcb0b046a98a63fc9c2f8ef224b1f5920e0e9fc02184ac9dc60": "0ae3e601bd298f0576ec2b54ad0ab833c80aedc39c0160cdcc91023f998b9d7e",
+    "3970867c080dd11d3b222f6923f850386a220839402c2040ab72dfad0c197ea8": "4b51dacc540d1a41271fc80c8feaf69fd4ff7d7c94bfa76dd67970f5fb22106a",
+    "6f07672bcb5124bdfc550c35808b090261f65806c2f4894b3312aa80eddb2be0": "554af3e96df948df8b0cab22044eb2cf8a001aacdddc814964b7374ddf06cd8a",
+    "4e098e56a990e087392d0e875bbfb54a92dbd093fb0b7197d71d49d076bab170": "b200efa525123f29efdfced392ca7736326684dec6d115054758f413cadcf2e6",
+    "a39ac32672c2212ee2694f87beaa4b885d3e83599dd81bbe6e4be7581b416274": "2128b97f16b79a7385349b575f1911383ca37b4e6d39aaab962561d588905545",
+    "d3af192f89742bbd37e12f236282eecfcde395ee7a86049510c10c848721e57c": "ef56ae0ee4dfacfe87c244ac6a79c76615fe4a207cfeb9aca1c494d25d776bc4",
+    "68e7f23574704206d3041aedf3c31bbffb787332638539f8df59690a71f930f3": "6730b65cca87076add1c43138ca3d23a68fbd786b1ce055826d36752b569adba",
+    "10eb0759e733cf100465c3423be5edaf6843fe09c07cdfbf8cc89a1b41d01451": "8ceee22ecffaedf5ebe1d4793b722585ec8c4188ed598b581d20738fd3794e02",
+    "c574f0e9f4048d557814d4fe2fcc2abe7fa3b21cf0bd3073292511f18d9d5933": "705e6d95fe027151e3c74cd68ad79f34028902d25ce2dcfaad6199b525baab02",
+    "3cffc153bb2427a25e9bb3a9123bc8700bdf593ea24bd55219e4c4e7579dd173": "2b3c9659b749f468c56e7c7e9906c2afa33940538bac251b365ffe17575098e3",
+    "89256412b99c8642fad3a1e6a831e491a092a67e7526166c4148a2c34424ee09": "a6704f251c7ea8c5a11b9a5361e865ea6a964b5ac5fdf0a0a2802dc6da836925",
+    "758c3a123d9b7dc8fc96c8f76d0118c0e3c17b5899d476a6090a9736f932476a": "f89bb9dd8693ddba06e8cb67a6cfb6cc13e65af08d5db7ad5af5a1117f7b3219",
+    "189ad06e63cd80487ae91b460dfff687322f674e469c37a05896a46f683fc797": "a5bf3bdb9d502e5ef60aa5afe8439459a813bb370fb229ca042b0b2cef17fd39",
+    "0d2f9956c2176280168cec2d298fd76478ad4db2299697bc75d299b3b61c279f": "f4117b3837a9d99c04333f2ab9c8ca2fcaecb674d514d6a7f06d18619b78d3c5",
+    "20f2bb9847e88128bcb892ed98eb050a9107ef5a0c609d4ceedae44ae73afe82": "20037c7ee333b823d3d3dc14275570c4618d928aafd1a35d3b33dcf34aef88ba",
+    "80040a658a71ec28b33c3c42a3e450c48e00d4d88a8881018c43859bac2644f8": "d82511b9a4d4cb7d39cff138dff4d857e4df54d6d47ff290103c3e1cebea3575",
+    "7917c1b7e9f34c14eee43748da4827a7e32072bb7657744a7ca7639afc123410": "ad13405f850fe7f44948399cc8a37f8799fe1e3102c30cea73fa102da63171fc",
+    "07da9069ad481b2550b1791fcab210fdcc4cfca105738c35bc458fee1f2628b6": "00a7ec9430e3a4e3ee33e0d6e88aba8592aa8bad0b3e8fddca6a8bb500cc5c2e",
+    "581e9010e0416c5c8a5d949fa7167331170ea38437f728f4328b4dc5d6f4808a": "396727fb2ecfe886076dadb94947a5ea1c073a5bc3ac85dd15a058f65091a725",
+    "a0ea0f350739a078e159dcdac350d9cfc340d0277c5ae361aa5a7ee934bb84ee": "e2eb467fb7486f1c2a451c6646bab488f995df82b0c56401af13fb90952733a4",
+    "4cccc1d1f08e264aa4d27986516e5627598a650778c05dea7cf986128822fcc4": "0717e71758dc473915c551e57f3b2e0326dab3a95480d49d8d3d56cc0dd0c08e",
+    "1f08ff81d26423eb1793959c108e24dc00ccad4092f7974354f1b5be7105e5d6": "5e2fd0ac0bdd954736af56b8139bad0f9794df690f0fea4e9b62bc80f33ff0af",
+    "dbf0bf1234d1e710fc1a7ad50699f33f4416f96aa0b44ff06f3c7b6b70f8ea1c": "635e6f935f7e7605d0efe72f3d279cd0def88a90942245d1ea9637790051a90f",
+    "97f4d5c35e9c745befd4f864ad5e93c10c686188974ecb6f734df6bbcd243acb": "5abec031925056c53d8e9e62f46cc9ddb829a6df5eb52f1ff656cc3a9ab8a945",
+    "77654260c4ba142e6c034a0fab9ae9cdbae1f207308b9040f8b901628e1fe4f5": "910cd509b0ecd81948b13a5df4bfd71c03f13e2650e8a20a223264d2b03d8d4c",
+    "948d33968796bf5060c748e300c0b727ae5182db94d72ecc0cd9eae5e7ac6ebd": "915e5a65d7a8cc9785d2c0620a9a702d1a839c9dcbaa603d3d4bab333c04fdf6",
+    "157832c318f783bc307d1f20ca5983c49c77e1c68faf6ceb08b4ae470c792d39": "14fa92560a70ed766b2e9092dfd30f56aa785e0ec9d77b38b6ba0a0977fb222e",
+    "61f4175c9a81254b03870221465de9fa480758f9513fda3ba934bf298bb763ad": "8eb6a159de4ce6c0fecab582cb2d655238b92fd98cfa6127da1ad8060a16b250",
+    "57a2dc8794f8fe4473e73d697929de307a8ce5eadd0e3066967df6b7f101163d": "b249987ab1cc8ef11035f7ab91ce40e48414a74e336c9628641acd24f3a32bc5",
+    "87f7033ce642b57c0fa0068170036fd75e59b072112537ee0e1c254d888ba734": "88cfc5782d18ccba8cdb44021423485a6c20232a75ec79af8d45f49f366fbb62",
+    "569cbf6b9dfe1ef2ce4c1e93444dfb3cd7f0bc667690540ab2cc74c4842acdc1": "65635e81437a825020bea0434e274d002ed3cbe680c479e61ea7e9cb2eed46ba",
+    "7f0011f2a584c69f12aff0b3efb48cb52f74fa4ede28da2c7710d8cf9871a993": "c17828d0f87f6382a3bd2dc4bf5b1951ab3658728f1156be1b0633e713d78867",
+    "c5fe25458760b827963ec9efa4c56eb42c272e6f06cf557663ea8be49204b978": "9b56c370e0cab81f2b99681888be885c4afe6d2964fe5fa60c6c0ff929296a2f",
+    "23c6023a1ec5fc1ab6ea23584e59b80947d334dd61e17b8a14434d98affeea2a": "dbb8b3827bccde1d46d725a31cb272691c15284630cb768b1f888e4206bfed38",
+    "39e7ce2277a2ca0dae51cb70c15f903593655463153893d1c491f337d62c854a": "56168909a5e0cdcc52bcf5e4d51ad1ab5c16065a841269f010f6903893140518",
+    "2309b367c2b4019745765a8bad024e0b045b876a28aa7b2ba4885d1104a2533a": "be8083e0a2173e66f664c29123eb44c137a052359f04285e6aabbc01659833db",
+    "14d5e7803dbeb44ea185852df80c559f28738eb3afb87331d69c0608f042d807": "e88f1481c189ccb120d2ea6c8b0df7e703a4b35cfdb3a475441b690448476818",
+    "aa3da092b211188e050699f550dde2ac3a842966ef723f54515acc89fb58070c": "5bdfaa231b5f9af690de385cb524be14b57ee76819bda9585024544b34ee2f84",
+    "8449b0abb2e7e6a892c81779d8b61e99a559c578d3f878a1a8ab08d0bbc170a9": "2397b6de224df851fb41402a06bcb01cfbeef630918da66c5314904cd1a00cc7",
+    "797e58ca2ad13b6221c82bac6999a477d2c237bb1e4ce11cfd24727b5f7cefce": "face4a9903c0e1517d97a81dd0a10f14cbacd4a921a1b793a9a1f6b356e643d6",
+    "bae3b6ae53003b505f14538ece439a6003b4441dd3e8a2366e675e664706d3fe": "48fe376f73bd8bd64f72d34f4dc986394e5874be46f5eafbc39fd7b8be554b4f",
+    "76bbc6e0293c3b0ca7ee76ee603d7a34e0afe23e51f1fc0c2d35ec93f343fc24": "bc2695d41d394123070ff815f4d4d0bd2c9cebc07cbcec0280b9b432f36f51d1",
+    "7cdcaa5a9fa0fc8e1cdf71f57e396b5c445d266d0e5a4e00526838e2eab238dc": "ec7fb95a3b79b50a98e44be9052fc3f7787d2522075402e916e0c4e7f643d15a",
+    "653181e95cc720c9b520d7099ef160fd7ac115a33472b56121c2c6b54584e384": "53cba622e1c7ff7514abbdb4f3f711b4c26361207f3823038d461b7d965355cf",
+    "1106bcf1939fc6f0c9b1a6171b3fa662ae2555e6c1d79be4ff137a255c371ae3": "c3aa42322d9d628c41567d730d5f21e2b6611e03389d283503d8eefe36e09b7c",
+    "683187a80e26cdfddcc95a2925ee85d28226c1b3c0ac0b5fa807f05700593a70": "187581c14aa191ed5c641c87232517cb12b181cd8e678a80581d028c3b8534df",
+    "444e4325e4e91f2d7028ace1778fbe1010f2f3690a93ccb8bbb11ea68693e614": "26c3d26ce56d09114ad8d44cac49cfd3b5874acd7252afb8dd2f554c1da58f85",
+    "478a0a9fc29b04bb3dbb26ebe426a8995b0bddbe1cc18682f985f3764bf5f49f": "3821f7c24f8d83da9b21844465e033df695e0816841ccab7427790398d8cbbfe",
+    "d6a0ec9c6a7b5fa644c8d26bc54b26a5de3c622ee43cc93357f1c4a9f1b96493": "9fe0ed054de61514cd49de119758362b2fac63c0715beff301fcd2e6a1abc003",
+    "59c059124dce2f7268b27eafa250e01371fa64d466ace302f4eacde0658a746d": "6c9ad4098b833dc1cf78f491f4f0153adc24bcdfe63bdd26b225df21d30812b4",
+    "f826b75b20ca8e42d58d72bf9c7b8f66a62c388a9e0ac43a6330a83e41afe2d3": "4f0c47868737d77835aa498efd961a7a20e7f7b381ef73bd7619d0851afa056a",
+    "93bee822615299c5f6e812180ae9c57a08195321d4ce9fb9e03bc15079830de3": "28aee19b24b26b8c321c2f8e85058a6fa432e95bc679439f5b9945fc818aebf2",
+    "fe984067d71e565b5c6a54d5d9c8ac2ce4bb7966c8022dfe80475f84d046eac9": "82cd4d8dd227eea921e2e14612ef4a107c478610b6dd4603b240d96fb245e6f8",
+    "ac420259986ecf4015c57db97227ef5dcee87080476ef253878a260b32847f6d": "a2520db08ab7062b3671b9dfece1f12cfd6c1da1a2b7711666d1c0763f1eb821",
+    "e33fbe3a0c75a156e71c488652fb53084b824ba57e2b0d9f0efa09acf5be4bb4": "84ca17d261dd0db315171a72db1872522d1215693e99bed8dfa75a0525916dee",
+    "7fc517929c9836cfe2f5d8fd07fb2f3260ff6a973964f2d4ed6b88e95d0dab4f": "f58a3226004d9584eaf0212d037180c8e361dbab69752293dbb0d9a1d5f19437",
+    "467b4afdcfc21292f724246e6f7de5d5b0a8ed4785025fb6b31dc440b9e5063a": "984fc3f40a2c2df71a1d2da5d89c710169520fe82e54260607c54e166179bbef",
+    "d1d6df1fbf2b112b6c4201691ed87deb4d29bf70e49807e535b3dbacbbd9c846": "32150a7e7fea894420650dfcf8bcee38373ef422dd8fecd47a04621841bce84f",
+    "17736c141193fd6fd42d1ea2f1eaaf61978c86bd81370559a579a15c2f0a37e5": "1f92c76971ecb2474d54a10f18d5571fb1e6578ad7a12faec3f53a5eb1d83bdc",
+    "b4557c0b8607cb17e5e5dd018f785501e1194047d365c6a2ff8af272a25a8153": "1a1a22d48deb4401611b38d671566627cfd024c33bd220c8e0066e6d9be12c3a",
+    "cb5c55c852dad2ffb18dfe9167a5ace2f3f66ae1d95fed60e5b2ab87ce592ad8": "17631329c5f9f9aed148a9dec10376e753c86624235be94c399a9075127980e6",
+    "bb0a807bdae2544bf11d662fb4ec770402e5ec1b2c3c4aa5e78e505b1143898e": "dd02b686632c300ef0e55bb9ccf6506c2b465b53afdc74e4517466fbd363168d",
+    "02e2cca1f116b7b2dc4cddb3c102bcb5fba39ee675bd5ccc0e278b14bf83949d": "57bf6e6280172ff491e4b06e5e206411ce5a400a791a295fc90050c23c613304",
+    "2cab0f988de7bf9e65fc8ffb7da3b53c10b3c2804c6cf1a61083fc5441068f05": "ff740a71b2854ee6ab2c61e702a9667d54a5685e4cb853bfb843e21e2e1a9b41",
+    "c2e86e09abceb581e96a12133e526bb9b18001721c80771eb4fc63563971829b": "24fdff15b3f3409d4869261cee4b3d806334f33865fa8581e1a2bd475bb16214",
+    "8fe658581d39a7aa7cdcfcd812cda195d6aed665193b1f06effd0319a99e39d4": "96a62170872698c5191b18e4f966dd6b4786d60c3227514a434a348c9387e123",
+    "550602a4a1d19c65d8ac1a98eb286121f4e100a7480cdf2c79bc58c3997187b1": "8a6b388ed062f16fffad32bbbcbad35df2683e9ba1d40fe0e5bd61848342a5fe",
+    "e82e250add3b7f8776cfbccf809cf6ff1e4f7f85e95620feb7efe6fca88d7298": "77db071fd8d20f67da8142172cfc6ebb1d63a88609175ff8ea59e324de0a9265",
+    "2640b537b509d42cdce2815aa5eaa63c43b7a892dd6db7ff18b00bfab3a9cd5c": "e6c9549c2c7ba0993057c278339270d7a4f4e3e1e0399fd30f42976ae584552e",
+    "d6189af6a9b0484a1c8f80b8c0b51f5bdf87def78ba213c5fac12e2f1bbb9a82": "138781f339003f14e0b80fa0553db87226dc8356a2dc9c4fc7754563f14c4e69",
+    "ec869cefe89fcdd85876c992f5a681d277e018cb4e39fd659c3972b98f89c3e8": "48e4f085f92f8339e65c04d0af28333b177f49904ae2cf6df9c1432a1a419462",
+    "473536db9e80076a9b388b3bd80ff3b19e586fefe45f6c2576c1cb1e2c00a99e": "0c4d58b286dd20ad9a55704971a865de74dfa220d99518b6e58fdf6e86745fca",
+    "731054061fc343034ec13ecb0b8c35488e50e2e93b843e10226dfb762b9955cd": "767fd2ef33821ac9acda049ead88289db1b4977758ab9411312c462179a80bb4"
+  },
+  "tasks": []
+}

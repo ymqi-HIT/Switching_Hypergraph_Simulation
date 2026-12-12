@@ -1,0 +1,74 @@
+{
+  "mode": "CONSTRUCTION_ONLY",
+  "experiments": [
+    "E6_episode"
+  ],
+  "config_sha256": "eb6ab9bc445ce62c701a93b360dcf324da4e591d913c86f54d52b413fe6ea509",
+  "source_sha256": "5b2dc8e68d107efead8e1a698fcd8bca0a5beb2cd767568464addc3eb2e5ac2e",
+  "data_sources": {
+    "contact-high-school": {
+      "path": "/workspace/scratch/bc686281c526/submission_case/raw/contact-high-school.tar.gz",
+      "sha256": "b0ce4f74cf27544d0af85e645f6b823fab02e671b869785f6b6cf730a468b7fe",
+      "selection": "archive_precedence",
+      "streams": {
+        "nverts.txt": "contact-high-school/contact-high-school-nverts.txt",
+        "simplices.txt": "contact-high-school/contact-high-school-simplices.txt",
+        "times.txt": "contact-high-school/contact-high-school-times.txt"
+      },
+      "dataset": "contact-high-school",
+      "source_family": "contact-high-school"
+    },
+    "contact-primary-school": {
+      "path": "/workspace/scratch/bc686281c526/submission_case/raw/contact-primary-school.tar.gz",
+      "sha256": "61586d1f66c00a55f084c072266ebb3bfc5de4cb30672ec535264d3bdf009e26",
+      "selection": "archive_precedence",
+      "streams": {
+        "nverts.txt": "contact-primary-school/contact-primary-school-nverts.txt",
+        "simplices.txt": "contact-primary-school/contact-primary-school-simplices.txt",
+        "times.txt": "contact-primary-school/contact-primary-school-times.txt"
+      },
+      "dataset": "contact-primary-school",
+      "source_family": "contact-primary-school"
+    },
+    "congress-bills": {
+      "path": "/workspace/scratch/bc686281c526/submission_case/raw/congress-bills.tar.gz",
+      "sha256": "e5a43bcc2815f86c96e8f6e64802bdcb19adcfd630106aba91b282eb746049cf",
+      "selection": "archive_precedence",
+      "streams": {
+        "nverts.txt": "congress-bills/congress-bills-nverts.txt",
+        "simplices.txt": "congress-bills/congress-bills-simplices.txt",
+        "times.txt": "congress-bills/congress-bills-times.txt"
+      },
+      "dataset": "congress-bills",
+      "source_family": "congress-bills"
+    },
+    "NDC-classes": {
+      "path": "/workspace/scratch/bc686281c526/submission_case/raw/NDC-classes.tar.gz",
+      "sha256": "421975a4af52263045bbf710e55b73536af284acba4e5afc9390f877f180ff6f",
+      "selection": "archive_precedence",
+      "streams": {
+        "nverts.txt": "NDC-classes/NDC-classes-nverts.txt",
+        "simplices.txt": "NDC-classes/NDC-classes-simplices.txt",
+        "times.txt": "NDC-classes/NDC-classes-times.txt"
+      },
+      "dataset": "NDC-classes",
+      "source_family": "NDC-classes"
+    }
+  },
+  "demand_scopes": [
+    "point",
+    "generic_fixed"
+  ],
+  "fixture_only": false,
+  "counts": {
+    "episode_summary.csv": 48,
+    "episode_demand.csv": 0,
+    "episode_transfer.csv": 0
+  },
+  "output_sha256": {
+    "plan.json": "0f84757d5b75044b156fa8dd7e2b9f487665454f3946bf92404c01a8a9bdffa9",
+    "episode_summary.csv": "c8d91451468d4b2de549889ff6378cb66f22cd14728313b259573ee3127d1202",
+    "episode_demand.csv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "episode_transfer.csv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

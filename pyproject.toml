@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "switching-hypergraph-simulation"
+version = "1.0.0"
+description = "Certified accessibility and paired driver-placement experiments"
+requires-python = ">=3.10"
+dynamic = ["dependencies"]
+
+[tool.setuptools]
+packages = ["e16", "paper_suite"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}

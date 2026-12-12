@@ -1,0 +1,10 @@
+{
+  "pathway": "Cytosolic pentose phosphate reaction panel",
+  "reaction_ids": ["G6PDH2r", "PGL", "GND", "RPI", "RPE", "TKT1", "TKT2", "TALA"],
+  "conditions": ["naive", "prime", "lin28+", "lin28-"],
+  "weight_modes": ["unit", "normalized_abs_flux"],
+  "models": ["chronological", "reversed", "average"],
+  "figure_condition": "prime",
+  "figure_weight": "unit",
+  "rule": "Use all rows with an included reaction ID, all metabolites in those rows, and the original interval lengths without mixing conditions. Reverse whole windows with their durations. The figure displays the primed case where both pentose phosphate branches appear and the recorded reaction directions vary. The design was fixed before driver calculations."
+}
