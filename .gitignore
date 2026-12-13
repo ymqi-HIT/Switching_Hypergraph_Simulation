@@ -1,0 +1,21 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.ipynb_checkpoints/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# 大体积仿真输出（不可上传，GitHub 仓库会爆）
+updated_topk_with_avg/
+dong_five_methods/
+
+# 日志/临时
+*.log
+*.tmp
+*.swp
+.DS_Store

@@ -1,120 +1,282 @@
-"""Common-terminal baseline comparison (Fig. 2) with explicit denominators in Panel B."""
-from pathlib import Path
+"""Common-terminal five-method benchmark (Main Fig. 4 — fig2_dong.pdf).
+
+Clean PNAS three-panel layout:
+  - Panel A: Annotated outcome heatmap (full-dimension count out of 10 per size + Total /60 + timeout counts).
+  - Panel B: Row-aligned 60-task unconditional mean terminal dimension intervals [lower, upper] (%).
+  - Panel C: Median driver-selection runtime on log10 scale (selection timeouts censored at 60 s cap).
+"""
+from __future__ import annotations
+
+import argparse
 import csv
+import json
+import os
 from collections import defaultdict
-import numpy as np
+from pathlib import Path
+
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib import font_manager as _fm
+from matplotlib.gridspec import GridSpec
+from matplotlib.patches import Rectangle
+import numpy as np
 
-_FONT_DIR = Path('/home/qiyimeng/workspace/Font')
+_FONT_DIR = Path(os.environ.get('PNAS_FONT_DIR', str(Path.home() / 'workspace' / 'Font')))
 for _ttf in ('TIMES.TTF', 'TIMESBD.TTF', 'TIMESBI.TTF', 'TIMESI.TTF'):
     _fp = _FONT_DIR / _ttf
     if _fp.is_file():
         _fm.fontManager.addfont(str(_fp))
 
 ROOT = Path(__file__).resolve().parent.parent
-RAW_CSV = ROOT / 'dong' / 'dong_timing_raw.csv'
-OUT_DIR = ROOT / 'manuscript' / 'figures'
-OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-with RAW_CSV.open(newline='') as f:
-    rows = list(csv.DictReader(f))
-
-methods = ['proposed', 'dong_snapshot_extension', 'dong_origin']
-labels = ['Proposed', 'Dong, all windows', 'Dong, averaged']
-colors = ['#1B4965', '#3B7EA1', '#B23A48']
-markers = ['o', 's', '^']
-sizes = sorted({int(r['n']) for r in rows})
-
-plt.rcParams.update({
-    'font.family': 'serif',
-    'font.serif': ['Times New Roman', 'Nimbus Roman', 'Liberation Serif', 'Times', 'STIXGeneral', 'DejaVu Serif'],
-    'mathtext.fontset': 'stix',
-    'font.size': 7.8,
-    'text.color': '#1B4965',
-    'axes.labelcolor': '#243841',
-    'axes.edgecolor': '#8FA1AB',
-    'xtick.color': '#243841',
-    'ytick.color': '#243841',
-    'axes.spines.top': False,
-    'axes.spines.right': False,
-    'pdf.fonttype': 42,
-})
-
-fig, axs = plt.subplots(1, 3, figsize=(7.6, 2.85))
-fig.subplots_adjust(left=0.075, right=0.985, bottom=0.30, top=0.80, wspace=0.40)
-
-by = defaultdict(list)
-for r in rows:
-    by[int(r['n']), r['method']].append(r)
-    assert r['status'] in ('verified_full', 'verified_nonfull', 'resource_unresolved',
-                           'rank_unresolved', 'deadline_exceeded')
-
-titles = [
-    'A   Full-dimension success',
-    'B   Reachable dimension',
-    'C   Runtime'
+METHODS = [
+    'proposed',
+    'thac_forward',
+    'thac_static',
+    'dong_snapshot_extension',
+    'dong_origin',
 ]
-for a, title in zip(axs, titles):
-    a.set_title(title, loc='left', fontsize=8.8, weight='bold', color='#1B4965', pad=9)
-    a.set_xticks(range(len(sizes)), sizes)
-    a.set_xlabel('Nodes', labelpad=3)
-    a.grid(axis='y', color='#E8EEF2', lw=0.7)
-    a.set_axisbelow(True)
-    a.tick_params(axis='both', length=2.5, width=0.7)
-    a.set_xlim(-0.38, 4.42)
+LABELS = [
+    'Endpoint-guided',
+    r'Switching $\Lambda$',
+    r'Averaged $\Lambda$',
+    'Dong, all windows',
+    'Dong, averaged',
+]
+COLORS = ['#1B4965', '#2A9D8F', '#D18228', '#3B7EA1', '#B23A48']
+MARKERS = ['o', 'D', 'v', 's', '^']
 
-for j, (m, color, marker) in enumerate(zip(methods, colors, markers)):
-    xpos = np.arange(len(sizes)) + 0.16 * (j - 1)
-    score = []
-    dt = []
-    for x, n in zip(xpos, sizes):
-        cases = by[n, m]
-        assert len(cases) == 10
-        full = [r for r in cases if r['status'] == 'verified_full']
-        observed = [r for r in cases if r['rank_lower']]
-        k_obs = len(observed)
-        score.append(len(full))
-        dt.append((sum(float(r['completion_seconds']) for r in full) + (10 - len(full)) * 30.0) / 10.0)
-        low, high = [100.0 * sum(int(r[k]) for r in observed) / (n * k_obs) for k in ('rank_lower', 'rank_upper')]
 
-        low_cov = k_obs < 5
-        alpha_pt = 0.55 if low_cov else 1.0
-        ls_bar = '--' if low_cov else '-'
+def _cell_bg(full_cnt: int, n_cases: int) -> tuple[str, str]:
+    frac = full_cnt / max(1, n_cases)
+    if full_cnt == 0:
+        return '#F5D8DC', '#7F2330'
+    if frac <= 0.25:
+        return '#F8E6E8', '#7F2330'
+    if frac <= 0.50:
+        return '#EEF2F5', '#243841'
+    if frac <= 0.70:
+        return '#D4E6F1', '#1B4965'
+    if frac <= 0.85:
+        return '#9BC3DA', '#1B4965'
+    if frac < 1.0:
+        return '#4D8BB0', '#FFFFFF'
+    return '#1B4965', '#FFFFFF'
 
-        axs[1].vlines(x, low, high, lw=1.25, color=color, linestyle=ls_bar, alpha=alpha_pt)
-        axs[1].plot(x, low, marker, ms=3.9, mfc='white', mew=1.0, color=color, alpha=alpha_pt)
-        if low != high:
-            axs[1].plot(x, high, marker, ms=3.4, mfc=color, color=color, alpha=alpha_pt)
 
-        if k_obs < 10:
-            if m == 'dong_origin':
-                y_off = -3.4 if n == 20 else -4.9
-                x_off = 0.08 if n == 20 else 0.14
-                axs[1].text(x + x_off, low + y_off, f'{k_obs}/10',
-                            ha='center', va='top', fontsize=6.4, color=color, weight='bold')
-            elif m == 'dong_snapshot_extension':
-                axs[1].text(x - 0.16, low - 2.4, f'{k_obs}/10',
-                            ha='center', va='top', fontsize=6.2, color=color)
+def render(raw_csv: Path, out_dir: Path, timeout_cap: float | None = None) -> None:
+    raw_csv = raw_csv.resolve()
+    out_dir = out_dir.resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
 
-    axs[0].plot(xpos, score, '-', marker=marker, lw=1.3, ms=4.3, color=color, label=labels[j])
-    axs[2].plot(xpos, dt, '-', marker=marker, lw=1.3, ms=4.3, color=color)
+    if timeout_cap is None:
+        plan_path = raw_csv.parent / 'plan.json'
+        if plan_path.is_file():
+            timeout_cap = float(json.loads(plan_path.read_text(encoding='utf-8')).get('timeout_seconds', 60.0))
+        else:
+            timeout_cap = 60.0
 
-axs[0].set(ylim=(-0.5, 10.65), yticks=[0, 2, 4, 6, 8, 10], ylabel='Tasks out of 10')
-axs[1].set(ylim=(70, 102.5), yticks=[70, 80, 90, 100], ylabel='Mean terminal dimension (%)')
-axs[2].set(ylim=(-0.9, 31.6), yticks=[0, 10, 20, 30], ylabel='Mean runtime (s)')
+    with raw_csv.open(newline='', encoding='utf-8') as f:
+        rows = list(csv.DictReader(f))
 
-axs[1].text(0.03, 0.06, 'Labels show k/10 completed\n(unlabeled = 10/10); faded < 5/10',
-            transform=axs[1].transAxes, fontsize=6.3, color='#5B6B73', va='bottom', ha='left')
+    present = {r['method'] for r in rows}
+    active = [(m, lbl, col, mk) for m, lbl, col, mk in zip(METHODS, LABELS, COLORS, MARKERS) if m in present]
+    sizes = sorted({int(r['n']) for r in rows})
+    n_m = len(active)
+    n_s = len(sizes)
 
-fig.legend(*axs[0].get_legend_handles_labels(), loc='lower center', bbox_to_anchor=(0.51, 0.095),
-           frameon=False, ncol=3, handlelength=1.6, columnspacing=1.6, fontsize=8.0)
-fig.text(0.51, 0.022,
-         'Two budgets per size  ·  Panel B averages runs completing within 30 s  ·  Panel C counts timeouts at 30 s',
-         ha='center', color='#5B6B73', fontsize=6.9)
+    by = defaultdict(list)
+    by_m = defaultdict(list)
+    for r in rows:
+        by[int(r['n']), r['method']].append(r)
+        by_m[r['method']].append(r)
+        assert r['status'] in (
+            'verified_full', 'verified_nonfull', 'resource_unresolved',
+            'rank_unresolved', 'deadline_exceeded',
+        )
 
-fig.savefig(OUT_DIR / 'fig2_dong.pdf')
-fig.savefig(OUT_DIR / 'fig2_dong.png', dpi=220)
-print(f'Saved {OUT_DIR / "fig2_dong.pdf"}')
+    plt.rcParams.update({
+        'font.family': 'serif',
+        'font.serif': ['Times New Roman', 'Nimbus Roman', 'Liberation Serif', 'Times', 'STIXGeneral', 'DejaVu Serif'],
+        'mathtext.fontset': 'stix',
+        'font.size': 7.5,
+        'text.color': '#1F2937',
+        'axes.labelcolor': '#243841',
+        'axes.edgecolor': '#8FA1AB',
+        'xtick.color': '#243841',
+        'ytick.color': '#243841',
+        'axes.spines.top': False,
+        'axes.spines.right': False,
+        'pdf.fonttype': 42,
+    })
+
+    fig = plt.figure(figsize=(7.85, 3.05), facecolor='white')
+    outer = GridSpec(
+        1, 3, figure=fig,
+        width_ratios=[1.25, 0.88, 1.05],
+        wspace=0.26,
+        left=0.142, right=0.988, top=0.845, bottom=0.220,
+    )
+
+    ax_a = fig.add_subplot(outer[0, 0])
+    ax_b = fig.add_subplot(outer[0, 1])
+    ax_c = fig.add_subplot(outer[0, 2])
+
+    # =========================================================================
+    # PANEL A: Full-dimension outcomes heatmap (per size /10 + Total /60)
+    # =========================================================================
+    ax_a.set_title('A   Full-dimension outcomes', loc='left', fontsize=8.5, weight='bold', color='#1B4965', pad=10)
+    tot_x = n_s + 0.28
+
+    for r_idx, (m, lbl, col, mk) in enumerate(active):
+        y = n_m - 1 - r_idx
+        tot_full = 0
+        tot_cases = 0
+        tot_tout = 0
+        for c_idx, n in enumerate(sizes):
+            cases = by[n, m]
+            n_cases = len(cases)
+            n_full = sum(r['status'] == 'verified_full' for r in cases)
+            n_tout = sum(r['status'] in ('resource_unresolved', 'deadline_exceeded') for r in cases)
+            tot_full += n_full
+            tot_cases += n_cases
+            tot_tout += n_tout
+
+            bg, fg = _cell_bg(n_full, n_cases)
+            ax_a.add_patch(Rectangle(
+                (c_idx - 0.46, y - 0.42), 0.92, 0.84,
+                facecolor=bg, edgecolor='white', lw=1.0, zorder=2,
+            ))
+            if n_tout > 0:
+                ax_a.text(c_idx, y + 0.11, f'{n_full}', ha='center', va='center',
+                          fontsize=7.3, weight='bold', color=fg, zorder=4)
+                ax_a.text(c_idx, y - 0.22, f'{n_tout} TO', ha='center', va='center',
+                          fontsize=5.3, color='#B23A48', weight='bold', zorder=4)
+            else:
+                ax_a.text(c_idx, y, f'{n_full}', ha='center', va='center',
+                          fontsize=7.6, weight='bold', color=fg, zorder=4)
+
+        ax_a.add_patch(Rectangle(
+            (tot_x - 0.56, y - 0.42), 1.12, 0.84,
+            facecolor='#F4F7FA', edgecolor='#CBD5E1', lw=0.75, zorder=2,
+        ))
+        ax_a.text(tot_x, y + (0.11 if tot_tout > 0 else 0.0), f'{tot_full}/{tot_cases}',
+                  ha='center', va='center', fontsize=6.9, weight='bold', color=col, zorder=4)
+        if tot_tout > 0:
+            ax_a.text(tot_x, y - 0.22, f'{tot_tout} TO', ha='center', va='center',
+                      fontsize=5.2, color='#B23A48', weight='bold', zorder=4)
+
+        ax_a.add_patch(Rectangle(
+            (-0.62, y - 0.34), 0.10, 0.68,
+            facecolor=col, edgecolor='none', zorder=3, clip_on=False,
+        ))
+
+    ax_a.set_xlim(-0.60, tot_x + 0.62)
+    ax_a.set_ylim(-0.55, n_m - 0.45)
+    ax_a.set_xticks(list(range(n_s)) + [tot_x])
+    ax_a.set_xticklabels([str(s) for s in sizes] + ['Total'], fontsize=7.0)
+    ax_a.set_yticks(range(n_m))
+    ax_a.set_yticklabels([lbl for _, lbl, _, _ in active][::-1], fontsize=6.9)
+    ax_a.set_xlabel('Nodes (counts out of 10)', labelpad=4)
+    ax_a.tick_params(axis='both', length=0, pad=4)
+    for sp in ax_a.spines.values():
+        sp.set_visible(False)
+
+    # =========================================================================
+    # PANEL B: Row-aligned 60-task unconditional terminal dimension [lo, hi] (%)
+    # =========================================================================
+    ax_b.set_title('B   Unconditional dimension', loc='left', fontsize=8.5, weight='bold', color='#1B4965', pad=10)
+    ax_b.axvline(100.0, color='#CBD5E1', lw=0.85, ls=':', zorder=1)
+    ax_b.grid(axis='x', color='#E8EEF2', lw=0.65, zorder=0)
+    ax_b.set_axisbelow(True)
+
+    for r_idx, (m, lbl, col, mk) in enumerate(active):
+        y = n_m - 1 - r_idx
+        rs = by_m[m]
+        ulo = sum(100.0 * (int(r['rank_lower']) if r['rank_lower'] else int(r['b'])) / int(r['n']) for r in rs) / len(rs)
+        uhi = sum(100.0 * (int(r['rank_upper']) if r['rank_upper'] else int(r['n'])) / int(r['n']) for r in rs) / len(rs)
+
+        # Subtle row guide
+        ax_b.axhline(y, color='#F1F5F9', lw=0.7, zorder=0)
+        # Clean horizontal [lo, hi] interval bar (matching Fig. 3 Panel B grammar)
+        ax_b.plot([ulo, uhi], [y, y], '-', color=col, lw=2.6, solid_capstyle='butt', zorder=4)
+        ax_b.plot([ulo, uhi], [y, y], '|', color=col, ms=6.2, mew=1.25, zorder=5)
+
+        # Label placed cleanly to the left of the interval bar (or centered above for wide bars)
+        txt = f'{ulo:.1f}–{uhi:.1f}%'
+        if (uhi - ulo) >= 8.0:
+            ax_b.text((ulo + uhi) / 2.0, y + 0.25, txt, ha='center', va='bottom',
+                      fontsize=6.4, color=col, weight='bold', zorder=6)
+        else:
+            ax_b.text(ulo - 0.9, y, txt, ha='right', va='center',
+                      fontsize=6.4, color=col, weight='bold', zorder=6)
+
+    ax_b.set_xlim(74.0, 102.0)
+    ax_b.set_xticks([75, 80, 85, 90, 95, 100])
+    ax_b.set_ylim(-0.55, n_m - 0.45)
+    ax_b.set_yticks(range(n_m))
+    ax_b.set_yticklabels([])
+    ax_b.tick_params(axis='y', length=0)
+    ax_b.tick_params(axis='x', length=2.5, width=0.7)
+    ax_b.spines['left'].set_visible(False)
+    ax_b.set_xlabel('Mean terminal dimension (%)', labelpad=4)
+
+    # =========================================================================
+    # PANEL C: Median driver-selection runtime (log10 scale, no noisy IQR bars)
+    # =========================================================================
+    ax_c.set_title('C   Selection runtime', loc='left', fontsize=8.5, weight='bold', color='#1B4965', pad=10)
+    ax_c.axhline(timeout_cap, color='#B23A48', lw=0.85, ls=':', alpha=0.85, zorder=1)
+    ax_c.text(n_s - 0.42, timeout_cap * 1.12, f'{int(timeout_cap)} s cap',
+              ha='right', va='bottom', fontsize=5.8, color='#B23A48', style='italic')
+
+    x_base = np.arange(n_s)
+    c_offsets = np.linspace(-0.12, 0.12, n_m)
+
+    for (m, lbl, color, marker), dx in zip(active, c_offsets):
+        meds = []
+        for n in sizes:
+            cases = by[n, m]
+            vals = [float(r['selection_seconds']) if r['selection_seconds'] else timeout_cap for r in cases]
+            meds.append(float(np.median(vals)))
+        xp = x_base + dx
+        ax_c.plot(xp, meds, '-', marker=marker, lw=1.45, ms=4.0, color=color, label=lbl, zorder=4)
+
+    ax_c.set_yscale('log')
+    ax_c.set_ylim(0.0028, timeout_cap * 2.15)
+    ax_c.set_yticks([0.01, 0.1, 1, 10, 60])
+    ax_c.set_yticklabels(['0.01', '0.1', '1', '10', '60'])
+    ax_c.set_xlim(-0.46, n_s - 0.36)
+    ax_c.set_xticks(range(n_s))
+    ax_c.set_xticklabels([str(s) for s in sizes], fontsize=7.0)
+    ax_c.set_xlabel('Nodes', labelpad=4)
+    ax_c.set_ylabel('Median selection time (s)', labelpad=3)
+    ax_c.grid(axis='y', which='major', color='#E8EEF2', lw=0.65)
+    ax_c.set_axisbelow(True)
+    ax_c.tick_params(axis='both', length=2.5, width=0.7)
+
+    fig.legend(
+        *ax_c.get_legend_handles_labels(),
+        loc='lower center', bbox_to_anchor=(0.54, 0.022),
+        frameon=False, ncol=min(5, n_m), handlelength=1.45, columnspacing=1.15, fontsize=7.2,
+    )
+
+    pdf_out = out_dir / 'fig2_dong.pdf'
+    png_out = out_dir / 'fig2_dong.png'
+    fig.savefig(pdf_out)
+    fig.savefig(png_out, dpi=300)
+    plt.close(fig)
+    print(f'Saved {pdf_out}')
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--raw-csv', type=Path, default=ROOT / 'dong_five_methods' / 'dong_timing_raw.csv')
+    ap.add_argument('--out-dir', type=Path, default=ROOT / 'manuscript' / 'figures')
+    ap.add_argument('--timeout', type=float, default=None)
+    args = ap.parse_args()
+    render(args.raw_csv, args.out_dir, args.timeout)
+
+
+if __name__ == '__main__':
+    main()

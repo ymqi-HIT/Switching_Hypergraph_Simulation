@@ -28,10 +28,45 @@ from e16.model import Budget, ResourceLimit, dynamic_hash, identity_metadata, re
 from e16.story_networks import controlled_case
 from e16.v30_report import write_csv
 from e16.v30_solver import choose_budget, rank_eval
+from collections import defaultdict as _defaultdict
+from e16.algebra import mandatory
 from e16.v30_verify import rank_replay
 from paper_suite.dong_complete import select_complete
+from paper_suite.evaluate_topk_accessibility import select_topk_optional
+from paper_suite.order_features import OrderFeatures
 
-METHODS = ("proposed", "dong_origin", "dong_snapshot_extension")
+ALL_METHODS = ("proposed", "thac_forward", "thac_static", "dong_origin", "dong_snapshot_extension")
+METHODS = ALL_METHODS
+
+
+def _select_lambda_budget(case, b, mode, budget, seed, draws=64):
+    """Select an exact cardinality-b driver set using Lambda_sw (forward) or Lambda_avg (static)."""
+    n = case["n"]
+    must = sorted(mandatory(case))
+    opt = sorted(set(range(n)) - set(must))
+    features = OrderFeatures(case, seed, budget.seconds, 1)
+    features.budget = budget
+    if b >= len(must):
+        k = b - len(must)
+        if k == 0:
+            chosen_opt = []
+        elif k >= len(opt):
+            chosen_opt = opt[:k]
+        else:
+            totals = _defaultdict(Fraction)
+            draw_iter = features.static_thac_draws(draws) if mode == "static" else features.forward_thac_draws(draws)
+            for draw in draw_iter:
+                for node, gain in draw.items():
+                    totals[node] += gain
+            vals = [totals[v] / draws for v in range(n)]
+            chosen_opt = select_topk_optional(opt, vals, k, metric_name=f"thac_{mode}")
+        drivers = sorted(set(must) | set(chosen_opt))
+    else:
+        # Rare edge case when b < |D_mand|: rank mandatory nodes by singleton Lambda({v})
+        metric = features.metric("static" if mode == "static" else features.forward)
+        scored = sorted(must, key=lambda v: (-metric.value((v,)), v))
+        drivers = sorted(scored[:b])
+    return dict(drivers=drivers, origin=f"lambda_{mode}_draws{draws}")
 RANK_OBSERVED = {"verified_full", "verified_nonfull", "rank_unresolved"}
 OBSERVED = RANK_OBSERVED | {"resource_unresolved", "deadline_exceeded"}
 REUSABLE_STATUSES = OBSERVED
@@ -52,6 +87,10 @@ def run_trial(case, task, cfg, timeout, started):
         if method == "proposed":
             out = choose_budget(case, b, cfg, budget.branch(selection_seconds), seed, "point", full_only=True)
             selected = out["best"]
+            result["selector_origin"] = selected.get("origin")
+        elif method in ("thac_forward", "thac_static"):
+            lam_mode = "static" if method == "thac_static" else "forward"
+            selected = _select_lambda_budget(case, b, lam_mode, budget.branch(selection_seconds), seed)
             result["selector_origin"] = selected.get("origin")
         else:
             selected = select_complete(
@@ -227,8 +266,10 @@ def paired_timings(rows, cap):
             raise ValueError("duplicate benchmark task")
         trials[key][r["method"]] = r
     for (domain, n, _, b), arms in trials.items():
+        if "proposed" not in arms:
+            continue
         p = arms["proposed"]
-        for method in METHODS[1:]:
+        for method in [m for m in arms if m != "proposed"]:
             d = arms[method]
             if any(d[k] != p[k] for k in ("case_sha256", "seed", "score_seed")):
                 raise ValueError("paired methods used different cases or seeds")
@@ -246,7 +287,7 @@ def paired_timings(rows, cap):
 def run_dong_timing_benchmark(
     sizes=(10, 20, 30, 40, 50), repeats=15, timeout=30.0, seed_root=20261118,
     cfg_path=Path("configs/v37_formal.json"), out_dir=Path("out_dong_timing"),
-    *, fractions=None, domains=("switching",), workers=1, resume=False, reuse_dir=None,
+    *, fractions=None, domains=("switching",), methods=None, workers=1, resume=False, reuse_dir=None,
 ):
     sizes, domains = tuple(sizes), tuple(domains)
     if (not sizes or any(type(n) is not int or n < 4 for n in sizes) or len(set(sizes)) != len(sizes)
@@ -275,7 +316,10 @@ def run_dong_timing_benchmark(
                 write_json(out_dir / case_file, case)
                 case_sha, case_file_sha = dynamic_hash(case), file_sha(out_dir / case_file)
                 for b in sorted({min(n - 1, math.ceil(f * n)) for f in fractions}):
-                    order = list(METHODS)
+                    active_methods = tuple(METHODS if methods is None else methods)
+                    if not active_methods or not set(active_methods) <= set(ALL_METHODS) or len(set(active_methods)) != len(active_methods):
+                        raise ValueError(f"invalid methods: {active_methods}")
+                    order = list(active_methods)
                     Random(seed_for(seed, b, "execution_order")).shuffle(order)
                     for method in order:
                         tasks.append(dict(task_index=len(tasks), task_id=f"{domain}_n{n}_r{repeat}_b{b}_{method}",
@@ -289,7 +333,8 @@ def run_dong_timing_benchmark(
     runtime = identity_metadata()
     runtime["thread_policy"] = threads
     runtime["workers"] = workers
-    sources = [Path(__file__), *(Path(__file__).with_name(p) for p in ("dong_complete.py", "dong_series.py"))]
+    sources = [Path(__file__), *(Path(__file__).with_name(p) for p in ("dong_complete.py", "dong_series.py",
+                                                                     "order_features.py", "evaluate_topk_accessibility.py"))]
     plan = dict(schema="common_terminal_timing_v1", scope="point", target="same_original_ordered_case",
                 clock="cold_process_launch_through_successful_rank_replay", timeout_seconds=timeout,
                 cooperative_selection_slice_seconds=min(timeout * .60, float(cfg["budget_search_seconds"])),
@@ -376,6 +421,8 @@ def main():
     ap.add_argument("--out", dest="out_dir", type=Path, required=True)
     ap.add_argument("--fractions", nargs="+", help="Exact fractional budget grid, e.g. 1/2")
     ap.add_argument("--domains", nargs="+", choices=["switching", "linear_switching"], default=["switching"])
+    ap.add_argument("--methods", nargs="+", choices=list(ALL_METHODS), default=list(ALL_METHODS),
+                    help="Methods to run (default: all 5 including thac_forward and thac_static)")
     ap.add_argument("--workers", type=int, default=1, help="Parallel subprocess workers (1 for strict serial timing)")
     ap.add_argument("--resume", action="store_true", help="Reuse valid completed observations in --out")
     ap.add_argument("--reuse-dir", type=Path, default=None, help="Optional prior output directory to reuse observations from")

@@ -1,20 +1,18 @@
 #!/usr/bin/env python3
-"""Generate finalized PNAS Discovery-Style Fig. 3 using Fig. 2's exact PNAS palette.
+"""Generate finalized PNAS Discovery-Style Fig. 2 (fig3_pnas_discovery.pdf) using the PNAS editorial palette.
 
-Color palette anchored strictly to Fig. 2 (Dong algorithm benchmark):
+Color palette:
   - NAVY  #1B4965 / BLUE #3B7EA1 : Switching saves (broadcast separation)
   - RED   #B23A48                : Switching costs (activation-gate obstruction)
   - AMBER #D18228                : Exact ties
-  - LIGHT #DCE4EA / SLATE #5B6B73: Open/unresolved & neutral elements
-
-Notation strictly matches manuscript_pnas_main.tex without adding new parameters:
-  - Panel C axes use plain-language bound margin labels aligned with Eq. (7) and text.
+  - LIGHT #DCE4EA / SLATE #5B6B73: Unresolved & neutral elements
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import os
 from collections import defaultdict
 from pathlib import Path
 
@@ -22,19 +20,16 @@ import matplotlib as mpl
 import matplotlib.patches as mpatches
 import matplotlib.pyplot as plt
 from matplotlib import font_manager as _fm
-
-_FONT_DIR = Path('/home/qiyimeng/workspace/Font')
-for _ttf in ('TIMES.TTF', 'TIMESBD.TTF', 'TIMESBI.TTF', 'TIMESI.TTF'):
-    _fp = _FONT_DIR / _ttf
-    if _fp.is_file():
-        _fm.fontManager.addfont(str(_fp))
 import numpy as np
 from matplotlib.gridspec import GridSpec, GridSpecFromSubplotSpec
 from matplotlib.lines import Line2D
 
-# ---------------------------------------------------------------------------
-# PNAS Editorial Palette (exact match to Fig. 2 benchmark palette)
-# ---------------------------------------------------------------------------
+_FONT_DIR = Path(os.environ.get('PNAS_FONT_DIR', str(Path.home() / 'workspace' / 'Font')))
+for _ttf in ('TIMES.TTF', 'TIMESBD.TTF', 'TIMESBI.TTF', 'TIMESI.TTF'):
+    _fp = _FONT_DIR / _ttf
+    if _fp.is_file():
+        _fm.fontManager.addfont(str(_fp))
+
 PAL = {
     "navy": "#1B4965",
     "blue": "#3B7EA1",
@@ -203,7 +198,7 @@ def make_discovery_figure(rev_root: Path, out_pdf: Path, out_png: Path) -> None:
         y_bar = cy - 0.02
         x_zero = map_pp(0.0, cx)
         ax_a.plot([cx - 0.36, cx + 0.36], [y_bar, y_bar], color="white", lw=2.0, alpha=0.90, zorder=3)
-        ax_a.plot([x_zero, x_zero], [y_bar - 0.078, y_bar + 0.078], color=PAL["ink"], lw=0.8, ls=":", zorder=4)
+        ax_a.plot([x_zero, x_zero], [y_bar - 0.082, y_bar + 0.082], color=PAL["ink"], lw=0.85, ls=":", zorder=4)
         x_lo, x_hi = map_pp(lo, cx), map_pp(hi, cx)
         ax_a.plot([x_lo, x_hi], [y_bar, y_bar], color=accent, lw=2.7, solid_capstyle="round", zorder=5)
         ax_a.scatter([x_lo, x_hi], [y_bar, y_bar], color=accent, s=12, zorder=6, linewidths=0)
@@ -243,7 +238,7 @@ def make_discovery_figure(rev_root: Path, out_pdf: Path, out_png: Path) -> None:
     # =========================================================================
     # PANEL B: Linear Scaling of Driver Gap (vs Thm. 3 benchmark)
     # =========================================================================
-    n_line = np.linspace(10, 126, 200)
+    n_line = np.linspace(10, 128, 200)
     ax_b.plot(n_line, (n_line - 1.0) / 3.0, color=PAL["blue"], lw=1.05, ls="--", alpha=0.90, zorder=2)
     ax_b.plot(n_line, -(n_line - 1.0) / 3.0, color=PAL["red"], lw=1.05, ls="--", alpha=0.90, zorder=2)
     ax_b.axhline(0, color=PAL["ink"], lw=0.75, ls="-", alpha=0.45, zorder=1)
@@ -261,6 +256,7 @@ def make_discovery_figure(rev_root: Path, out_pdf: Path, out_png: Path) -> None:
     sizes_rep = [20, 30, 50, 75, 100]
     sizes_val = [20, 30, 50, 75, 100, 120]
 
+    dodge = 2.1  # widened from 1.5 to cleanly separate Primary & Replication at n=100
     for gkey, col, fill_col in [
         ("0 1", PAL["navy"], PAL["blue_light"]),
         ("1 0", PAL["red"], PAL["red_light"]),
@@ -275,20 +271,20 @@ def make_discovery_figure(rev_root: Path, out_pdf: Path, out_png: Path) -> None:
         ax_b.plot(sizes_val, v_hi, color=col, lw=1.0, alpha=0.78, zorder=4)
 
         for n, lo, hi in zip(sizes_rep, r_lo, r_hi):
-            ax_b.plot([n - 1.5, n - 1.5], [lo, hi], color=col, lw=2.0, zorder=5)
-            ax_b.scatter([n - 1.5, n - 1.5], [lo, hi], color=col, s=10.5, zorder=6, linewidths=0)
+            ax_b.plot([n - dodge, n - dodge], [lo, hi], color=col, lw=2.0, zorder=5)
+            ax_b.scatter([n - dodge, n - dodge], [lo, hi], color=col, s=10.5, zorder=6, linewidths=0)
 
         for n, lo, hi in zip(sizes_val, v_lo, v_hi):
-            ax_b.plot([n + 1.5, n + 1.5], [lo, hi], color=col, lw=1.1, alpha=0.85, zorder=5)
-            ax_b.scatter([n + 1.5, n + 1.5], [lo, hi], facecolor="white", edgecolor=col, s=10.5, marker="s", lw=0.85, zorder=6)
+            ax_b.plot([n + dodge, n + dodge], [lo, hi], color=col, lw=1.1, alpha=0.85, zorder=5)
+            ax_b.scatter([n + dodge, n + dodge], [lo, hi], facecolor="white", edgecolor=col, s=10.5, marker="s", lw=0.85, zorder=6)
 
     ax_b.text(90, 32.8, r"Thm. 3: $+(n-1)/3$", fontsize=6.3, color=PAL["navy"],
               fontweight="semibold", rotation=18.0, ha="center")
     ax_b.text(58, -31.8, r"Thm. 3: $-(n-1)/3$", fontsize=6.3, color=PAL["red_dark"],
               fontweight="semibold", rotation=-18.0, ha="center",
               bbox=dict(facecolor="white", edgecolor="none", alpha=0.85, pad=0.5))
-    ax_b.text(122, 12.2, "1 → 2", fontsize=7.0, color=PAL["navy"], fontweight="bold", ha="right")
-    ax_b.text(122, -7.2, "2 → 1", fontsize=7.0, color=PAL["red_dark"], fontweight="bold", ha="right")
+    ax_b.text(124, 12.2, "1 → 2", fontsize=7.0, color=PAL["navy"], fontweight="bold", ha="right")
+    ax_b.text(124, -7.2, "2 → 1", fontsize=7.0, color=PAL["red_dark"], fontweight="bold", ha="right")
 
     leg_b = [
         Line2D([0], [0], color=PAL["ink"], lw=2.0, marker="o", ms=3.3, label="Primary ($n \\leq 100$)"),
@@ -297,7 +293,7 @@ def make_discovery_figure(rev_root: Path, out_pdf: Path, out_png: Path) -> None:
     ]
     ax_b.legend(handles=leg_b, loc="upper left", bbox_to_anchor=(0.01, 0.99), handlelength=1.4, fontsize=6.2, labelspacing=0.3)
 
-    ax_b.set_xlim(10, 126)
+    ax_b.set_xlim(10, 128)
     ax_b.set_xticks([20, 40, 60, 80, 100, 120])
     ax_b.set_ylim(-44, 44)
     ax_b.set_yticks([-40, -20, 0, 20, 40])
@@ -325,7 +321,7 @@ def make_discovery_figure(rev_root: Path, out_pdf: Path, out_png: Path) -> None:
         elif a == b == s == t:
             cats.append("tie")
         else:
-            cats.append("open")
+            cats.append("unresolved")
 
     xs = np.array(xs)
     ys = np.array(ys)
@@ -344,25 +340,31 @@ def make_discovery_figure(rev_root: Path, out_pdf: Path, out_png: Path) -> None:
     ax_c.axhline(0, color=PAL["ink"], lw=0.95, ls="--", alpha=0.75, zorder=2)
     ax_c.grid(color=PAL["grid"], lw=0.45, alpha=0.75, zorder=1)
 
-    m_open = cats == "open"
+    m_unres = cats == "unresolved"
     m_tie = cats == "tie"
     m_save = cats == "save"
     m_cost = cats == "cost"
 
-    ax_c.scatter(xs[m_open], ys[m_open], s=10.5, color="#94A3B8", alpha=0.35, linewidths=0, zorder=3)
+    ax_c.scatter(xs[m_unres], ys[m_unres], s=10.5, color="#94A3B8", alpha=0.35, linewidths=0, zorder=3)
     ax_c.scatter(xs[m_save], ys[m_save], s=16, color=PAL["navy"], edgecolor="white", lw=0.3, alpha=0.88, zorder=5)
     ax_c.scatter(xs[m_cost], ys[m_cost], s=14.5, color=PAL["red"], edgecolor="white", lw=0.25, alpha=0.74, zorder=5)
     ax_c.scatter(xs[m_tie], ys[m_tie], s=21, color=PAL["amber"], edgecolor="white", lw=0.45, alpha=0.95, zorder=7)
 
-    ax_c.text(13.0, 19.0, "Forbidden\n(0 / 960)", ha="center", va="center",
+    n_tot_c = len(cats)
+    n_save = int(m_save.sum())
+    n_cost = int(m_cost.sum())
+    n_tie = int(m_tie.sum())
+    n_unres = int(m_unres.sum())
+
+    ax_c.text(13.0, 19.0, f"Forbidden\n(0 / {n_tot_c})", ha="center", va="center",
               fontsize=6.9, color=PAL["slate"], fontweight="semibold",
               bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="#CBD5E1", lw=0.6, alpha=0.92), zorder=6)
-    ax_c.text(-32.5, 35.8, "Incidence-bound driven\n123 / 123 saves (100%)", ha="left", va="top",
+    ax_c.text(-32.5, 35.8, f"Incidence-bound driven\n{n_save} / {n_save} saves (100%)", ha="left", va="top",
               fontsize=6.7, color=PAL["navy"], fontweight="bold", zorder=6)
-    ax_c.text(24.8, -4.0, "Activation-bound driven\n504 / 504 costs (100%)", ha="right", va="top",
+    ax_c.text(24.8, -4.0, f"Activation-bound driven\n{n_cost} / {n_cost} costs (100%)", ha="right", va="top",
               fontsize=6.7, color=PAL["red_dark"], fontweight="bold",
               bbox=dict(boxstyle="round,pad=0.20", fc=PAL["red_bg"], ec="none", alpha=0.88), zorder=6)
-    ax_c.text(-32.5, -62.5, "Neither bound alone\n24 ties · 309 open", ha="left", va="bottom",
+    ax_c.text(-32.5, -62.5, f"Neither bound alone\n{n_tie} ties · {n_unres} unresolved", ha="left", va="bottom",
               fontsize=6.4, color=PAL["slate"], zorder=6)
 
     ax_c.set_xlim(x_min_c, x_max_c)
@@ -393,7 +395,7 @@ def make_discovery_figure(rev_root: Path, out_pdf: Path, out_png: Path) -> None:
         rg = rep_groups[gkey]
         n_tot = int(rg["N"])
         p_cost = 100.0 * int(rg["minus"]) / n_tot
-        p_open = 100.0 * (n_tot - int(rg["resolved"])) / n_tot
+        p_unres = 100.0 * (n_tot - int(rg["resolved"])) / n_tot
         p_tie = 100.0 * int(rg["tie"]) / n_tot
         p_save = 100.0 * int(rg["plus"]) / n_tot
         p_res = 100.0 * int(rg["resolved"]) / n_tot
@@ -401,7 +403,7 @@ def make_discovery_figure(rev_root: Path, out_pdf: Path, out_png: Path) -> None:
         left = 0.0
         for val, col in [
             (p_cost, PAL["red"]),
-            (p_open, PAL["open_bar"]),
+            (p_unres, PAL["open_bar"]),
             (p_tie, PAL["amber"]),
             (p_save, PAL["navy"]),
         ]:
@@ -423,7 +425,7 @@ def make_discovery_figure(rev_root: Path, out_pdf: Path, out_png: Path) -> None:
 
     leg_d = [
         mpatches.Patch(fc=PAL["red"], label="Cost"),
-        mpatches.Patch(fc=PAL["open_bar"], ec="#CBD5E1", lw=0.4, label="Open"),
+        mpatches.Patch(fc=PAL["open_bar"], ec="#CBD5E1", lw=0.4, label="Unresolved"),
         mpatches.Patch(fc=PAL["amber"], label="Tie"),
         mpatches.Patch(fc=PAL["navy"], label="Save"),
     ]

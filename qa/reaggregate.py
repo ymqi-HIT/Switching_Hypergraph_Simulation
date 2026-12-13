@@ -1,9 +1,11 @@
-"""Recompute all 7 method rows and 120 comparison rows with exact arithmetic."""
+"""Recompute TOP-K summaries and comparisons with exact arithmetic."""
 from collections import Counter,defaultdict
 from decimal import Decimal
 from fractions import Fraction as F
 from pathlib import Path
 import argparse,csv,json
+
+from audit_topk import AVERAGED, audit, validated_rank_rows
 
 METHOD='thac_forward'
 STATIC='union_hyperdegree'
@@ -22,21 +24,23 @@ def rounded_match(saved,real):
     # either way after a decimal value passed through binary64.
     assert abs(F(saved)-real)<=F(1,20000),(saved,real)
 
-def verify(archive,output):
-    raw=read(archive,'cases'); roster=read(archive,'coverage')
-    methods=sorted({x['metric'] for x in raw})
+def verify(archive,output,*,report=None):
+    if report is None:
+        report=audit(archive)
+    raw=validated_rank_rows(archive,report)
+    roster=read(archive,'coverage')
+    methods=report['metrics']
+    references=(STATIC,RANDOM,AVERAGED) if AVERAGED in methods else (STATIC,RANDOM)
     ready={x['case_id']:x for x in roster if x['status']=='verified'}
-    assert len(raw)==1946 and len(ready)==139 and len(roster)==156 and len(methods)==7
     sets=defaultdict(dict)
     bounds={}
     for row in raw:
         case,method,j=row['case_id'],row['metric'],int(row['replicate'])
-        assert (case in ready and row['scope']=='point' and row['verified_replay']=='1')
-        assert all(row[k]==ready[case][k] for k in ('case_sha256','case_metadata_sha256','dataset_group','source_family','native_direction','n'))
         ds=tuple(json.loads(row['drivers']))
         n=int(row['n'])
         lo,hi=(F(100*int(row[name]),n) for name in ['rho_lower','rho_upper'])
-        assert 0<=lo<=hi<=100
+        assert tuple(sorted(set(ds)))==ds and all(type(v) is int and 0<=v<n for v in ds)
+        assert len(ds)==int(row['driver_count']) and F(100*len(ds),n)<=lo<=hi<=100
         assert j not in sets[case,method]
         sets[case,method][j]=ds
         old_lo,old_hi=bounds.get((case,ds),(F(0),F(100)))
@@ -63,7 +67,7 @@ def verify(archive,output):
             'exact_rate_pct':lambda l,h:100*(l==h),
         }.items():
             rounded_match(row[name],mean(mean(test(*bounds[c,ds]) for ds in sets[c,m].values()) for c in ready))
-        for ref in (STATIC,RANDOM):
+        for ref in references:
             assert int(row[f'paired_vs_{ref}_cases'])==len(ready)
             for field,value in zip(('lower','upper'),contrast_mean(ready,m,ref)):
                 rounded_match(row[f'gain_vs_{ref}_{field}_pp'],value)
@@ -96,20 +100,30 @@ def verify(archive,output):
         rounded_match(row['gain_lower_pp'],l)
         rounded_match(row['gain_upper_pp'],h)
         output_rows.append({**row,'exact_lower_fraction':str(l),'exact_upper_fraction':str(h)})
-    assert len(output_rows)==120
-    with (output/'independent_paired.csv').open('w',newline='') as f:
-        writer=csv.DictWriter(f,fieldnames=list(output_rows[0]))
-        writer.writeheader();writer.writerows(output_rows)
+    assert len(output_rows)==report['paired_summaries']
     pop=[c for c in strata['direction','source_direction'] if ready[c]['dataset_group']!='SoCal_hyperedges']
     no_socal=contrast_mean(pop,METHOD,STATIC)
     l,h=contrast_mean(ready,METHOD,STATIC)
-    worst=((l*139-17*100)/156,(h*139+17*100)/156)
+    n_planned,n_built=len(roster),len(ready)
+    missing=n_planned-n_built
+    worst=((l*n_built-missing*100)/n_planned,(h*n_built+missing*100)/n_planned)
     stats={'rows_checked':len(raw),'strategy_summaries':len(methods),'paired_summaries':len(output_rows),
            'common_case_driver_sets':len(bounds),'full_planned_ledger_worst_case':[str(v) for v in worst],
            'native_excluding_SoCal':[str(v) for v in no_socal],
            'native_excluding_SoCal_decimal':[float(v) for v in no_socal]}
-    (output/'independent_summary.json').write_text(json.dumps(stats,indent=2))
-    print(json.dumps(stats),flush=True)
+    if AVERAGED in methods:
+        average_comparison=contrast_mean(ready,METHOD,AVERAGED)
+        average_without_socal=contrast_mean(pop,METHOD,AVERAGED)
+        stats['ordered_minus_averaged_prefix']=[str(v) for v in average_comparison]
+        stats['ordered_minus_averaged_prefix_native_excluding_SoCal']=[str(v) for v in average_without_socal]
+    if output is not None:
+        with (output/'independent_paired.csv').open('w',newline='') as f:
+            writer=csv.DictWriter(f,fieldnames=list(output_rows[0]))
+            writer.writeheader()
+            writer.writerows(output_rows)
+        (output/'independent_summary.json').write_text(json.dumps(stats,indent=2))
+        print(json.dumps(stats),flush=True)
+    return stats
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)

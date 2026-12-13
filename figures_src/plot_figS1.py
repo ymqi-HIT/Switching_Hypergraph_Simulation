@@ -1,16 +1,17 @@
 """Generate SI Appendix Fig. S1 (connected constructions and optimal-set membership)."""
+import os
 from pathlib import Path
 import matplotlib as mpl
 mpl.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib import font_manager as _fm
+from matplotlib.patches import FancyBboxPatch
 
-_FONT_DIR = Path('/home/qiyimeng/workspace/Font')
+_FONT_DIR = Path(os.environ.get('PNAS_FONT_DIR', str(Path.home() / 'workspace' / 'Font')))
 for _ttf in ('TIMES.TTF', 'TIMESBD.TTF', 'TIMESBI.TTF', 'TIMESI.TTF'):
     _fp = _FONT_DIR / _ttf
     if _fp.is_file():
         _fm.fontManager.addfont(str(_fp))
-from matplotlib.patches import FancyBboxPatch
 
 ROOT = Path(__file__).resolve().parent.parent
 FIGS = ROOT / 'manuscript' / 'figures'
@@ -35,10 +36,10 @@ BLUE = '#3B7EA1'
 CRIMSON = '#B23A48'
 NAVY = '#1B4965'
 
-fig, axs = plt.subplots(1, 3, figsize=(8.8, 2.57), gridspec_kw={'width_ratios': [1, 1, 1.08]})
+fig, axs = plt.subplots(1, 3, figsize=(9.2, 2.57), gridspec_kw={'width_ratios': [1.0, 1.0, 1.32]})
 fig.subplots_adjust(left=0.01, bottom=0.07, right=0.99, top=0.84, wspace=0.14)
 
-titles = ['A   Shared output', 'B   Reversed gates', 'C   Optimal membership']
+titles = ['A   Shared output', 'B   Reversed cascade', 'C   Optimal membership']
 for k, (ax, title) in enumerate(zip(axs, titles)):
     ax.set(xlim=(0, 1), ylim=(0, 1))
     ax.axis('off')
@@ -65,15 +66,18 @@ for k, (ax, title) in enumerate(zip(axs, titles)):
         ax.text(0.49, 0.006, [r'$\Delta=+q$', r'$\Delta=-q$'][k],
                 ha='center', weight='bold', color=col, fontsize=12)
     else:
+        col_xs = [0.405, 0.640, 0.875]
+        box_w = 0.205
         for j, s in enumerate(['$a,b_1,b_2$', '$c_1,d_1$', '$c_2,d_2$']):
-            ax.text(0.225 + 0.288 * j, 0.87, s, ha='center')
-        for i, s in enumerate(['$AB$', '$BA$']):
-            ax.text(0.0, 0.66 - i * 0.258, s, va='center', fontsize=8, rotation=90)
+            ax.text(col_xs[j], 0.87, s, ha='center', fontsize=8.8)
+        row_lbls = [r'$(\mathcal{H}^{(1)},\mathcal{H}^{(2)})$', r'$(\mathcal{H}^{(2)},\mathcal{H}^{(1)})$']
+        for i, s in enumerate(row_lbls):
+            y = 0.66 - i * 0.258
+            ax.text(0.265, y, s, va='center', ha='right', fontsize=8.4, color=NAVY)
             for j, val in enumerate([[1, 0, 0.5], [1, 0.5, 0]][i]):
-                x = 0.225 + 0.288 * j
-                y = 0.66 - i * 0.258
+                x = col_xs[j]
                 ax.add_patch(FancyBboxPatch(
-                    (x - 0.128, y - 0.104), 0.256, 0.208,
+                    (x - box_w / 2, y - 0.104), box_w, 0.208,
                     boxstyle='round,pad=0.004,rounding_size=0.02',
                     fc={0: '#e8edf0', 1: BLUE, 0.5: '#c39bb6'}[val], ec='none'
                 ))
@@ -81,8 +85,8 @@ for k, (ax, title) in enumerate(zip(axs, titles)):
                         ha='center', va='center',
                         color='white' if val == 1 else NAVY,
                         weight='bold', fontsize=11)
-        ax.text(0.5, 0.171, 'One gate pair per direction', ha='center', fontsize=8)
-        ax.text(0.5, 0.005, 'Four drivers in either order', ha='center', weight='bold', fontsize=8)
+        ax.text(0.64, 0.171, 'One reversed cascade per order', ha='center', fontsize=8.0)
+        ax.text(0.64, 0.005, 'Four drivers in either order', ha='center', weight='bold', fontsize=8.2)
 
 out_pdf = FIGS / 'figS1_constructions.pdf'
 fig.savefig(out_pdf, bbox_inches='tight')

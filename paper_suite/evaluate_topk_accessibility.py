@@ -63,15 +63,23 @@ def compute_node_metrics(
         act_rows = activation_descriptors(case, budget)
         for row, arow in zip(base_rows, act_rows):
             row.update(arow)
-    if "thac_forward" in metrics:
+    if "thac_forward" in metrics or "thac_static" in metrics:
         features = OrderFeatures(case, thac_seed, budget.seconds, thac_max_depth)
         features.budget = budget
-        totals = defaultdict(Fraction)
-        for draw in features.forward_thac_draws(thac_draws):
-            for node, gain in draw.items():
-                totals[node] += gain
-        for v in range(n):
-            base_rows[v]["thac_forward"] = totals[v] / thac_draws
+        if "thac_forward" in metrics:
+            totals = defaultdict(Fraction)
+            for draw in features.forward_thac_draws(thac_draws):
+                for node, gain in draw.items():
+                    totals[node] += gain
+            for v in range(n):
+                base_rows[v]["thac_forward"] = totals[v] / thac_draws
+        if "thac_static" in metrics:
+            totals_avg = defaultdict(Fraction)
+            for draw in features.static_thac_draws(thac_draws):
+                for node, gain in draw.items():
+                    totals_avg[node] += gain
+            for v in range(n):
+                base_rows[v]["thac_static"] = totals_avg[v] / thac_draws
     return base_rows
 
 
@@ -158,6 +166,7 @@ def evaluate_case_topk(
     thac_draws: int = 64,
     feature_seconds: Optional[float] = None,
     on_record: Optional[Callable[[Dict[str, Any]], None]] = None,
+    reusable_ranks: Optional[Dict[Tuple[int, ...], Dict[str, Any]]] = None,
 ) -> List[Dict[str, Any]]:
     """Evaluate terminal accessible dimension rho(D)/n for each metric's Top-K driver set."""
     c = validate(case)
@@ -190,15 +199,19 @@ def evaluate_case_topk(
             )
             drivers = sorted(set(must) | set(chosen_opt))
             t0 = time.monotonic()
-            rec = rank_eval(
-                c,
-                drivers,
-                eval_cfg,
-                Budget(seconds=max(candidate_seconds * 1.5, candidate_seconds + 2.0)),
-                scope=scope,
-                seed=seed_for(seed, case_id, m_name, rep, "rank"),
-            )
-            elapsed = time.monotonic() - t0
+            rec = (reusable_ranks or {}).get(tuple(drivers))
+            reused = rec is not None
+            if not reused:
+                rank_seed_metric = "thac_forward" if m_name == "thac_static" else m_name
+                rec = rank_eval(
+                    c,
+                    drivers,
+                    eval_cfg,
+                    Budget(seconds=max(candidate_seconds * 1.5, candidate_seconds + 2.0)),
+                    scope=scope,
+                    seed=seed_for(seed, case_id, rank_seed_metric, rep, "rank"),
+                )
+            elapsed = 0.0 if reused else time.monotonic() - t0
             verified, replay_status, proof_count = verify_rank_record_detailed(
                 rec, replay_seconds, len(drivers), case=c, drivers=drivers, scope=scope,
             )
@@ -241,7 +254,7 @@ def evaluate_case_topk(
                     "full_rank_certified": int(verified and lo == n),
                     "upper_proof": rec.get("upper_proof") or "ambient",
                     "verified_replay": int(verified),
-                    "replay_status": replay_status,
+                    "replay_status": "reused_ordered" if reused and verified else replay_status,
                     "proof_count": int(proof_count),
                     "elapsed_seconds": round(elapsed, 4),
                     "drivers": json.dumps(drivers),
@@ -374,8 +387,8 @@ def summarize_paired_by_source(rows, case_coverage=None):
     if case_coverage is not None:
         meta.update({entry["case_id"]: entry for entry in case_coverage})
     output = []
-    for baseline in ("union_hyperdegree", "random", "temporal_broadcast_ratio", "net_exposure",
-                     "activation_closeness", "temporal_closeness"):
+    for baseline in ("thac_static", "union_hyperdegree", "random", "temporal_broadcast_ratio",
+                     "net_exposure", "activation_closeness", "temporal_closeness"):
         if not any(baseline in by_metric for by_metric in cases.values()):
             continue
         strata = defaultdict(list)

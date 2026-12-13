@@ -1,14 +1,18 @@
-"""Fig. 4: Empirical metabolic case study and 139-episode driver-selection benchmark."""
+"""Fig. 3 (fig4_dfa.pdf): Empirical metabolic 2x2 transfer matrix and 139-episode driver-selection benchmark."""
+from __future__ import annotations
+
 import argparse
-from pathlib import Path
+import csv
 import json
+import os
+from pathlib import Path
 
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib import font_manager as _fm
 
-_FONT_DIR = Path('/home/qiyimeng/workspace/Font')
+_FONT_DIR = Path(os.environ.get('PNAS_FONT_DIR', str(Path.home() / 'workspace' / 'Font')))
 for _ttf in ('TIMES.TTF', 'TIMESBD.TTF', 'TIMESBI.TTF', 'TIMESI.TTF'):
     _fp = _FONT_DIR / _ttf
     if _fp.is_file():
@@ -17,7 +21,11 @@ for _ttf in ('TIMES.TTF', 'TIMESBD.TTF', 'TIMESBI.TTF', 'TIMESI.TTF'):
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
 from matplotlib.lines import Line2D
 from matplotlib.ticker import MultipleLocator
-from pilot import prepare
+
+try:
+    from pilot import prepare
+except ImportError:
+    prepare = None
 
 HERE = Path(__file__).resolve().parent.parent
 NAVY = '#1B4965'
@@ -107,30 +115,28 @@ def get_trial(data, driver, model):
     )
 
 
-def panel_a(ax, results, dfa, archive):
-    _, _, records, *_ = prepare(dfa)
+def panel_a(ax, results, dfa):
+    if prepare is not None and dfa is not None and Path(dfa).exists():
+        _, _, records, *_ = prepare(dfa)
+        for rxn in ('TKT1', 'TALA', 'TKT2'):
+            wins = {int(r['sigma']): r for r in records if r['condition'] == 'prime' and r['reaction'] == rxn}
+            tail3, head3 = wins[3]['tail_nodes'], wins[3]['head_nodes']
+            win_dirs = [
+                (wins[w]['tail_nodes'], wins[w]['head_nodes']) == (tail3, head3)
+                for w in (1, 2, 3)
+            ]
+            assert win_dirs == [True, False, True], f'Unexpected reversal pattern for {rxn}: {win_dirs}'
+
     ax.set_axis_off()
     label(ax, 'A', 'A driver set can lose a dimension after transfer')
     text(ax, 0.0, 0.968, 'Primed pentose phosphate panel  ·  12 metabolites  ·  3 reversible carbon-transfer hyperedges',
          color=SLATE, fontsize=7.2)
-
-    # Verify reaction directions across the 3 export-clock windows from primary data
-    win_dirs = {}
-    for rxn in ('TKT1', 'TALA', 'TKT2'):
-        wins = {int(r['sigma']): r for r in records if r['condition'] == 'prime' and r['reaction'] == rxn}
-        tail3, head3 = wins[3]['tail_nodes'], wins[3]['head_nodes']
-        win_dirs[rxn] = [
-            (wins[w]['tail_nodes'], wins[w]['head_nodes']) == (tail3, head3)
-            for w in (1, 2, 3)
-        ]
-        assert win_dirs[rxn] == [True, False, True], f'Unexpected reversal pattern for {rxn}: {win_dirs[rxn]}'
 
     # -------------------------------------------------------------------------
     # LEFT HALF (x = 0.00 .. 0.48): Coupled metabolic hypergraph network
     # -------------------------------------------------------------------------
     text(ax, 0.0, 0.855, 'Coupled carbon-transfer module', weight='bold', color=NAVY, fontsize=7.6)
 
-    # Subtle panel frame for the network
     ax.add_patch(FancyBboxPatch(
         (0.0, 0.195), 0.482, 0.615,
         boxstyle='round,pad=0.004,rounding_size=0.016',
@@ -138,7 +144,6 @@ def panel_a(ax, results, dfa, archive):
         transform=ax.transAxes, zorder=1,
     ))
 
-    # Shared metabolite coordinates (each metabolite appears ONCE)
     pos_m = {
         'R5P':  (0.048, 0.725),
         'S7P':  (0.242, 0.725),
@@ -147,36 +152,29 @@ def panel_a(ax, results, dfa, archive):
         'Xu5P': (0.112, 0.285),
         'E4P':  (0.372, 0.285),
     }
-    # Reaction junction coordinates
     pos_r = {
         'TKT1': (0.145, 0.725),
         'TALA': (0.339, 0.725),
         'TKT2': (0.242, 0.285),
     }
 
-    # Draw hyperedge connections (W1 & W3 forward direction shown with solid arrows)
-    # TKT1: {R5P, Xu5P} -> {S7P, G3P}
     net_arrow(ax, pos_m['R5P'], pos_r['TKT1'], color=BLUE, shrinkA=14, shrinkB=14)
     net_arrow(ax, pos_m['Xu5P'], pos_r['TKT1'], color=BLUE, rad=-0.10, shrinkA=11, shrinkB=11)
     net_arrow(ax, pos_r['TKT1'], pos_m['S7P'], color=BLUE, shrinkA=14, shrinkB=14)
     net_arrow(ax, pos_r['TKT1'], pos_m['G3P'], color=BLUE, rad=0.14, shrinkA=11, shrinkB=11)
 
-    # TALA: {S7P, G3P} -> {F6P, E4P}
     net_arrow(ax, pos_m['S7P'], pos_r['TALA'], color=BLUE, shrinkA=14, shrinkB=14)
     net_arrow(ax, pos_m['G3P'], pos_r['TALA'], color=BLUE, rad=0.14, shrinkA=11, shrinkB=11)
     net_arrow(ax, pos_r['TALA'], pos_m['F6P'], color=BLUE, shrinkA=14, shrinkB=14)
     net_arrow(ax, pos_r['TALA'], pos_m['E4P'], color=BLUE, rad=-0.10, shrinkA=11, shrinkB=11)
 
-    # TKT2: {Xu5P, E4P} -> {G3P, F6P}
     net_arrow(ax, pos_m['Xu5P'], pos_r['TKT2'], color=BLUE, shrinkA=15, shrinkB=15)
     net_arrow(ax, pos_m['E4P'], pos_r['TKT2'], color=BLUE, shrinkA=14, shrinkB=15)
     net_arrow(ax, pos_r['TKT2'], pos_m['G3P'], color=BLUE, shrinkA=10, shrinkB=10)
-    # Smooth outer arc from TKT2 -> F6P curving cleanly below/right of E4P
     net_arrow(ax, (pos_r['TKT2'][0] + 0.028, pos_r['TKT2'][1] - 0.036),
               (pos_m['F6P'][0] + 0.014, pos_m['F6P'][1] - 0.048),
               color=BLUE, rad=0.52, shrinkA=2, shrinkB=4)
 
-    # Draw metabolite nodes
     for m, xy in pos_m.items():
         if m == 'Xu5P':
             node_pill(ax, xy, 0.068, 0.095, m, fc=CRIMSON_LIGHT, ec=CRIMSON, lw=1.1, tc=CRIMSON, bold=True)
@@ -185,15 +183,11 @@ def panel_a(ax, results, dfa, archive):
         else:
             node_pill(ax, xy, 0.060, 0.092, m, fc='white', ec='#7E96A4', lw=0.85, tc=INK)
 
-    # Draw reaction junction nodes
     for rxn, xy in pos_r.items():
         rxn_box(ax, xy, 0.064, 0.082, rxn)
 
-    # Legend note inside bottom-left of network box
     text(ax, 0.015, 0.485, 'Solid arrows:\nW1 & W3\n(forward)', color=SLATE, fontsize=5.8, ha='left')
 
-
-    # Clean, self-explanatory 3-window flux-direction timeline underneath the network
     win_specs = [
         (0.000, 0.146, 'W1 (0–0.5)', r'Forward $\rightarrow$', LIGHT, BLUE, NAVY),
         (0.168, 0.146, 'W2 (0.5–1)', r'Reversed $\leftarrow$', CRIMSON_LIGHT, CRIMSON, CRIMSON),
@@ -208,90 +202,118 @@ def panel_a(ax, results, dfa, archive):
         ))
         text(ax, wx + ww / 2, 0.112, wtop, ha='center', color=SLATE, fontsize=5.9, zorder=6)
         text(ax, wx + ww / 2, 0.056, wbot, ha='center', color=tc, fontsize=6.4, weight='bold', zorder=6)
-    # Connecting timeline chevrons between windows
     text(ax, 0.157, 0.083, '›', ha='center', color=SLATE, fontsize=9.0, weight='bold')
     text(ax, 0.325, 0.083, '›', ha='center', color=SLATE, fontsize=9.0, weight='bold')
-    text(ax, 0.0, -0.042, 'Export-clock windows (all three carbon transfers flip sign in Window 2)',
+    text(ax, 0.0, -0.042, 'Time windows (all three carbon transfers flip sign in Window 2)',
          color=SLATE, fontsize=6.2)
 
-    # Vertical divider between left and right halves
     ax.plot([0.506, 0.506], [0.015, 0.875], color=GRID, lw=1.0, transform=ax.transAxes)
 
     # -------------------------------------------------------------------------
-    # RIGHT HALF (x = 0.525 .. 0.995): 12-state segmented accessibility tracks
+    # RIGHT HALF (x = 0.525 .. 0.995): 2x2 transfer matrix (Average/Ordered x Xu5P/E4P)
     # -------------------------------------------------------------------------
-    text(ax, 0.525, 0.855, 'Accessible state dimension (3 drivers; exact min. = 3)',
-         weight='bold', color=NAVY, fontsize=7.6)
-    text(ax, 0.525, 0.775, r'Shared drivers in all three rows: 6-phosphogluconolactone (6PGL), NADP$^+$',
-         color=SLATE, fontsize=6.35)
+    text(ax, 0.525, 0.855, 'Accessible dimension: 2×2 transfer matrix (exact min. = 3)',
+         weight='bold', color=NAVY, fontsize=7.5)
+    text(ax, 0.525, 0.778, r'Shared drivers in all four cells: 6-phosphogluconolactone (6PGL), NADP$^+$',
+         color=SLATE, fontsize=6.25)
 
-    trials = [
-        ('Average',       '+ Xu5P', get_trial(results, 'xu', 'average'),       NAVY,    'full'),
-        ('Switching',     '+ Xu5P', get_trial(results, 'xu', 'chronological'), CRIMSON, 'loss'),
-        ('Switching',     '+ E4P',  get_trial(results, 'e4', 'chronological'), NAVY,    'restored'),
+    col_xs = [0.698, 0.896]
+    row_ys = [0.510, 0.270]
+    cell_w, cell_h = 0.180, 0.190
+
+    # Column headers
+    text(ax, col_xs[0], 0.678, '+ Xu5P', ha='center', color=CRIMSON, fontsize=7.3, weight='bold')
+    text(ax, col_xs[1], 0.678, '+ E4P', ha='center', color=NAVY, fontsize=7.3, weight='bold')
+
+    # Row labels
+    text(ax, 0.525, row_ys[0] + 0.015, 'Average', color=INK, fontsize=7.2, weight='bold')
+    text(ax, 0.525, row_ys[0] - 0.040, 'drift', color=SLATE, fontsize=6.1)
+    text(ax, 0.525, row_ys[1] + 0.015, 'Ordered', color=INK, fontsize=7.2, weight='bold')
+    text(ax, 0.525, row_ys[1] - 0.040, 'schedule', color=SLATE, fontsize=6.1)
+
+    matrix_specs = [
+        (0, 0, 'xu', 'average',       'avg_full'),
+        (1, 0, 'e4', 'average',       'joint_opt'),
+        (0, 1, 'xu', 'chronological', 'loss'),
+        (1, 1, 'e4', 'chronological', 'joint_opt'),
     ]
 
-    bar_x0 = 0.692
-    seg_w = 0.0162
-    seg_gap = 0.0028
-    seg_h = 0.095
-    row_ys = [0.605, 0.405, 0.205]
-
-    for (model_lbl, drv_lbl, r, col, mode), ry in zip(trials, row_ys):
+    for ci, ri, drv, model, mode in matrix_specs:
+        r = get_trial(results, drv, model)
         assert r['lower'] == r['upper'] and len(r['drivers']) == 3
         dim, n = r['lower'], r['n']
+        cx, cy = col_xs[ci], row_ys[ri]
 
-        # Row label on the left of the bar
-        text(ax, 0.525, ry + 0.022, model_lbl, color=INK, fontsize=7.0, weight='bold')
-        drv_col = CRIMSON if drv_lbl == '+ Xu5P' and mode == 'loss' else (NAVY if mode == 'restored' else SLATE)
-        text(ax, 0.525, ry - 0.036, drv_lbl, color=drv_col, fontsize=6.6, weight='bold')
+        if mode == 'loss':
+            bg, ec, lw = '#FCF0F2', CRIMSON, 1.1
+        elif mode == 'joint_opt':
+            bg, ec, lw = '#EFF6FA', NAVY, 1.05
+        else:
+            bg, ec, lw = '#F8FAFC', '#B7C8D2', 0.8
 
-        # 12 segmented state cells
+        ax.add_patch(FancyBboxPatch(
+            (cx - cell_w / 2, cy - cell_h / 2), cell_w, cell_h,
+            boxstyle='round,pad=0.002,rounding_size=0.014',
+            facecolor=bg, edgecolor=ec, lw=lw,
+            transform=ax.transAxes, zorder=2,
+        ))
+
+        # Big crisp dimension fraction at top of cell
+        if mode == 'loss':
+            top_lbl = f'{dim}/{n} (−1)'
+            top_col = CRIMSON
+            sub_lbl = 'transfer fails'
+        elif mode == 'joint_opt' and model == 'chronological':
+            top_lbl = f'{dim}/{n} full'
+            top_col = NAVY
+            sub_lbl = 'joint optimum'
+        elif mode == 'joint_opt':
+            top_lbl = f'{dim}/{n} full'
+            top_col = NAVY
+            sub_lbl = 'joint optimum'
+        else:
+            top_lbl = f'{dim}/{n} full'
+            top_col = NAVY
+            sub_lbl = 'average optimal'
+
+        text(ax, cx, cy + 0.046, top_lbl, ha='center', color=top_col, fontsize=7.5, weight='bold', zorder=5)
+
+        # 12 micro-state blocks across the middle of the cell
+        seg_w = 0.0108
+        seg_gap = 0.0022
+        total_w = n * seg_w + (n - 1) * seg_gap
+        sx0 = cx - total_w / 2
+        seg_y = cy - 0.016
+        seg_h = 0.042
         for k in range(n):
-            sx = bar_x0 + k * (seg_w + seg_gap)
+            sx = sx0 + k * (seg_w + seg_gap)
             if k < dim:
-                if mode == 'restored' and k == n - 1:
-                    fc, ec, lw = BLUE, NAVY, 0.85
-                else:
-                    fc, ec, lw = NAVY if mode != 'loss' else '#3B7EA1', 'white', 0.45
+                fc = BLUE if mode == 'loss' else NAVY
                 ax.add_patch(Rectangle(
-                    (sx, ry - seg_h / 2), seg_w, seg_h,
-                    facecolor=fc, edgecolor=ec, lw=lw,
+                    (sx, seg_y - seg_h / 2), seg_w, seg_h,
+                    facecolor=fc, edgecolor='white', lw=0.35,
                     transform=ax.transAxes, zorder=4,
                 ))
             else:
-                # Lost 12th degree of freedom: crimson hatched empty cell
                 ax.add_patch(Rectangle(
-                    (sx, ry - seg_h / 2), seg_w, seg_h,
-                    facecolor=CRIMSON_LIGHT, edgecolor=CRIMSON, lw=1.0, hatch='////',
+                    (sx, seg_y - seg_h / 2), seg_w, seg_h,
+                    facecolor=CRIMSON_LIGHT, edgecolor=CRIMSON, lw=0.85, hatch='////',
                     transform=ax.transAxes, zorder=4,
                 ))
 
-        # Concise inline outcome tag to the right of the 12-cell track
-        end_x = bar_x0 + n * (seg_w + seg_gap) + 0.010
-        if mode == 'full':
-            text(ax, end_x, ry, f'{dim}/{n} full', color=NAVY, fontsize=6.8, weight='bold')
-        elif mode == 'loss':
-            text(ax, end_x, ry, f'{dim}/{n} (−1)', color=CRIMSON, fontsize=6.8, weight='bold')
-        else:
-            text(ax, end_x, ry, f'{dim}/{n} restored', color=NAVY, fontsize=6.8, weight='bold')
+        text(ax, cx, cy - 0.064, sub_lbl, ha='center',
+             color=CRIMSON if mode == 'loss' else SLATE, fontsize=5.8, style='italic', zorder=5)
 
-    # Clean transition annotations between rows (left side)
-    net_arrow(ax, (0.652, 0.565), (0.652, 0.445), color=CRIMSON, lw=1.0, shrinkA=0, shrinkB=0, ms=6.0)
-    text(ax, 0.642, 0.505, 'transfer', ha='right', color=CRIMSON, fontsize=5.9, style='italic')
-    net_arrow(ax, (0.652, 0.365), (0.652, 0.245), color=AMBER, lw=1.0, shrinkA=0, shrinkB=0, ms=6.0)
-    text(ax, 0.642, 0.305, 'reselect', ha='right', color=AMBER, fontsize=5.9, style='italic')
-
-    # Conservation law callout box underneath the 3 tracks
+    # Conservation law callout box underneath the 2x2 matrix
     ax.add_patch(FancyBboxPatch(
-        (0.525, 0.018), 0.470, 0.105,
+        (0.525, 0.018), 0.462, 0.105,
         boxstyle='round,pad=0.003,rounding_size=0.012',
         facecolor=CRIMSON_LIGHT, edgecolor=CRIMSON, lw=0.7, alpha=0.55,
         transform=ax.transAxes, zorder=2,
     ))
-    text(ax, 0.760, 0.070,
-         r'Lost mode with Xu5P:  $x_{\mathrm{F6P}} + x_{\mathrm{S7P}} = x_{\mathrm{E4P}} + x_{\mathrm{G3P}}$',
-         ha='center', color=CRIMSON, fontsize=7.0, weight='bold', zorder=3)
+    text(ax, 0.756, 0.070,
+         r'Lost mode (Ordered + Xu5P):  $x_{\mathrm{F6P}} + x_{\mathrm{S7P}} = x_{\mathrm{E4P}} + x_{\mathrm{G3P}}$',
+         ha='center', color=CRIMSON, fontsize=6.7, weight='bold', zorder=3)
 
 
 def common_axes(ax):
@@ -302,52 +324,76 @@ def common_axes(ax):
     ax.tick_params(axis='x', length=3, pad=3)
 
 
-def bounded(ax, y, lo, hi, color, lw=1.7, ms=6):
+def bounded(ax, y, lo, hi, color, lw=1.7, ms=5.0, clip_lo=None, clip_hi=None):
     if lo == hi:
-        ax.plot(lo, y, 'o', color=color, ms=3.6, zorder=4)
+        ax.plot(lo, y, 'o', color=color, ms=3.2, zorder=4)
+        return
+    d_lo = lo if clip_lo is None else max(lo, clip_lo)
+    d_hi = hi if clip_hi is None else min(hi, clip_hi)
+    ax.plot([d_lo, d_hi], [y, y], '-', color=color, linewidth=lw, zorder=4)
+    if clip_lo is not None and lo < clip_lo:
+        ax.plot(d_lo, y, '<', color=color, ms=3.5, zorder=5)
     else:
-        ax.plot([lo, hi], [y, y], '-', color=color, linewidth=lw, zorder=4)
-        ax.plot([lo, hi], [y, y], '|', color=color, ms=ms, mew=0.95, zorder=5)
+        ax.plot(d_lo, y, '|', color=color, ms=ms, mew=0.95, zorder=5)
+    if clip_hi is not None and hi > clip_hi:
+        ax.plot(d_hi, y, '>', color=color, ms=3.5, zorder=5)
+    else:
+        ax.plot(d_hi, y, '|', color=color, ms=ms, mew=0.95, zorder=5)
 
 
 def panel_b(ax, archive):
     title = ax.inset_axes([-0.72, 0.99, 1.85, 0.18])
     title.axis('off')
-    label(title, 'B', 'Equal-budget driver selection')
-    text(title, 0.0, 0.43, '139 of 156 planned episodes  ·  seven ranking scores', color=SLATE, fontsize=7.0)
+    label(title, 'B', 'Fixed-cardinality driver selection')
+    n_scores = len(archive['summary'])
+    score_word = 'eight' if n_scores == 8 else ('seven' if n_scores == 7 else str(n_scores))
+    text(title, 0.0, 0.43, f'139 of 156 planned episodes  ·  {score_word} ranking scores', color=SLATE, fontsize=7.0)
     names = {
-        'thac_forward': 'Proposed (incidence span)',
+        'thac_forward': r'Switching $\Lambda$',
+        'thac_static': r'Averaged $\Lambda$',
         'temporal_broadcast_ratio': 'Broadcast ratio',
         'net_exposure': 'Net exposure',
         'union_hyperdegree': 'Static hyperdegree',
-        'random': 'Random (8 draws)',
+        'random': 'Random',
         'activation_closeness': 'Activation closeness',
         'temporal_closeness': 'Temporal closeness',
     }
     common_axes(ax)
-    rows = [(x, names[x['metric']]) for x in archive['summary']]
+    rows = [(x, names[x['metric']]) for x in archive['summary'] if x['metric'] in names]
     yy = list(range(len(rows)))
-    ax.set(yticks=yy, yticklabels=[s for _, s in rows], ylim=(6.8, -0.58), xlim=(77, 92.0))
+    ax.set(yticks=yy, yticklabels=[s for _, s in rows], ylim=(len(rows) - 0.22, -0.58), xlim=(77, 92.0))
     ax.set_xlabel('Mean terminal dimension (% of nodes)', fontsize=7.3, labelpad=5)
     ax.xaxis.set_major_locator(MultipleLocator(5))
     for (row, name), y in zip(rows, yy):
         lo, hi = map(float, (row['mean_rho_lower_pct'], row['mean_rho_upper_pct']))
-        c = {'thac_forward': NAVY, 'union_hyperdegree': CRIMSON, 'random': AMBER}.get(row['metric'], GRAY)
-        bounded(ax, y - 0.13, lo, hi, c, 2.0)
-        ax.text((lo + hi) / 2, y + 0.21, f'{lo:.1f}–{hi:.1f}', ha='center', va='center', fontsize=6.3, color=c)
+        c = {
+            'thac_forward': NAVY,
+            'thac_static': AMBER,
+            'union_hyperdegree': CRIMSON,
+            'random': SLATE,
+        }.get(row['metric'], GRAY)
+        bounded(ax, y - 0.14, lo, hi, c, 2.0, ms=5.5)
+        ax.text((lo + hi) / 2, y + 0.22, f'{lo:.1f}–{hi:.1f}', ha='center', va='center', fontsize=6.0, color=c)
     for tick, (row, _) in zip(ax.get_yticklabels(), rows):
-        tick.set_fontsize(6.7)
+        tick.set_fontsize(6.6)
         if row['metric'] == 'thac_forward':
             tick.set_weight('bold')
             tick.set_color(NAVY)
+        elif row['metric'] == 'thac_static':
+            tick.set_weight('bold')
+            tick.set_color(AMBER)
 
 
 def panel_c(ax, archive):
-    title = ax.inset_axes([-0.66, 0.99, 1.98, 0.18])
+    title = ax.inset_axes([-0.64, 0.99, 2.05, 0.18])
     title.axis('off')
-    label(title, 'C', 'Paired gains over static hyperdegree')
-    text(title, 0.0, 0.43, 'Same episodes and budgets  ·  gain in percentage points', color=SLATE, fontsize=7.0)
-    files = archive['subgroups']
+    label(title, 'C', 'Paired improvement of Switching Λ')
+    text(title, 0.0, 0.43, 'vs. static hyperdegree (navy)  ·  vs. Averaged Λ (amber)',
+         color=SLATE, fontsize=6.6)
+
+    stat_sub = archive['static']['subgroups']
+    avg_sub = archive['avg']['subgroups']
+
     native = [
         ('DFA_hyperedges_naive', 'DFA naïve'),
         ('DFA_hyperedges_prime', 'DFA primed'),
@@ -363,58 +409,126 @@ def panel_c(ax, archive):
         ('email-Eu', 'EU email'),
         ('threads-ask-ubuntu', 'Ask Ubuntu'),
         ('contact-primary-school', 'Primary school'),
-        ('contact-high-school', 'High school'),
+        ('contact-high-school', 'High school*'),
     ]
-    assert set(files) == {k for k, _ in native + assigned}
-    items = [('Native direction', archive['native'], True, NAVY)] + [(name, files[k], False, BLUE) for k, name in native]
-    items += [('Assigned direction', archive['assigned'], True, NAVY)] + [(name, files[k], False, BLUE) for k, name in assigned]
-    yy = [i + (0.4 if i >= 7 else 0) for i in range(len(items))]
+    assert set(stat_sub) == {k for k, _ in native + assigned}
+    assert set(avg_sub) == {k for k, _ in native + assigned}
+
+    items = [
+        ('All episodes', archive['static']['all'], archive['avg']['all'], True),
+        ('Native direction', archive['static']['native'], archive['avg']['native'], True),
+    ] + [(name, stat_sub[k], avg_sub[k], False) for k, name in native] + [
+        ('Assigned direction', archive['static']['assigned'], archive['avg']['assigned'], True),
+    ] + [(name, stat_sub[k], avg_sub[k], False) for k, name in assigned]
+
+    yy = []
+    pos = 0.0
+    for idx, (lbl, _, _, _) in enumerate(items):
+        if idx in (1, 8):
+            pos += 0.35
+        yy.append(pos)
+        pos += 1.0
+
     common_axes(ax)
-    ax.set(yticks=yy, yticklabels=[s for s, _, _, _ in items], ylim=(15.12, -1.04), xlim=(-26, 28))
+    clip_lo, clip_hi = -16.0, 21.0
+    ax.set(yticks=yy, yticklabels=[s for s, _, _, _ in items], ylim=(yy[-1] + 0.72, -1.35), xlim=(clip_lo, clip_hi))
     ax.axvline(0, color=SLATE, lw=0.85, linestyle=':', zorder=1)
     ax.xaxis.set_major_locator(MultipleLocator(10))
-    ax.set_xlabel('Proposed − static hyperdegree (pp)', fontsize=7.3, labelpad=5)
-    for y, (_, r, emph, base) in zip(yy, items):
-        lo, hi = float(r['gain_lower_pp']), float(r['gain_upper_pp'])
-        col = AMBER if lo <= 0 <= hi else base
-        bounded(ax, y, lo, hi, col, lw=2.0 if emph else 1.1, ms=5.0)
-        ax.text(1.025, y, f"{r['paired_cases']}/{r['planned_cases']}", transform=ax.get_yaxis_transform(),
-                ha='left', va='center', fontsize=6.4, color=INK, fontweight='bold' if emph else 'normal')
-        s = '/'.join(r[k] for k in ('wins', 'losses', 'ties', 'unresolved_pairs'))
-        ax.text(1.25, y, s, transform=ax.get_yaxis_transform(), ha='left', va='center', fontsize=6.45, color=INK,
-                fontweight='bold' if emph else 'normal')
+    ax.set_xlabel(r'Paired gain of Switching $\Lambda$ (pp)', fontsize=7.3, labelpad=5)
+
+    for y, (lbl, r_stat, r_avg, emph) in zip(yy, items):
+        s_lo, s_hi = float(r_stat['gain_lower_pp']), float(r_stat['gain_upper_pp'])
+        a_lo, a_hi = float(r_avg['gain_lower_pp']), float(r_avg['gain_upper_pp'])
+
+        bounded(ax, y - 0.16, s_lo, s_hi, NAVY, lw=1.85 if emph else 1.15, ms=4.2, clip_lo=clip_lo + 0.3, clip_hi=clip_hi - 0.3)
+        bounded(ax, y + 0.16, a_lo, a_hi, AMBER, lw=1.85 if emph else 1.15, ms=4.2, clip_lo=clip_lo + 0.3, clip_hi=clip_hi - 0.3)
+
+        ax.text(1.02, y, f"{r_stat['paired_cases']}/{r_stat['planned_cases']}",
+                transform=ax.get_yaxis_transform(), ha='left', va='center',
+                fontsize=5.95, color=INK, fontweight='bold' if emph else 'normal')
+        ax.text(1.23, y, f"{r_stat['wins']}/{r_stat['losses']}",
+                transform=ax.get_yaxis_transform(), ha='left', va='center',
+                fontsize=5.95, color=NAVY, fontweight='bold' if emph else 'normal')
+        ax.text(1.41, y, f"{r_avg['wins']}/{r_avg['losses']}",
+                transform=ax.get_yaxis_transform(), ha='left', va='center',
+                fontsize=5.95, color=AMBER, fontweight='bold' if emph else 'normal')
+
         if emph:
-            ax.axhspan(y - 0.42, y + 0.42, color=LIGHT, zorder=-1)
-    ax.text(1.025, -0.77, 'Pairs', transform=ax.get_yaxis_transform(), ha='left', va='center', weight='bold', fontsize=6.3, color=SLATE)
-    ax.text(1.25, -0.77, 'W/L/T/U', transform=ax.get_yaxis_transform(), ha='left', va='center', weight='bold', fontsize=6.3, color=SLATE)
-    for tick, (_, _, emph, _) in zip(ax.get_yticklabels(), items):
-        tick.set_fontsize(6.6)
+            ax.axhspan(y - 0.44, y + 0.44, color=LIGHT, zorder=-1)
+
+    ax.text(1.02, -0.96, 'Pairs', transform=ax.get_yaxis_transform(), ha='left', va='center', weight='bold', fontsize=5.8, color=SLATE)
+    ax.text(1.23, -0.96, 'W/L\n(Stat.)', transform=ax.get_yaxis_transform(), ha='left', va='center', weight='bold', fontsize=5.6, color=NAVY)
+    ax.text(1.41, -0.96, 'W/L\n(Avg.)', transform=ax.get_yaxis_transform(), ha='left', va='center', weight='bold', fontsize=5.6, color=AMBER)
+
+    for tick, (_, _, _, emph) in zip(ax.get_yticklabels(), items):
+        tick.set_fontsize(6.2)
         if emph:
             tick.set_color(NAVY)
             tick.set_weight('bold')
 
 
-def render(dfa):
-    results = json.loads((HERE / 'sensitivity_certificates.json').read_text())
-    archive = json.loads((HERE / 'topk_audit.json').read_text())
-    fig = plt.figure(figsize=(7.68, 6.05), facecolor='white')
-    panel_a(fig.add_axes([0.042, 0.612, 0.916, 0.320]), results, dfa, archive)
-    fig.add_artist(Line2D([0.042, 0.958], [0.576, 0.576], transform=fig.transFigure, color=GRID, lw=1.0))
-    panel_b(fig.add_axes([0.205, 0.115, 0.195, 0.365]), archive)
-    panel_c(fig.add_axes([0.585, 0.115, 0.242, 0.365]), archive)
-    fig.text(0.042, 0.030,
-             'Fixed parameter values  ·  B–C use direction-corrected DFA reactions  ·  W/L/T/U = win / loss / tie / unresolved',
-             fontsize=6.55, color=SLATE)
+def _load_topk_archive(topk_dir: Path):
+    summary_csv = topk_dir / 'topk_accessibility_summary.csv'
+    paired_csv = topk_dir / 'topk_accessibility_paired.csv'
+    with summary_csv.open(newline='', encoding='utf-8') as f:
+        summary = list(csv.DictReader(f))
+    with paired_csv.open(newline='', encoding='utf-8') as f:
+        paired = list(csv.DictReader(f))
+
+    def extract(baseline_name: str):
+        subgroups = {}
+        all_row = native = assigned = None
+        for r in paired:
+            if r['baseline'] != baseline_name:
+                continue
+            if r['level'] == 'dataset':
+                subgroups[r['group']] = r
+            elif r['level'] == 'all' and r['group'] == 'all_cases':
+                all_row = r
+            elif r['level'] == 'direction' and r['group'] == 'source_direction':
+                native = r
+            elif r['level'] == 'direction' and r['group'] == 'assigned_direction':
+                assigned = r
+        return {'all': all_row, 'native': native, 'assigned': assigned, 'subgroups': subgroups}
+
+    return {
+        'summary': summary,
+        'static': extract('union_hyperdegree'),
+        'avg': extract('thac_static'),
+    }
+
+
+def render(dfa: Path | None, topk_dir: Path | None = None, out_dir: Path | None = None):
+    results = json.loads((HERE / 'sensitivity_certificates.json').read_text(encoding='utf-8'))
+    if topk_dir is None:
+        cand = HERE / 'updated_topk_with_avg'
+        topk_dir = cand if (cand / 'topk_accessibility_summary.csv').is_file() else (HERE / 'updated_topk')
+    archive = _load_topk_archive(topk_dir)
+
+    fig = plt.figure(figsize=(7.68, 6.12), facecolor='white')
+    panel_a(fig.add_axes([0.042, 0.610, 0.916, 0.320]), results, dfa)
+    fig.add_artist(Line2D([0.042, 0.958], [0.572, 0.572], transform=fig.transFigure, color=GRID, lw=1.0))
+    panel_b(fig.add_axes([0.198, 0.075, 0.195, 0.400]), archive)
+    panel_c(fig.add_axes([0.560, 0.075, 0.252, 0.400]), archive)
+
+
+
+    target_dir = out_dir if out_dir is not None else (HERE / 'manuscript' / 'figures')
+    target_dir.mkdir(parents=True, exist_ok=True)
     for ext in ('pdf', 'png', 'svg'):
         fig.savefig(HERE / f'PNAS_Fig4.{ext}', dpi=330)
         if ext == 'pdf':
-            (HERE / 'manuscript' / 'figures').mkdir(parents=True, exist_ok=True)
-            fig.savefig(HERE / 'manuscript' / 'figures' / 'fig4_dfa.pdf', dpi=330)
+            fig.savefig(target_dir / 'fig4_dfa.pdf', dpi=330)
     plt.close(fig)
-    print(f'Saved {HERE / "manuscript" / "figures" / "fig4_dfa.pdf"}')
+    print(f'Saved {target_dir / "fig4_dfa.pdf"} (from {topk_dir})')
 
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('dfa', type=Path)
-    render(p.parse_args().dfa)
+    p.add_argument('dfa', type=Path, nargs='?', default=None)
+    p.add_argument('--topk-dir', type=Path, default=None,
+                   help='Directory with topk_accessibility_{summary,paired}.csv (default: updated_topk_with_avg)')
+    p.add_argument('--out-dir', type=Path, default=None,
+                   help='Output directory for fig4_dfa.pdf (default: manuscript/figures)')
+    a = p.parse_args()
+    render(a.dfa, a.topk_dir, a.out_dir)

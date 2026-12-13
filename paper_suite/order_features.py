@@ -123,15 +123,20 @@ class OrderFeatures:
             result.append(dict(node=node, reference_draws=draws, reference_size=len(self.must) + k, **values))
         return result
 
-    def forward_thac_draws(self, draws):
-        """Yield complete paired draws of forward THAC on the same reference design."""
+    def thac_draws(self, draws, mode=None):
+        """Yield complete paired draws of THAC on the same coupled reference design.
+
+        Using the identical RNG stream (`paired_node_thac_v1`) and coupled permutations
+        for `mode=self.forward` (switching Lambda_sw) and `mode="static"` (time-averaged
+        Lambda_avg) holds the reference sets fixed across the two selectors.
+        """
         if type(draws) is not int or draws < 1:
             raise ValueError("THAC draws must be a positive integer")
         if not self.optional:
             return
         k = min(ceil(Fraction(len(self.optional), 4)), len(self.optional) - 1)
         rng = Random(seed_for(self.seed, "paired_node_thac_v1"))
-        metric = self.metric(self.forward)
+        metric = self.metric(self.forward if mode is None else mode)
         for _ in range(draws):
             self.budget.tick()
             order = rng.sample(self.optional, len(self.optional))
@@ -147,3 +152,11 @@ class OrderFeatures:
                 else:
                     scores[node] = metric.value(base | {node}) - base_score
             yield scores
+
+    def forward_thac_draws(self, draws):
+        """Yield complete paired draws of forward (switching) THAC."""
+        yield from self.thac_draws(draws, mode=self.forward)
+
+    def static_thac_draws(self, draws):
+        """Yield complete paired draws of time-averaged THAC (Lambda_avg)."""
+        yield from self.thac_draws(draws, mode="static")
