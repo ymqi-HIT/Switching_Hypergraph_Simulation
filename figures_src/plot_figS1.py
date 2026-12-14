@@ -47,8 +47,8 @@ for k, (ax, title) in enumerate(zip(axs, titles)):
     if k < 2:
         col = [BLUE, CRIMSON][k]
         rows = [
-            [r'$a_i\ \longrightarrow\ \{b_i,z\}$', r'$a_i\ \longrightarrow\ \{c_i,z\}$'],
-            [r'$\{b_i,c_i\}\ \longrightarrow\ d_i$', r'$\{a,b_i\}\ \longrightarrow\ c_i$'],
+            [r'$y_i\ \longrightarrow\ \{b_i,z\}$', r'$y_i\ \longrightarrow\ \{c_i,z\}$'],
+            [r'$\{b_i,c_i\}\ \longrightarrow\ d_i$', r'$\{z,b_i\}\ \longrightarrow\ c_i$'],
         ][k]
         for j, line in enumerate(rows):
             y = 0.85 - 0.28 * j
@@ -68,9 +68,9 @@ for k, (ax, title) in enumerate(zip(axs, titles)):
     else:
         col_xs = [0.405, 0.640, 0.875]
         box_w = 0.205
-        for j, s in enumerate(['$a,b_1,b_2$', '$c_1,d_1$', '$c_2,d_2$']):
+        for j, s in enumerate(['$z,b_1,b_2$', '$c_1,d_1$', '$c_2,d_2$']):
             ax.text(col_xs[j], 0.87, s, ha='center', fontsize=8.8)
-        row_lbls = [r'$(\mathcal{H}^{(1)},\mathcal{H}^{(2)})$', r'$(\mathcal{H}^{(2)},\mathcal{H}^{(1)})$']
+        row_lbls = [r'$(\mathcal{H}_A,\mathcal{H}_B)$', r'$(\mathcal{H}_B,\mathcal{H}_A)$']
         for i, s in enumerate(row_lbls):
             y = 0.66 - i * 0.258
             ax.text(0.265, y, s, va='center', ha='right', fontsize=8.4, color=NAVY)

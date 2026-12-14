@@ -18,7 +18,8 @@ for _ttf in ('TIMES.TTF', 'TIMESBD.TTF', 'TIMESBI.TTF', 'TIMESI.TTF'):
     if _fp.is_file():
         _fm.fontManager.addfont(str(_fp))
 
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
+from matplotlib.patches import Ellipse, FancyArrowPatch, FancyBboxPatch, Rectangle
+from matplotlib.path import Path as MplPath
 from matplotlib.lines import Line2D
 from matplotlib.ticker import MultipleLocator
 
@@ -128,91 +129,204 @@ def panel_a(ax, results, dfa):
             assert win_dirs == [True, False, True], f'Unexpected reversal pattern for {rxn}: {win_dirs}'
 
     ax.set_axis_off()
+    ax.set_xlim(0.0, 100.0)
+    ax.set_ylim(0.0, 54.0)
     label(ax, 'A', 'A driver set can lose a dimension after transfer')
-    text(ax, 0.0, 0.968, 'Primed pentose phosphate panel  ·  12 metabolites  ·  3 reversible carbon-transfer hyperedges',
+    text(ax, 0.0, 0.968,
+         'Primed pentose phosphate pathway network  ·  12 metabolites  ·  8 buffered reactions (5 reverse in W2)',
          color=SLATE, fontsize=7.2)
 
     # -------------------------------------------------------------------------
-    # LEFT HALF (x = 0.00 .. 0.48): Coupled metabolic hypergraph network
+    # LEFT HALF (data coords x in [0, 49.5], y in [0, 54]):
+    # Full 12-metabolite buffered PPP pathway (merged from gen_fig3.py)
     # -------------------------------------------------------------------------
-    text(ax, 0.0, 0.855, 'Coupled carbon-transfer module', weight='bold', color=NAVY, fontsize=7.6)
+    TEAL = '#2A9D8F'
+    TEAL_BG = '#E6F5F3'
+    RED_DARK = '#7F2330'
+    BLUE_BG = '#F0F6FA'
+    RED_BG = '#FBF2F3'
 
+    ax.text(0.5, 46.4, 'Full 12-metabolite pathway',
+            fontsize=7.5, fontweight='bold', color=NAVY, va='top', ha='left')
+
+    # Legend: Driver (double oval), Metabolite (oval), Reaction (rect)
+    ax.add_patch(Ellipse((21.6, 45.2), 2.5, 1.7, fc=TEAL_BG, ec=TEAL, lw=0.85))
+    ax.add_patch(Ellipse((21.6, 45.2), 1.85, 1.15, fc='none', ec=TEAL, lw=0.55))
+    ax.text(23.2, 45.2, 'Driver', fontsize=5.8, color=TEAL, fontweight='bold', va='center', ha='left')
+
+    ax.add_patch(Ellipse((30.4, 45.2), 2.3, 1.5, fc='white', ec=SLATE, lw=0.8))
+    ax.text(32.0, 45.2, 'Metabolite', fontsize=5.8, color=SLATE, va='center', ha='left')
+
+    ax.add_patch(Rectangle((40.8, 44.45), 2.2, 1.5, fc=BLUE_LIGHT, ec=BLUE, lw=0.8))
+    ax.text(43.5, 45.2, 'Reaction', fontsize=5.8, color=SLATE, va='center', ha='left')
+
+    # Zone 1: Upstream oxidative & isomerase branch
     ax.add_patch(FancyBboxPatch(
-        (0.0, 0.195), 0.482, 0.615,
-        boxstyle='round,pad=0.004,rounding_size=0.016',
-        facecolor='#FAFBFD', edgecolor=GRID, lw=0.85,
-        transform=ax.transAxes, zorder=1,
+        (0.7, 30.8), 47.4, 12.2,
+        boxstyle='round,pad=0.25,rounding_size=1.0',
+        fc='#F5F8FA', ec='#D5E0E8', lw=0.7, zorder=1,
+    ))
+    ax.text(1.4, 42.4, 'Upstream oxidative & isomerase branch',
+            fontsize=5.8, fontweight='bold', color=SLATE, va='top', ha='left', zorder=2)
+
+    def _draw_met(name, x, y, w=6.4, h=3.1, style='normal', fs=6.0):
+        if style == 'driver':
+            ax.add_patch(Ellipse((x, y), w, h, fc=TEAL_BG, ec=TEAL, lw=1.05, zorder=4))
+            ax.add_patch(Ellipse((x, y), w - 0.85, h - 0.65, fc='none', ec=TEAL, lw=0.55, zorder=4))
+            ax.text(x, y, name, fontsize=fs, fontweight='bold', color=TEAL, va='center', ha='center', zorder=5)
+        elif style == 'xu5p':
+            ax.add_patch(Ellipse((x, y), w, h, fc=RED_BG, ec=CRIMSON, lw=1.2, zorder=4))
+            ax.text(x, y, name, fontsize=fs, fontweight='bold', color=RED_DARK, va='center', ha='center', zorder=5)
+        elif style == 'e4p':
+            ax.add_patch(Ellipse((x, y), w, h, fc=BLUE_BG, ec=NAVY, lw=1.2, zorder=4))
+            ax.text(x, y, name, fontsize=fs, fontweight='bold', color=NAVY, va='center', ha='center', zorder=5)
+        else:
+            ax.add_patch(Ellipse((x, y), w, h, fc='white', ec=SLATE, lw=0.85, zorder=4))
+            ax.text(x, y, name, fontsize=fs, color=INK, va='center', ha='center', zorder=5)
+
+    def _draw_rxn(name, x, y, w=5.6, h=2.6, muted=False, fs=5.8):
+        fc = '#E7EFF5' if muted else BLUE_LIGHT
+        ec = '#769CB5' if muted else BLUE
+        tc = SLATE if muted else NAVY
+        ax.add_patch(Rectangle((x - w / 2, y - h / 2), w, h, fc=fc, ec=ec, lw=0.9, zorder=4))
+        ax.text(x, y, name, fontsize=fs, fontweight='bold', color=tc, va='center', ha='center', zorder=5)
+
+    def _arr(p0, p1, rad=0.0, color=BLUE, lw=0.9, ls='-'):
+        ax.annotate(
+            '', xy=p1, xytext=p0,
+            arrowprops=dict(
+                arrowstyle='-|>,head_width=0.14,head_length=0.25',
+                color=color, lw=lw, ls=ls,
+                connectionstyle=f'arc3,rad={rad}',
+                shrinkA=0, shrinkB=0,
+            ),
+            zorder=3,
+        )
+
+    # Upstream metabolites & reactions (right-to-left: G6P -> G6PDH2r* -> 6PGL -> PGL -> 6PGC -> GND -> Ru5P)
+    _draw_met('Ru5P',      8.2, 38.7, w=5.6, h=2.7, fs=5.6)
+    _draw_rxn('GND',      14.4, 38.7, w=4.4, h=2.4, muted=True, fs=5.2)
+    _draw_met('6PGC',     20.1, 38.7, w=5.2, h=2.7, fs=5.5)
+    _draw_rxn('PGL',      25.5, 38.7, w=4.2, h=2.4, muted=True, fs=5.2)
+    _draw_met('6PGL',     31.3, 38.7, w=5.8, h=2.9, style='driver', fs=5.6)
+    _draw_rxn('G6PDH2r*', 37.8, 38.7, w=6.3, h=2.4, muted=True, fs=4.7)
+    _draw_met('G6P',      44.0, 38.7, w=5.0, h=2.7, fs=5.5)
+
+    _draw_rxn('RPI*',      5.5, 33.4, w=4.4, h=2.3, muted=True, fs=5.1)
+    _draw_rxn('RPE',      10.8, 33.4, w=4.3, h=2.3, muted=True, fs=5.1)
+    _draw_met('NADPH',    21.4, 33.4, w=6.8, h=2.7, fs=5.4)
+    _draw_met(r'NADP$^+$',32.0, 33.4, w=7.2, h=2.9, style='driver', fs=5.4)
+
+    up_col = '#5B86A3'
+    _arr((41.7, 38.7), (40.95, 38.7), color=up_col, lw=0.8)  # G6P -> G6PDH2r*
+    _arr((34.65, 38.7), (34.0, 38.7), color=up_col, lw=0.8)  # G6PDH2r* -> 6PGL
+    _arr((28.4, 38.7), (27.6, 38.7), color=up_col, lw=0.8)   # 6PGL -> PGL
+    _arr((23.4, 38.7), (22.7, 38.7), color=up_col, lw=0.8)   # PGL -> 6PGC
+    _arr((17.5, 38.7), (16.6, 38.7), color=up_col, lw=0.8)   # 6PGC -> GND
+    _arr((12.2, 38.7), (11.0, 38.7), color=up_col, lw=0.8)   # GND -> Ru5P
+
+    # Cofactor couplings
+    _arr((34.6, 34.5), (37.4, 37.4), rad=0.10,  color=TEAL,   lw=0.8)   # NADP+ -> G6PDH2r*
+    _arr((28.7, 34.1), (15.7, 37.4), rad=-0.16, color=TEAL,   lw=0.8)   # NADP+ -> GND
+    _arr((36.2, 37.4), (24.6, 34.1), rad=-0.18, color=up_col, lw=0.65)  # G6PDH2r* -> NADPH
+    _arr((15.0, 37.4), (19.6, 34.7), rad=-0.10, color=up_col, lw=0.8)   # GND -> NADPH
+
+    # Isomerases linking Ru5P to R5P & Xu5P
+    _arr((5.8, 34.6), (7.1, 37.4), rad=-0.10, color=up_col, lw=0.85)    # RPI* -> Ru5P
+    _arr((9.3, 37.4), (10.5, 34.6), rad=-0.10, color=up_col, lw=0.85)   # Ru5P -> RPE
+
+    # Zone 2: Coupled carbon-transfer module
+    ax.add_patch(FancyBboxPatch(
+        (0.7, 7.6), 47.4, 21.7,
+        boxstyle='round,pad=0.25,rounding_size=1.0',
+        fc='#FAFBFD', ec='#DDE5EC', lw=0.75, zorder=1,
+    ))
+    ax.text(14.0, 28.8, 'Coupled carbon-transfer module (all 3 reverse in W2)',
+            fontsize=5.8, fontweight='bold', color=NAVY, va='top', ha='left', zorder=2)
+
+    met_pos = {
+        'R5P':  (5.5,  24.6),
+        'S7P':  (24.0, 24.6),
+        'F6P':  (42.5, 24.6),
+        'G3P':  (24.0, 18.2),
+        'Xu5P': (11.2, 12.0),
+        'E4P':  (36.8, 12.0),
+    }
+    rxn_pos = {
+        'TKT1*': (14.8, 24.6),
+        'TALA*': (33.2, 24.6),
+        'TKT2*': (24.0, 12.0),
+    }
+
+    for m_name, (mx, my) in met_pos.items():
+        st = 'xu5p' if m_name == 'Xu5P' else ('e4p' if m_name == 'E4P' else 'normal')
+        _draw_met(m_name, mx, my, w=6.6, h=3.3, style=st, fs=6.3)
+
+    for r_name, (rx, ry) in rxn_pos.items():
+        _draw_rxn(r_name, rx, ry, w=6.5, h=3.0, muted=False, fs=6.1)
+
+    # Bridges from upstream isomerases to R5P and Xu5P
+    _arr((5.5, 26.3), (5.5, 32.1), color=up_col, lw=0.85)
+    ax.add_patch(FancyArrowPatch(
+        path=MplPath([(10.8, 32.1), (10.3, 25.0), (10.3, 18.0), (10.8, 13.7)],
+                     [MplPath.MOVETO, MplPath.CURVE4, MplPath.CURVE4, MplPath.CURVE4]),
+        arrowstyle='-|>,head_width=1.8,head_length=3.0',
+        color=up_col, lw=0.85, zorder=3,
     ))
 
-    pos_m = {
-        'R5P':  (0.048, 0.725),
-        'S7P':  (0.242, 0.725),
-        'F6P':  (0.436, 0.725),
-        'G3P':  (0.242, 0.505),
-        'Xu5P': (0.112, 0.285),
-        'E4P':  (0.372, 0.285),
-    }
-    pos_r = {
-        'TKT1': (0.145, 0.725),
-        'TALA': (0.339, 0.725),
-        'TKT2': (0.242, 0.285),
-    }
+    # TKT1: R5P + Xu5P -> S7P + G3P
+    _arr((8.8, 24.6), (11.5, 24.6))
+    _arr((11.6, 13.7), (13.6, 23.0), rad=-0.08)
+    _arr((18.0, 24.6), (20.6, 24.6))
+    _arr((16.0, 23.0), (21.2, 19.2), rad=0.12)
 
-    net_arrow(ax, pos_m['R5P'], pos_r['TKT1'], color=BLUE, shrinkA=14, shrinkB=14)
-    net_arrow(ax, pos_m['Xu5P'], pos_r['TKT1'], color=BLUE, rad=-0.10, shrinkA=11, shrinkB=11)
-    net_arrow(ax, pos_r['TKT1'], pos_m['S7P'], color=BLUE, shrinkA=14, shrinkB=14)
-    net_arrow(ax, pos_r['TKT1'], pos_m['G3P'], color=BLUE, rad=0.14, shrinkA=11, shrinkB=11)
+    # TALA: S7P + G3P -> F6P + E4P
+    _arr((27.3, 24.6), (29.9, 24.6))
+    _arr((26.8, 19.2), (32.0, 23.0), rad=0.12)
+    _arr((36.4, 24.6), (39.1, 24.6))
+    _arr((34.4, 23.0), (36.4, 13.7), rad=-0.08)
 
-    net_arrow(ax, pos_m['S7P'], pos_r['TALA'], color=BLUE, shrinkA=14, shrinkB=14)
-    net_arrow(ax, pos_m['G3P'], pos_r['TALA'], color=BLUE, rad=0.14, shrinkA=11, shrinkB=11)
-    net_arrow(ax, pos_r['TALA'], pos_m['F6P'], color=BLUE, shrinkA=14, shrinkB=14)
-    net_arrow(ax, pos_r['TALA'], pos_m['E4P'], color=BLUE, rad=-0.10, shrinkA=11, shrinkB=11)
+    # TKT2: Xu5P + E4P -> G3P + F6P
+    _arr((14.5, 12.0), (20.7, 12.0))
+    _arr((33.4, 12.0), (27.3, 12.0))
+    _arr((24.0, 13.5), (24.0, 16.5))
+    ax.add_patch(FancyArrowPatch(
+        path=MplPath(
+            [(24.6, 10.5), (27.0, 8.1), (42.5, 7.8), (44.8, 11.2),
+             (46.2, 13.5), (45.2, 19.5), (43.4, 22.9)],
+            [MplPath.MOVETO, MplPath.CURVE4, MplPath.CURVE4, MplPath.CURVE4,
+             MplPath.CURVE4, MplPath.CURVE4, MplPath.CURVE4],
+        ),
+        arrowstyle='-|>,head_width=2.0,head_length=3.3',
+        color=BLUE, lw=0.95, zorder=3,
+    ))
 
-    net_arrow(ax, pos_m['Xu5P'], pos_r['TKT2'], color=BLUE, shrinkA=15, shrinkB=15)
-    net_arrow(ax, pos_m['E4P'], pos_r['TKT2'], color=BLUE, shrinkA=14, shrinkB=15)
-    net_arrow(ax, pos_r['TKT2'], pos_m['G3P'], color=BLUE, shrinkA=10, shrinkB=10)
-    net_arrow(ax, (pos_r['TKT2'][0] + 0.028, pos_r['TKT2'][1] - 0.036),
-              (pos_m['F6P'][0] + 0.014, pos_m['F6P'][1] - 0.048),
-              color=BLUE, rad=0.52, shrinkA=2, shrinkB=4)
+    ax.text(1.6, 18.4, 'Arrows: W1 & W3 flux\n(*) reactions flip\ntail ↔ head in W2', fontsize=5.1,
+            color=SLATE, va='center', ha='left', linespacing=1.20)
 
-    for m, xy in pos_m.items():
-        if m == 'Xu5P':
-            node_pill(ax, xy, 0.068, 0.095, m, fc=CRIMSON_LIGHT, ec=CRIMSON, lw=1.1, tc=CRIMSON, bold=True)
-        elif m == 'E4P':
-            node_pill(ax, xy, 0.062, 0.095, m, fc=BLUE_LIGHT, ec=NAVY, lw=1.1, tc=NAVY, bold=True)
-        else:
-            node_pill(ax, xy, 0.060, 0.092, m, fc='white', ec='#7E96A4', lw=0.85, tc=INK)
-
-    for rxn, xy in pos_r.items():
-        rxn_box(ax, xy, 0.064, 0.082, rxn)
-
-    text(ax, 0.015, 0.485, 'Solid arrows:\nW1 & W3\n(forward)', color=SLATE, fontsize=5.8, ha='left')
-
+    # Time window pills under module
     win_specs = [
-        (0.000, 0.146, 'W1 (0–0.5)', r'Forward $\rightarrow$', LIGHT, BLUE, NAVY),
-        (0.168, 0.146, 'W2 (0.5–1)', r'Reversed $\leftarrow$', CRIMSON_LIGHT, CRIMSON, CRIMSON),
-        (0.336, 0.146, 'W3 (1–2)',   r'Forward $\rightarrow$', LIGHT, BLUE, NAVY),
+        (0.7,  14.4, 'W1 (0–0.5)', 'Shown flux directions', BLUE_BG, BLUE,    NAVY),
+        (17.1, 14.4, 'W2 (0.5–1)', '(*) reactions flip',    RED_BG,  CRIMSON, RED_DARK),
+        (33.5, 14.4, 'W3 (1–2)',   'Shown flux directions', BLUE_BG, BLUE,    NAVY),
     ]
-    for wx, ww, wtop, wbot, fc, ec, tc in win_specs:
+    for wx, ww, l1, l2, fc, ec, tc in win_specs:
         ax.add_patch(FancyBboxPatch(
-            (wx, 0.018), ww, 0.130,
-            boxstyle='round,pad=0.002,rounding_size=0.012',
-            facecolor=fc, edgecolor=ec, lw=0.8,
-            transform=ax.transAxes, zorder=4,
+            (wx, 2.0), ww, 4.4,
+            boxstyle='round,pad=0.2,rounding_size=0.8',
+            fc=fc, ec=ec, lw=0.85, zorder=2,
         ))
-        text(ax, wx + ww / 2, 0.112, wtop, ha='center', color=SLATE, fontsize=5.9, zorder=6)
-        text(ax, wx + ww / 2, 0.056, wbot, ha='center', color=tc, fontsize=6.4, weight='bold', zorder=6)
-    text(ax, 0.157, 0.083, '›', ha='center', color=SLATE, fontsize=9.0, weight='bold')
-    text(ax, 0.325, 0.083, '›', ha='center', color=SLATE, fontsize=9.0, weight='bold')
-    text(ax, 0.0, -0.042, 'Time windows (all three carbon transfers flip sign in Window 2)',
-         color=SLATE, fontsize=6.2)
+        ax.text(wx + ww / 2, 4.95, l1, fontsize=6.1, fontweight='bold', color=tc, va='center', ha='center', zorder=3)
+        ax.text(wx + ww / 2, 3.10, l2, fontsize=5.3, color=tc, va='center', ha='center', zorder=3)
+    ax.text(15.9, 4.2, '>', fontsize=7.5, color=SLATE, va='center', ha='center')
+    ax.text(32.3, 4.2, '>', fontsize=7.5, color=SLATE, va='center', ha='center')
 
     ax.plot([0.506, 0.506], [0.015, 0.875], color=GRID, lw=1.0, transform=ax.transAxes)
 
     # -------------------------------------------------------------------------
     # RIGHT HALF (x = 0.525 .. 0.995): 2x2 transfer matrix (Average/Ordered x Xu5P/E4P)
     # -------------------------------------------------------------------------
-    text(ax, 0.525, 0.855, 'Accessible dimension: 2×2 transfer matrix (exact min. = 3)',
+    text(ax, 0.525, 0.855, 'Terminal accessible dimension: 2×2 transfer matrix (exact min. = 3)',
          weight='bold', color=NAVY, fontsize=7.5)
     text(ax, 0.525, 0.778, r'Shared drivers in all four cells: 6-phosphogluconolactone (6PGL), NADP$^+$',
          color=SLATE, fontsize=6.25)
@@ -362,7 +476,7 @@ def panel_b(ax, archive):
     rows = [(x, names[x['metric']]) for x in archive['summary'] if x['metric'] in names]
     yy = list(range(len(rows)))
     ax.set(yticks=yy, yticklabels=[s for _, s in rows], ylim=(len(rows) - 0.22, -0.58), xlim=(77, 92.0))
-    ax.set_xlabel('Mean terminal dimension (% of nodes)', fontsize=7.3, labelpad=5)
+    ax.set_xlabel('Mean terminal accessible dimension (% of nodes)', fontsize=7.1, labelpad=5)
     ax.xaxis.set_major_locator(MultipleLocator(5))
     for (row, name), y in zip(rows, yy):
         lo, hi = map(float, (row['mean_rho_lower_pct'], row['mean_rho_upper_pct']))
