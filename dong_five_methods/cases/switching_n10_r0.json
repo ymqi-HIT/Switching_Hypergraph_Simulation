@@ -1,0 +1,268 @@
+{
+  "n": 10,
+  "snapshots": [
+    [
+      {
+        "tail": [
+          5,
+          7
+        ],
+        "head": [
+          4
+        ],
+        "parameter": "w_0_0",
+        "gain": "1",
+        "free": true
+      },
+      {
+        "tail": [
+          0,
+          9
+        ],
+        "head": [
+          6,
+          8
+        ],
+        "parameter": "w_0_1",
+        "gain": "3",
+        "free": true
+      },
+      {
+        "tail": [
+          5
+        ],
+        "head": [
+          7
+        ],
+        "parameter": "w_0_2",
+        "gain": "2",
+        "free": true
+      },
+      {
+        "tail": [
+          6
+        ],
+        "head": [
+          3
+        ],
+        "parameter": "w_0_3",
+        "gain": "2",
+        "free": true
+      },
+      {
+        "tail": [
+          1
+        ],
+        "head": [
+          0,
+          3
+        ],
+        "parameter": "w_0_4",
+        "gain": "3",
+        "free": true
+      }
+    ],
+    [
+      {
+        "tail": [
+          5,
+          7
+        ],
+        "head": [
+          4
+        ],
+        "parameter": "w_0_0",
+        "gain": "1",
+        "free": true
+      },
+      {
+        "tail": [
+          0,
+          9
+        ],
+        "head": [
+          6,
+          8
+        ],
+        "parameter": "w_0_1",
+        "gain": "3",
+        "free": true
+      },
+      {
+        "tail": [
+          2
+        ],
+        "head": [
+          5
+        ],
+        "parameter": "w_1_2",
+        "gain": "2",
+        "free": true
+      },
+      {
+        "tail": [
+          6
+        ],
+        "head": [
+          3
+        ],
+        "parameter": "w_0_3",
+        "gain": "2",
+        "free": true
+      },
+      {
+        "tail": [
+          8
+        ],
+        "head": [
+          0,
+          9
+        ],
+        "parameter": "w_1_4",
+        "gain": "3",
+        "free": true
+      }
+    ],
+    [
+      {
+        "tail": [
+          8,
+          9
+        ],
+        "head": [
+          7
+        ],
+        "parameter": "w_2_0",
+        "gain": "1",
+        "free": true
+      },
+      {
+        "tail": [
+          0,
+          9
+        ],
+        "head": [
+          6,
+          8
+        ],
+        "parameter": "w_0_1",
+        "gain": "3",
+        "free": true
+      },
+      {
+        "tail": [
+          2
+        ],
+        "head": [
+          5
+        ],
+        "parameter": "w_1_2",
+        "gain": "2",
+        "free": true
+      },
+      {
+        "tail": [
+          2
+        ],
+        "head": [
+          5
+        ],
+        "parameter": "w_2_3",
+        "gain": "2",
+        "free": true
+      },
+      {
+        "tail": [
+          8
+        ],
+        "head": [
+          0,
+          9
+        ],
+        "parameter": "w_1_4",
+        "gain": "3",
+        "free": true
+      }
+    ],
+    [
+      {
+        "tail": [
+          1,
+          2
+        ],
+        "head": [
+          9
+        ],
+        "parameter": "w_3_0",
+        "gain": "1",
+        "free": true
+      },
+      {
+        "tail": [
+          0,
+          9
+        ],
+        "head": [
+          6,
+          8
+        ],
+        "parameter": "w_0_1",
+        "gain": "3",
+        "free": true
+      },
+      {
+        "tail": [
+          2
+        ],
+        "head": [
+          5
+        ],
+        "parameter": "w_1_2",
+        "gain": "2",
+        "free": true
+      },
+      {
+        "tail": [
+          0
+        ],
+        "head": [
+          5
+        ],
+        "parameter": "w_3_3",
+        "gain": "2",
+        "free": true
+      },
+      {
+        "tail": [
+          8
+        ],
+        "head": [
+          0,
+          9
+        ],
+        "parameter": "w_1_4",
+        "gain": "3",
+        "free": true
+      }
+    ]
+  ],
+  "durations": [
+    "1",
+    "1",
+    "1",
+    "1"
+  ],
+  "drivers": [],
+  "metadata": {
+    "source": "synthetic",
+    "family": "factorial",
+    "seed": 3641780304867220969,
+    "tail_fraction_requested": "1/2",
+    "head_fraction_requested": "1/2",
+    "renewal_requested": "1/2",
+    "multi_tail_fraction_realized": "2/5",
+    "multi_head_fraction_realized": "2/5",
+    "renewal_slot_fraction_realized": "2/5"
+  },
+  "schema": "paper_e1_e6_full_state_v2"
+}

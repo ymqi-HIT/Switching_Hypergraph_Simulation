@@ -1,0 +1,22 @@
+{
+  "plan_sha256": "9c04b3e28e3f7d0ca09b17ee0f3a0add3c52096d31e6efc47757ac9bd55766ba",
+  "task_index": 236,
+  "task_id": "switching_n40_r3_b27_dong_snapshot_extension",
+  "domain": "switching",
+  "n": 40,
+  "repeat": 3,
+  "b": 27,
+  "method": "dong_snapshot_extension",
+  "seed": 2122294048956062642,
+  "score_seed": 6090959752344767444,
+  "case_file": "cases/switching_n40_r3.json",
+  "case_sha256": "55c2f5526b68ac6628df77281273c88f1ca31eb48381088cf4aec887044dbd10",
+  "case_file_sha256": "da4025b7e73b5b58c469069696f524beb9f8fd5b770da70bd80b0cb254a13ab2",
+  "started": true,
+  "observed_wall_seconds": 20.48962824884802,
+  "hard_deadline_fired": false,
+  "evidence_sha256": "80e4b7dc76180abf2a3ba0ea0a69dc3345677647eccff31108f0624bf07e22ee",
+  "status": "resource_unresolved",
+  "phase": "selection",
+  "reason": "cooperative_wall_time"
+}
