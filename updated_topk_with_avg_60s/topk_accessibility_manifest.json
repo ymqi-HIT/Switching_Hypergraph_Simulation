@@ -1,0 +1,78 @@
+{
+  "protocol": "pnas_topk_rank_replay_v2",
+  "config": "/home/qiyimeng/workspace/Switching_Hypergraph_Simulation_v43_PNAS/configs/v37_formal.json",
+  "config_sha256": "cc283c9c6c763f1dcfae1aa34d227c85fd18f553abd6ecc27d0fac31156081aa",
+  "source_sha256": "3140e3b27f33a869db82a89911a893bdab80a498ff4722bf87a35f6443fcabf8",
+  "episode_plan_sha256": "ddb1930abd1054d9e79b409ee443c76600c452ad6e4ccdd6fb51b20ac1698b62",
+  "reused_source_manifest_sha256": "db6279939a3606c8adf15087ba910a89305dc0f782b45628466b13443e73818c",
+  "fixture_only": false,
+  "correction": {
+    "original_archive_manifest_sha256": "e5e570708f7bdd56fdad8f719886223ed460f41f5a7a5e51c9dd3317def8e63d",
+    "original_receipts_retained": 1386,
+    "replaced_receipts": 560,
+    "corrected_cases": 40,
+    "original_candidate_seconds": 10,
+    "corrected_candidate_seconds": 10,
+    "changed_driver_budget_cases": 29,
+    "changed_driver_sets": 547,
+    "correction_rule": "use DFA table tails and heads without another sign reversal"
+  },
+  "avg_lambda_run": {
+    "source_manifest_sha256": "db6279939a3606c8adf15087ba910a89305dc0f782b45628466b13443e73818c",
+    "config_sha256": "cc283c9c6c763f1dcfae1aa34d227c85fd18f553abd6ecc27d0fac31156081aa",
+    "core_sha256": "dea64178a17a12b99b8991d386915027a2c35a4accab947e1ca510c6497db269",
+    "scripts": {
+      "run_avg_lambda_topk.py": "1e15431afdfa0da9559334cbe663f35bdb4632a7c8d0d7fa7bccf41e368cb9d9",
+      "evaluate_topk_accessibility.py": "0b4248a7296e6a4bc46b1b1a228890877aa82817a7b30a4ee92905a76116d0e0",
+      "order_features.py": "d0b0b391c84110a63be303dfc1fe28580807b2384b1a8f1d961def86cd481222"
+    }
+  },
+  "planned_cases": 156,
+  "cases_evaluated": 139,
+  "verified_rank_records": 2085,
+  "settings": {
+    "top_k": null,
+    "optional_fraction": 0.25,
+    "scope": "point",
+    "candidate_seconds": 10.0,
+    "replay_seconds": 10.0,
+    "feature_seconds": 60.0,
+    "seed": 20261209,
+    "random_draws": 8,
+    "thac_draws": 64,
+    "metrics": [
+      "activation_closeness",
+      "temporal_broadcast_ratio",
+      "net_exposure",
+      "union_hyperdegree",
+      "temporal_closeness",
+      "thac_forward",
+      "random",
+      "thac_static"
+    ]
+  },
+  "scope": "point",
+  "outputs_sha256": {
+    "topk_accessibility_cases.csv": "d08cef86af4110f557c73c901da9938f7a80eb334d957dd3a37ad3d9f67f8f45",
+    "topk_accessibility_summary.csv": "c50aaa6b0d355457dc2e1bb6a65cca88415f4cd4fe274bb72e7355935e229529",
+    "topk_accessibility_paired.csv": "51a91b3733a4be31154234a891b142872bc5c194128d244d73604a36b1bfa9ca",
+    "topk_accessibility_coverage.csv": "a5382e8f2308a5f9e65517855a31f6d040a61e15827bacf09abc3f01a14dd57d",
+    "extension_60s_audit.csv": "27449a88516866eaf9a5bbd342107edf2e25fbe090d3a5f41b37aaa8c5781554"
+  },
+  "extension_60s": {
+    "source_dir": "/home/qiyimeng/workspace/Switching_Hypergraph_Simulation_v43_PNAS/updated_topk_with_avg",
+    "source_manifest_sha256": "814bf3502a95fdbeed6c100fd8a1bd2e8bc12bef51ed7c8349d4d8dd36041307",
+    "candidate_seconds": 60.0,
+    "replay_seconds": 60.0,
+    "target_metrics": [
+      "net_exposure",
+      "temporal_broadcast_ratio",
+      "thac_forward",
+      "thac_static",
+      "union_hyperdegree"
+    ],
+    "unique_jobs_evaluated": 159,
+    "jobs_tightened": 9,
+    "jobs_newly_exact": 4
+  }
+}

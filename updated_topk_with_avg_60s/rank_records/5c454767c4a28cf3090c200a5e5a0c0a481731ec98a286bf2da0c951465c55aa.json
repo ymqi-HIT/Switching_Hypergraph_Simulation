@@ -1,0 +1,1879 @@
+{
+  "case_id": "ep_threads-ask-ubuntu_n50_q2_uniform_partition",
+  "case_sha256": "ef1861791f0642ec888d97f37c2a45378f7309a1f038d01a3f6f203e17c90514",
+  "case_metadata_sha256": "0621b9ac0b3f68321c6f3ba2b7bb9d7a8f282910fe36634b8402c31882cde617",
+  "metric": "activation_closeness",
+  "replicate": 0,
+  "scope": "point",
+  "drivers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    16,
+    17,
+    18,
+    20,
+    22,
+    24,
+    26,
+    27,
+    29,
+    30,
+    32,
+    33,
+    35,
+    36,
+    39,
+    42,
+    43,
+    45,
+    47,
+    48,
+    49
+  ],
+  "rank_record": {
+    "lower": 46,
+    "upper": 46,
+    "drivers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      16,
+      17,
+      18,
+      20,
+      22,
+      24,
+      26,
+      27,
+      29,
+      30,
+      32,
+      33,
+      35,
+      36,
+      39,
+      42,
+      43,
+      45,
+      47,
+      48,
+      49
+    ],
+    "proofs": [
+      {
+        "case": {
+          "n": 50,
+          "node_ids": [
+            3735,
+            4424,
+            37423,
+            55102,
+            57568,
+            72238,
+            75873,
+            83614,
+            84546,
+            88337,
+            95530,
+            96113,
+            100020,
+            105045,
+            110536,
+            112783,
+            113346,
+            116356,
+            120712,
+            127798,
+            129272,
+            131735,
+            135499,
+            138269,
+            139504,
+            141765,
+            144932,
+            145074,
+            146008,
+            147143,
+            147235,
+            147240,
+            147466,
+            147976,
+            147984,
+            148040,
+            148042,
+            148052,
+            148184,
+            148190,
+            148213,
+            148265,
+            148284,
+            148299,
+            148304,
+            148322,
+            148343,
+            148426,
+            148637,
+            149045
+          ],
+          "snapshots": [
+            [
+              {
+                "tail": [
+                  29
+                ],
+                "head": [
+                  15
+                ],
+                "parameter": "event_62384",
+                "gain": "51215775/73963988",
+                "raw_event_id": 62384,
+                "timestamp": "195121913626",
+                "gain_factor": "51215775/73963988",
+                "free": true
+              },
+              {
+                "tail": [
+                  2,
+                  30
+                ],
+                "head": [
+                  19,
+                  31
+                ],
+                "parameter": "event_21290",
+                "gain": "51215775/73963988",
+                "raw_event_id": 21290,
+                "timestamp": "195142169626",
+                "gain_factor": "51215775/73963988",
+                "free": true
+              },
+              {
+                "tail": [
+                  17
+                ],
+                "head": [
+                  29
+                ],
+                "parameter": "event_129102",
+                "gain": "51215775/73963988",
+                "raw_event_id": 129102,
+                "timestamp": "195248152456",
+                "gain_factor": "51215775/73963988",
+                "free": true
+              },
+              {
+                "tail": [
+                  32
+                ],
+                "head": [
+                  1
+                ],
+                "parameter": "event_19459",
+                "gain": "51215775/73963988",
+                "raw_event_id": 19459,
+                "timestamp": "195394329833",
+                "gain_factor": "51215775/73963988",
+                "free": true
+              },
+              {
+                "tail": [
+                  18
+                ],
+                "head": [
+                  1
+                ],
+                "parameter": "event_88247",
+                "gain": "51215775/73963988",
+                "raw_event_id": 88247,
+                "timestamp": "195666112470",
+                "gain_factor": "51215775/73963988",
+                "free": true
+              },
+              {
+                "tail": [
+                  1
+                ],
+                "head": [
+                  23
+                ],
+                "parameter": "event_62482",
+                "gain": "51215775/73963988",
+                "raw_event_id": 62482,
+                "timestamp": "195723851250",
+                "gain_factor": "51215775/73963988",
+                "free": true
+              },
+              {
+                "tail": [
+                  1
+                ],
+                "head": [
+                  15
+                ],
+                "parameter": "event_144393",
+                "gain": "51215775/73963988",
+                "raw_event_id": 144393,
+                "timestamp": "195895784826",
+                "gain_factor": "51215775/73963988",
+                "free": true
+              },
+              {
+                "tail": [
+                  2
+                ],
+                "head": [
+                  34
+                ],
+                "parameter": "event_103771",
+                "gain": "51215775/73963988",
+                "raw_event_id": 103771,
+                "timestamp": "195924182440",
+                "gain_factor": "51215775/73963988",
+                "free": true
+              },
+              {
+                "tail": [
+                  22
+                ],
+                "head": [
+                  1
+                ],
+                "parameter": "event_104432",
+                "gain": "51215775/73963988",
+                "raw_event_id": 104432,
+                "timestamp": "195941703080",
+                "gain_factor": "51215775/73963988",
+                "free": true
+              }
+            ],
+            [
+              {
+                "tail": [
+                  36
+                ],
+                "head": [
+                  8
+                ],
+                "parameter": "event_25924",
+                "gain": "1177962825/444027037",
+                "raw_event_id": 25924,
+                "timestamp": "196003295896",
+                "gain_factor": "1177962825/444027037",
+                "free": true
+              },
+              {
+                "tail": [
+                  2
+                ],
+                "head": [
+                  37
+                ],
+                "parameter": "event_41814",
+                "gain": "1177962825/444027037",
+                "raw_event_id": 41814,
+                "timestamp": "196007399866",
+                "gain_factor": "1177962825/444027037",
+                "free": true
+              },
+              {
+                "tail": [
+                  35
+                ],
+                "head": [
+                  14
+                ],
+                "parameter": "event_63103",
+                "gain": "1177962825/444027037",
+                "raw_event_id": 63103,
+                "timestamp": "196061024943",
+                "gain_factor": "1177962825/444027037",
+                "free": true
+              },
+              {
+                "tail": [
+                  27
+                ],
+                "head": [
+                  7,
+                  35
+                ],
+                "parameter": "event_27586",
+                "gain": "1177962825/444027037",
+                "raw_event_id": 27586,
+                "timestamp": "196072972816",
+                "gain_factor": "1177962825/444027037",
+                "free": true
+              },
+              {
+                "tail": [
+                  1
+                ],
+                "head": [
+                  4
+                ],
+                "parameter": "event_183956",
+                "gain": "1177962825/444027037",
+                "raw_event_id": 183956,
+                "timestamp": "196126292523",
+                "gain_factor": "1177962825/444027037",
+                "free": true
+              },
+              {
+                "tail": [
+                  24
+                ],
+                "head": [
+                  25
+                ],
+                "parameter": "event_16587",
+                "gain": "1177962825/444027037",
+                "raw_event_id": 16587,
+                "timestamp": "196156028866",
+                "gain_factor": "1177962825/444027037",
+                "free": true
+              },
+              {
+                "tail": [
+                  33
+                ],
+                "head": [
+                  35
+                ],
+                "parameter": "event_19064",
+                "gain": "1177962825/444027037",
+                "raw_event_id": 19064,
+                "timestamp": "196169458893",
+                "gain_factor": "1177962825/444027037",
+                "free": true
+              },
+              {
+                "tail": [
+                  24
+                ],
+                "head": [
+                  38
+                ],
+                "parameter": "event_4326",
+                "gain": "1177962825/444027037",
+                "raw_event_id": 4326,
+                "timestamp": "196176578980",
+                "gain_factor": "1177962825/444027037",
+                "free": true
+              },
+              {
+                "tail": [
+                  39
+                ],
+                "head": [
+                  24
+                ],
+                "parameter": "event_162452",
+                "gain": "1177962825/444027037",
+                "raw_event_id": 162452,
+                "timestamp": "196180774626",
+                "gain_factor": "1177962825/444027037",
+                "free": true
+              },
+              {
+                "tail": [
+                  35
+                ],
+                "head": [
+                  21,
+                  24
+                ],
+                "parameter": "event_34785",
+                "gain": "1177962825/444027037",
+                "raw_event_id": 34785,
+                "timestamp": "196182876553",
+                "gain_factor": "1177962825/444027037",
+                "free": true
+              }
+            ],
+            [
+              {
+                "tail": [
+                  24
+                ],
+                "head": [
+                  40
+                ],
+                "parameter": "event_157188",
+                "gain": "1177962825/263754853",
+                "raw_event_id": 157188,
+                "timestamp": "196206149460",
+                "gain_factor": "1177962825/263754853",
+                "free": true
+              },
+              {
+                "tail": [
+                  16,
+                  20,
+                  35
+                ],
+                "head": [
+                  9
+                ],
+                "parameter": "event_114403",
+                "gain": "1177962825/263754853",
+                "raw_event_id": 114403,
+                "timestamp": "196253522806",
+                "gain_factor": "1177962825/263754853",
+                "free": true
+              },
+              {
+                "tail": [
+                  2
+                ],
+                "head": [
+                  24,
+                  41
+                ],
+                "parameter": "event_115472",
+                "gain": "1177962825/263754853",
+                "raw_event_id": 115472,
+                "timestamp": "196254862946",
+                "gain_factor": "1177962825/263754853",
+                "free": true
+              },
+              {
+                "tail": [
+                  24,
+                  26
+                ],
+                "head": [
+                  28
+                ],
+                "parameter": "event_129285",
+                "gain": "1177962825/263754853",
+                "raw_event_id": 129285,
+                "timestamp": "196263686866",
+                "gain_factor": "1177962825/263754853",
+                "free": true
+              },
+              {
+                "tail": [
+                  42
+                ],
+                "head": [
+                  24
+                ],
+                "parameter": "event_107555",
+                "gain": "1177962825/263754853",
+                "raw_event_id": 107555,
+                "timestamp": "196269911143",
+                "gain_factor": "1177962825/263754853",
+                "free": true
+              },
+              {
+                "tail": [
+                  43
+                ],
+                "head": [
+                  35
+                ],
+                "parameter": "event_98429",
+                "gain": "1177962825/263754853",
+                "raw_event_id": 98429,
+                "timestamp": "196280763416",
+                "gain_factor": "1177962825/263754853",
+                "free": true
+              },
+              {
+                "tail": [
+                  17,
+                  35
+                ],
+                "head": [
+                  15
+                ],
+                "parameter": "event_38224",
+                "gain": "1177962825/263754853",
+                "raw_event_id": 38224,
+                "timestamp": "196280795593",
+                "gain_factor": "1177962825/263754853",
+                "free": true
+              },
+              {
+                "tail": [
+                  24
+                ],
+                "head": [
+                  44
+                ],
+                "parameter": "event_102376",
+                "gain": "1177962825/263754853",
+                "raw_event_id": 102376,
+                "timestamp": "196287365610",
+                "gain_factor": "1177962825/263754853",
+                "free": true
+              },
+              {
+                "tail": [
+                  45
+                ],
+                "head": [
+                  24
+                ],
+                "parameter": "event_175320",
+                "gain": "1177962825/263754853",
+                "raw_event_id": 175320,
+                "timestamp": "196319485486",
+                "gain_factor": "1177962825/263754853",
+                "free": true
+              }
+            ],
+            [
+              {
+                "tail": [
+                  2
+                ],
+                "head": [
+                  11,
+                  46
+                ],
+                "parameter": "event_48705",
+                "gain": "392654275/767632562",
+                "raw_event_id": 48705,
+                "timestamp": "196333295380",
+                "gain_factor": "392654275/767632562",
+                "free": true
+              },
+              {
+                "tail": [
+                  17,
+                  47
+                ],
+                "head": [
+                  13
+                ],
+                "parameter": "event_143767",
+                "gain": "392654275/767632562",
+                "raw_event_id": 143767,
+                "timestamp": "196414579286",
+                "gain_factor": "392654275/767632562",
+                "free": true
+              },
+              {
+                "tail": [
+                  0
+                ],
+                "head": [
+                  14
+                ],
+                "parameter": "event_319",
+                "gain": "392654275/767632562",
+                "raw_event_id": 319,
+                "timestamp": "196427497940",
+                "gain_factor": "392654275/767632562",
+                "free": true
+              },
+              {
+                "tail": [
+                  5
+                ],
+                "head": [
+                  35
+                ],
+                "parameter": "event_173354",
+                "gain": "392654275/767632562",
+                "raw_event_id": 173354,
+                "timestamp": "196518502676",
+                "gain_factor": "392654275/767632562",
+                "free": true
+              },
+              {
+                "tail": [
+                  48
+                ],
+                "head": [
+                  35
+                ],
+                "parameter": "event_171483",
+                "gain": "392654275/767632562",
+                "raw_event_id": 171483,
+                "timestamp": "196671808283",
+                "gain_factor": "392654275/767632562",
+                "free": true
+              },
+              {
+                "tail": [
+                  1
+                ],
+                "head": [
+                  10
+                ],
+                "parameter": "event_115991",
+                "gain": "392654275/767632562",
+                "raw_event_id": 115991,
+                "timestamp": "196748815060",
+                "gain_factor": "392654275/767632562",
+                "free": true
+              },
+              {
+                "tail": [
+                  3
+                ],
+                "head": [
+                  1
+                ],
+                "parameter": "event_143347",
+                "gain": "392654275/767632562",
+                "raw_event_id": 143347,
+                "timestamp": "197011851723",
+                "gain_factor": "392654275/767632562",
+                "free": true
+              },
+              {
+                "tail": [
+                  49
+                ],
+                "head": [
+                  14
+                ],
+                "parameter": "event_81167",
+                "gain": "392654275/767632562",
+                "raw_event_id": 81167,
+                "timestamp": "197274684483",
+                "gain_factor": "392654275/767632562",
+                "free": true
+              },
+              {
+                "tail": [
+                  14,
+                  49
+                ],
+                "head": [
+                  6,
+                  12
+                ],
+                "parameter": "event_175451",
+                "gain": "392654275/767632562",
+                "raw_event_id": 175451,
+                "timestamp": "197277311756",
+                "gain_factor": "392654275/767632562",
+                "free": true
+              },
+              {
+                "tail": [
+                  1
+                ],
+                "head": [
+                  8,
+                  35
+                ],
+                "parameter": "event_98322",
+                "gain": "392654275/767632562",
+                "raw_event_id": 98322,
+                "timestamp": "197477839276",
+                "gain_factor": "392654275/767632562",
+                "free": true
+              }
+            ]
+          ],
+          "durations": [
+            "73963988/51215775",
+            "444027037/1177962825",
+            "263754853/1177962825",
+            "767632562/392654275"
+          ],
+          "drivers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            16,
+            17,
+            18,
+            20,
+            22,
+            24,
+            26,
+            27,
+            29,
+            30,
+            32,
+            33,
+            35,
+            36,
+            39,
+            42,
+            43,
+            45,
+            47,
+            48,
+            49
+          ],
+          "metadata": {
+            "occurrence_parameter_scale": "inverse_dwell",
+            "source": "empirical",
+            "dataset": "ep_threads-ask-ubuntu_n50_q2_uniform_partition",
+            "provenance": {
+              "path": "/home/qiyimeng/workspace/Switching_Hypergraph_V17/dataset/threads-ask-ubuntu.tar.gz",
+              "sha256": "5cc8caf81c330c25f8815be78208c4a313077226be2f68c170a05e7178779b1f",
+              "selection": "archive_precedence",
+              "streams": {
+                "nverts.txt": "threads-ask-ubuntu/threads-ask-ubuntu-nverts.txt",
+                "simplices.txt": "threads-ask-ubuntu/threads-ask-ubuntu-simplices.txt",
+                "times.txt": "threads-ask-ubuntu/threads-ask-ubuntu-times.txt"
+              },
+              "dataset": "threads-ask-ubuntu",
+              "source_family": "threads-ask-ubuntu"
+            },
+            "audit": {
+              "interaction_nodes": 50,
+              "isolated_state_nodes": 0,
+              "interaction_retention": 1.0,
+              "raw_events": 38,
+              "raw_nodes": 50,
+              "state_nodes": 50,
+              "induced_core_k": null,
+              "induced_core_policy": "explicit_node_induced_complete_interactions",
+              "interaction_occurrences": 38,
+              "dropped_outside_core_events": 0,
+              "noninteraction_observation_ids": [],
+              "group_size_histogram": {
+                "2": 27,
+                "4": 3,
+                "3": 8
+              },
+              "all_nodes_preserved": false,
+              "all_observations_preserved": false,
+              "duplicates_preserved": true,
+              "core_members_retained_even_if_isolated": true,
+              "time_ties_split": false
+            },
+            "source_family": "threads-ask-ubuntu",
+            "model_node_labels": [
+              "3735",
+              "4424",
+              "37423",
+              "55102",
+              "57568",
+              "72238",
+              "75873",
+              "83614",
+              "84546",
+              "88337",
+              "95530",
+              "96113",
+              "100020",
+              "105045",
+              "110536",
+              "112783",
+              "113346",
+              "116356",
+              "120712",
+              "127798",
+              "129272",
+              "131735",
+              "135499",
+              "138269",
+              "139504",
+              "141765",
+              "144932",
+              "145074",
+              "146008",
+              "147143",
+              "147235",
+              "147240",
+              "147466",
+              "147976",
+              "147984",
+              "148040",
+              "148042",
+              "148052",
+              "148184",
+              "148190",
+              "148213",
+              "148265",
+              "148284",
+              "148299",
+              "148304",
+              "148322",
+              "148343",
+              "148426",
+              "148637",
+              "149045"
+            ],
+            "node_label_semantics": "source_event_node_ids",
+            "window_event_ids": [
+              [
+                62384,
+                21290,
+                129102,
+                19459,
+                88247,
+                62482,
+                144393,
+                103771,
+                104432
+              ],
+              [
+                25924,
+                41814,
+                63103,
+                27586,
+                183956,
+                16587,
+                19064,
+                4326,
+                162452,
+                34785
+              ],
+              [
+                157188,
+                114403,
+                115472,
+                129285,
+                107555,
+                98429,
+                38224,
+                102376,
+                175320
+              ],
+              [
+                48705,
+                143767,
+                319,
+                173354,
+                171483,
+                115991,
+                143347,
+                81167,
+                175451,
+                98322
+              ]
+            ],
+            "orientation_law": "uniform_partition",
+            "orientation_seed": 18385241412867100114,
+            "orientation_is_observed": false,
+            "role_persistence": "stable_within_group",
+            "parameter_family": "independent_occurrence_parameters; declared_positive_realization",
+            "binning": "event_count_physical",
+            "boundaries": [
+              "195121913626",
+              "195972499488",
+              "392389026013/2",
+              "196326390433",
+              "197477839276"
+            ],
+            "exposure": "integrated_occurrence_one",
+            "event_count_basis": "retained_complete_interactions",
+            "noninteraction_policy": "retain_observations",
+            "window_semantics": "all_assigned_interactions_active_for_entire_model_window",
+            "total_duration": "4"
+          },
+          "schema": "paper_e1_e6_full_state_v2"
+        },
+        "record": {
+          "case_sha256": "ef93631084a94eddfc233a49c43d9d441d84100533143543fddf84186a616207",
+          "n": 50,
+          "drivers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            16,
+            17,
+            18,
+            20,
+            22,
+            24,
+            26,
+            27,
+            29,
+            30,
+            32,
+            33,
+            35,
+            36,
+            39,
+            42,
+            43,
+            45,
+            47,
+            48,
+            49
+          ],
+          "rho_lower": 46,
+          "rho_upper": 46,
+          "necessary": {
+            "rho_upper": 46,
+            "activation": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                22,
+                23,
+                24,
+                26,
+                27,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                39,
+                42,
+                43,
+                45,
+                47,
+                48,
+                49
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                42,
+                43,
+                45,
+                47,
+                48,
+                49
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42,
+                43,
+                44,
+                45,
+                47,
+                48,
+                49
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                48,
+                49
+              ]
+            ],
+            "active_incidence_rank": 17,
+            "active_columns": 33,
+            "scope": "fixed_realization_all_admissible_controls"
+          },
+          "upper_proof_kind": "graph_screen",
+          "certificates": [
+            {
+              "kind": "feedback_amplitude_jet",
+              "case_sha256": "ef93631084a94eddfc233a49c43d9d441d84100533143543fddf84186a616207",
+              "rank_lower": 46,
+              "scope": "fixed_duration_dimension_lower_bound",
+              "rank_strategy": "row_precision",
+              "pivot_rows": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                10,
+                11,
+                14,
+                15,
+                16,
+                17,
+                18,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                29,
+                30,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                39,
+                40,
+                41,
+                42,
+                43,
+                45,
+                47,
+                48,
+                49,
+                12,
+                13,
+                19,
+                28,
+                9
+              ],
+              "pivot_columns": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                21,
+                349,
+                350,
+                20,
+                16,
+                8,
+                9,
+                10,
+                11,
+                28,
+                12,
+                30,
+                13,
+                129,
+                14,
+                15,
+                45,
+                17,
+                18,
+                19,
+                31,
+                136,
+                137,
+                118,
+                22,
+                245,
+                234,
+                23,
+                24,
+                25,
+                26,
+                27,
+                348,
+                376,
+                357,
+                46,
+                246,
+                240
+              ],
+              "reduced_jet": {
+                "kind": "fixed_amplitude_jet",
+                "case_sha256": "cacbce625809d4b30e39e1c0f356c3489201e2f7f718c828bd94ee15a5e9c6d9",
+                "rank_lower": 46,
+                "prime": 65521,
+                "order": 4,
+                "max_degree": 4096,
+                "witness": [
+                  [
+                    {
+                      "length": "18490997/51215775",
+                      "amplitudes": [
+                        "3/2",
+                        "1",
+                        "-3/2",
+                        "-2",
+                        "-1",
+                        "-2/3",
+                        "1/2",
+                        "1",
+                        "-3",
+                        "2/3",
+                        "-2/3",
+                        "-1/2",
+                        "1/2",
+                        "-1/3",
+                        "-2/3",
+                        "2/3",
+                        "2",
+                        "-1/3",
+                        "-1",
+                        "2",
+                        "-1",
+                        "1/3",
+                        "-2/3",
+                        "3",
+                        "-1",
+                        "1/2",
+                        "-3",
+                        "1/3",
+                        "-3/2"
+                      ]
+                    },
+                    {
+                      "length": "18490997/51215775",
+                      "amplitudes": [
+                        "-1/3",
+                        "-1",
+                        "-1/3",
+                        "1",
+                        "-3",
+                        "2",
+                        "-1/3",
+                        "-1/3",
+                        "-3/2",
+                        "1",
+                        "1/3",
+                        "-1/2",
+                        "3/2",
+                        "-1",
+                        "1",
+                        "-1",
+                        "1",
+                        "-3",
+                        "-3",
+                        "-2/3",
+                        "1/3",
+                        "1/3",
+                        "2/3",
+                        "1/3",
+                        "-1/2",
+                        "2",
+                        "-1",
+                        "1/2",
+                        "3/2"
+                      ]
+                    },
+                    {
+                      "length": "18490997/51215775",
+                      "amplitudes": [
+                        "1",
+                        "-2",
+                        "-1/2",
+                        "1/3",
+                        "-3/2",
+                        "-1/2",
+                        "3",
+                        "-3/2",
+                        "1",
+                        "1",
+                        "1",
+                        "-1/3",
+                        "-1",
+                        "1",
+                        "1/2",
+                        "-1/2",
+                        "-2",
+                        "-3/2",
+                        "-1",
+                        "-1",
+                        "-1",
+                        "-3/2",
+                        "-2",
+                        "-1/2",
+                        "1/3",
+                        "2",
+                        "-3",
+                        "-3",
+                        "-1"
+                      ]
+                    },
+                    {
+                      "length": "18490997/51215775",
+                      "amplitudes": [
+                        "3/2",
+                        "1",
+                        "-1",
+                        "2/3",
+                        "-1",
+                        "1",
+                        "3",
+                        "-2",
+                        "2",
+                        "-1",
+                        "2/3",
+                        "-1",
+                        "-1",
+                        "-2/3",
+                        "-1",
+                        "3/2",
+                        "-3/2",
+                        "-1",
+                        "-1",
+                        "-1",
+                        "3",
+                        "1/2",
+                        "-3/2",
+                        "3/2",
+                        "1",
+                        "3/2",
+                        "1",
+                        "1",
+                        "1"
+                      ]
+                    }
+                  ],
+                  [
+                    {
+                      "length": "444027037/4711851300",
+                      "amplitudes": [
+                        "-1",
+                        "1",
+                        "1/3",
+                        "1",
+                        "1",
+                        "1",
+                        "-1/3",
+                        "-1/2",
+                        "-1",
+                        "1/3",
+                        "1/2",
+                        "1/2",
+                        "-2",
+                        "-3",
+                        "3",
+                        "-1",
+                        "-1/3",
+                        "1/2",
+                        "-2/3",
+                        "-1/2",
+                        "-1",
+                        "-3",
+                        "-1",
+                        "-2",
+                        "1/2",
+                        "-2/3",
+                        "1",
+                        "1",
+                        "-2"
+                      ]
+                    },
+                    {
+                      "length": "444027037/4711851300",
+                      "amplitudes": [
+                        "1/3",
+                        "-1",
+                        "-3/2",
+                        "-1/3",
+                        "2",
+                        "1/3",
+                        "1/3",
+                        "-1/2",
+                        "-1",
+                        "-1",
+                        "1",
+                        "2",
+                        "-3/2",
+                        "1",
+                        "-1/2",
+                        "-3",
+                        "3/2",
+                        "-2/3",
+                        "-3",
+                        "3/2",
+                        "3/2",
+                        "1/3",
+                        "-3",
+                        "1",
+                        "1/2",
+                        "1",
+                        "2",
+                        "1",
+                        "3/2"
+                      ]
+                    },
+                    {
+                      "length": "444027037/4711851300",
+                      "amplitudes": [
+                        "-1",
+                        "-3/2",
+                        "-3/2",
+                        "-3/2",
+                        "2/3",
+                        "-1",
+                        "-1/2",
+                        "-1/3",
+                        "-3",
+                        "-1/2",
+                        "2/3",
+                        "1/2",
+                        "1",
+                        "-1",
+                        "1",
+                        "2/3",
+                        "-1",
+                        "-1",
+                        "-2/3",
+                        "-1",
+                        "-1",
+                        "2/3",
+                        "1",
+                        "1",
+                        "2",
+                        "-1",
+                        "2",
+                        "-3/2",
+                        "-2/3"
+                      ]
+                    },
+                    {
+                      "length": "444027037/4711851300",
+                      "amplitudes": [
+                        "-3/2",
+                        "-3",
+                        "-2/3",
+                        "-1/3",
+                        "1",
+                        "1",
+                        "-1/2",
+                        "-2",
+                        "-1",
+                        "1/3",
+                        "2",
+                        "-1",
+                        "2",
+                        "3",
+                        "1/3",
+                        "1/3",
+                        "1/3",
+                        "1/3",
+                        "-2/3",
+                        "-1",
+                        "1/3",
+                        "3",
+                        "-1",
+                        "1",
+                        "3",
+                        "2/3",
+                        "-2/3",
+                        "1",
+                        "-3/2"
+                      ]
+                    }
+                  ],
+                  [
+                    {
+                      "length": "263754853/4711851300",
+                      "amplitudes": [
+                        "-1",
+                        "-2",
+                        "1",
+                        "2",
+                        "-1",
+                        "1",
+                        "-1/2",
+                        "-2/3",
+                        "1",
+                        "1",
+                        "1",
+                        "1",
+                        "1",
+                        "-3",
+                        "-2",
+                        "1",
+                        "-3/2",
+                        "1",
+                        "1/3",
+                        "1",
+                        "1",
+                        "-2/3",
+                        "-1",
+                        "1",
+                        "3/2",
+                        "1/3",
+                        "-3",
+                        "-1",
+                        "3/2"
+                      ]
+                    },
+                    {
+                      "length": "263754853/4711851300",
+                      "amplitudes": [
+                        "-1/3",
+                        "-1",
+                        "-1",
+                        "2",
+                        "-3/2",
+                        "-1",
+                        "3",
+                        "-3/2",
+                        "1",
+                        "-3/2",
+                        "-2/3",
+                        "-1/3",
+                        "-1/2",
+                        "2",
+                        "1",
+                        "-2/3",
+                        "-1/2",
+                        "3",
+                        "2/3",
+                        "-2/3",
+                        "-1/2",
+                        "-1",
+                        "3/2",
+                        "1",
+                        "-3/2",
+                        "-1/2",
+                        "1/2",
+                        "1",
+                        "-1"
+                      ]
+                    },
+                    {
+                      "length": "263754853/4711851300",
+                      "amplitudes": [
+                        "-1",
+                        "1",
+                        "1",
+                        "-3",
+                        "-3",
+                        "1",
+                        "-2/3",
+                        "-1",
+                        "1/3",
+                        "1",
+                        "1/3",
+                        "1",
+                        "2/3",
+                        "1/2",
+                        "1",
+                        "-2",
+                        "-1",
+                        "1/3",
+                        "-1/3",
+                        "-1",
+                        "1/2",
+                        "-2",
+                        "-2",
+                        "-2/3",
+                        "1",
+                        "3/2",
+                        "3",
+                        "-1",
+                        "2"
+                      ]
+                    },
+                    {
+                      "length": "263754853/4711851300",
+                      "amplitudes": [
+                        "-1",
+                        "1/2",
+                        "1",
+                        "1",
+                        "-1/3",
+                        "-1",
+                        "-3/2",
+                        "-1",
+                        "-3/2",
+                        "-1",
+                        "2",
+                        "-1",
+                        "1/2",
+                        "1",
+                        "1/3",
+                        "3",
+                        "-1/3",
+                        "1",
+                        "1",
+                        "1",
+                        "1/2",
+                        "2/3",
+                        "2/3",
+                        "2",
+                        "-1",
+                        "3",
+                        "-1/3",
+                        "-3/2",
+                        "-1/3"
+                      ]
+                    }
+                  ],
+                  [
+                    {
+                      "length": "383816281/785308550",
+                      "amplitudes": [
+                        "1",
+                        "-3/2",
+                        "3",
+                        "1/3",
+                        "1/3",
+                        "-1/2",
+                        "-3/2",
+                        "2",
+                        "1",
+                        "3",
+                        "1/3",
+                        "3/2",
+                        "-2/3",
+                        "3",
+                        "-1",
+                        "1",
+                        "1",
+                        "2",
+                        "1/3",
+                        "1/2",
+                        "1",
+                        "-2",
+                        "1/2",
+                        "2",
+                        "1/2",
+                        "3",
+                        "-1",
+                        "-3/2",
+                        "2/3"
+                      ]
+                    },
+                    {
+                      "length": "383816281/785308550",
+                      "amplitudes": [
+                        "1/3",
+                        "-3",
+                        "1",
+                        "1/3",
+                        "-3/2",
+                        "-1/2",
+                        "-2/3",
+                        "2/3",
+                        "1",
+                        "-1/3",
+                        "-1",
+                        "2",
+                        "-3",
+                        "1",
+                        "1",
+                        "1",
+                        "1",
+                        "1/2",
+                        "2",
+                        "1/3",
+                        "-1/2",
+                        "3",
+                        "-1",
+                        "2/3",
+                        "-1",
+                        "2",
+                        "1/2",
+                        "-3",
+                        "2"
+                      ]
+                    },
+                    {
+                      "length": "383816281/785308550",
+                      "amplitudes": [
+                        "-3",
+                        "3",
+                        "1",
+                        "-1/3",
+                        "2/3",
+                        "-1",
+                        "-2",
+                        "-1",
+                        "2/3",
+                        "-3",
+                        "3/2",
+                        "-3",
+                        "1",
+                        "1",
+                        "3",
+                        "3",
+                        "2",
+                        "-2/3",
+                        "-1",
+                        "1/2",
+                        "1",
+                        "-1",
+                        "3/2",
+                        "2/3",
+                        "-1",
+                        "1/3",
+                        "-3",
+                        "3",
+                        "1"
+                      ]
+                    },
+                    {
+                      "length": "383816281/785308550",
+                      "amplitudes": [
+                        "-3/2",
+                        "-1",
+                        "3/2",
+                        "3/2",
+                        "-3",
+                        "-1",
+                        "-3/2",
+                        "1",
+                        "2/3",
+                        "2/3",
+                        "1/2",
+                        "1",
+                        "-1",
+                        "-3/2",
+                        "1",
+                        "-1",
+                        "2",
+                        "-2/3",
+                        "-1",
+                        "-3",
+                        "1",
+                        "-1",
+                        "2/3",
+                        "-2",
+                        "-1/3",
+                        "-1",
+                        "3/2",
+                        "-3/2",
+                        "-2"
+                      ]
+                    }
+                  ]
+                ],
+                "scope": "fixed_duration_dimension_lower_bound",
+                "rank_strategy": "row_precision",
+                "pivot_rows": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  10,
+                  11,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  20,
+                  21,
+                  22,
+                  23,
+                  24,
+                  25,
+                  26,
+                  27,
+                  29,
+                  30,
+                  32,
+                  33,
+                  34,
+                  35,
+                  36,
+                  37,
+                  39,
+                  40,
+                  41,
+                  42,
+                  43,
+                  45,
+                  47,
+                  48,
+                  49,
+                  12,
+                  13,
+                  19,
+                  28,
+                  9
+                ],
+                "pivot_columns": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  21,
+                  349,
+                  350,
+                  20,
+                  16,
+                  8,
+                  9,
+                  10,
+                  11,
+                  28,
+                  12,
+                  30,
+                  13,
+                  129,
+                  14,
+                  15,
+                  45,
+                  17,
+                  18,
+                  19,
+                  31,
+                  136,
+                  137,
+                  118,
+                  22,
+                  245,
+                  234,
+                  23,
+                  24,
+                  25,
+                  26,
+                  27,
+                  348,
+                  376,
+                  357,
+                  46,
+                  246,
+                  240
+                ]
+              }
+            }
+          ],
+          "failures": [],
+          "status": "certified_inaccessible"
+        }
+      }
+    ],
+    "scope": "point",
+    "upper_proof": "screen"
+  }
+}

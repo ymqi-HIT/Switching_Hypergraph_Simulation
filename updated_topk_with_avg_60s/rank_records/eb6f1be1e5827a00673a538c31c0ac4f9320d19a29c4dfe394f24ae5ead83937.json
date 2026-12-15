@@ -1,0 +1,2056 @@
+{
+  "case_id": "ep_DFA_hyperedges_naive_n30_q1_native_roles",
+  "case_sha256": "4de896d8bd1f822860d89af7d3e010e0ffad8a8e2821c496c9c65971ff7e9ce0",
+  "case_metadata_sha256": "89ae18ad8dd8edc920c7ba4d4770d2bdfd7a1b1bc5613778ad48acf24f50eacb",
+  "metric": "random",
+  "replicate": 6,
+  "scope": "point",
+  "drivers": [
+    0,
+    1,
+    6,
+    8,
+    10,
+    13,
+    14,
+    16,
+    18,
+    20,
+    21,
+    23,
+    24,
+    29
+  ],
+  "rank_record": {
+    "lower": 28,
+    "upper": 28,
+    "drivers": [
+      0,
+      1,
+      6,
+      8,
+      10,
+      13,
+      14,
+      16,
+      18,
+      20,
+      21,
+      23,
+      24,
+      29
+    ],
+    "proofs": [
+      {
+        "case": {
+          "n": 30,
+          "node_ids": [
+            16,
+            24,
+            25,
+            32,
+            33,
+            61,
+            129,
+            147,
+            149,
+            150,
+            151,
+            186,
+            232,
+            233,
+            265,
+            285,
+            287,
+            290,
+            319,
+            359,
+            361,
+            363,
+            365,
+            375,
+            411,
+            412,
+            440,
+            444,
+            490,
+            491
+          ],
+          "snapshots": [
+            [
+              {
+                "tail": [
+                  0,
+                  16,
+                  21
+                ],
+                "head": [
+                  19,
+                  26
+                ],
+                "parameter": "event_4",
+                "gain": "4/3",
+                "raw_event_id": 4,
+                "timestamp": "0",
+                "raw_weight": "19068647509033363/5000000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  1,
+                  17,
+                  22
+                ],
+                "head": [
+                  2,
+                  20
+                ],
+                "parameter": "event_54",
+                "gain": "4/3",
+                "raw_event_id": 54,
+                "timestamp": "0",
+                "raw_weight": "3231707317073171/125000000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  3,
+                  20
+                ],
+                "head": [
+                  4,
+                  9,
+                  17,
+                  22
+                ],
+                "parameter": "event_58",
+                "gain": "4/3",
+                "raw_event_id": 58,
+                "timestamp": "0",
+                "raw_weight": "3231707317073171/125000000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  17,
+                  22,
+                  28
+                ],
+                "head": [
+                  20,
+                  29
+                ],
+                "parameter": "event_59",
+                "gain": "4/3",
+                "raw_event_id": 59,
+                "timestamp": "0",
+                "raw_weight": "3231707317073171/125000000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  2,
+                  17,
+                  22,
+                  23
+                ],
+                "head": [
+                  3,
+                  15,
+                  20
+                ],
+                "parameter": "event_60",
+                "gain": "4/3",
+                "raw_event_id": 60,
+                "timestamp": "0",
+                "raw_weight": "3231707317073171/125000000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  4,
+                  20,
+                  23
+                ],
+                "head": [
+                  9,
+                  17,
+                  22,
+                  28
+                ],
+                "parameter": "event_61",
+                "gain": "4/3",
+                "raw_event_id": 61,
+                "timestamp": "0",
+                "raw_weight": "3231707317073171/125000000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  9
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_78",
+                "gain": "4/3",
+                "raw_event_id": 78,
+                "timestamp": "0",
+                "raw_weight": "3231707317073171/62500000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  8
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_79",
+                "gain": "4/3",
+                "raw_event_id": 79,
+                "timestamp": "0",
+                "raw_weight": "4019257812088199/100000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  10
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_80",
+                "gain": "4/3",
+                "raw_event_id": 80,
+                "timestamp": "0",
+                "raw_weight": "7756097560975611/50000000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  29
+                ],
+                "head": [
+                  6
+                ],
+                "parameter": "event_113",
+                "gain": "4/3",
+                "raw_event_id": 113,
+                "timestamp": "0",
+                "raw_weight": "3231707317073171/125000000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  13
+                ],
+                "head": [
+                  12
+                ],
+                "parameter": "event_128",
+                "gain": "4/3",
+                "raw_event_id": 128,
+                "timestamp": "0",
+                "raw_weight": "3231707317073171/62500000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  14,
+                  18
+                ],
+                "head": [
+                  13,
+                  25
+                ],
+                "parameter": "event_151",
+                "gain": "4/3",
+                "raw_event_id": 151,
+                "timestamp": "0",
+                "raw_weight": "3231707317073171/62500000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  16
+                ],
+                "head": [
+                  17
+                ],
+                "parameter": "event_174",
+                "gain": "4/3",
+                "raw_event_id": 174,
+                "timestamp": "0",
+                "raw_weight": "113109756097561/625000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  6,
+                  17,
+                  22,
+                  23
+                ],
+                "head": [
+                  11,
+                  15,
+                  20
+                ],
+                "parameter": "event_187",
+                "gain": "4/3",
+                "raw_event_id": 187,
+                "timestamp": "0",
+                "raw_weight": "3231707317073171/125000000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  21
+                ],
+                "head": [
+                  22
+                ],
+                "parameter": "event_209",
+                "gain": "4/3",
+                "raw_event_id": 209,
+                "timestamp": "0",
+                "raw_weight": "2585365853658537/10000000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  20
+                ],
+                "head": [
+                  19
+                ],
+                "parameter": "event_211",
+                "gain": "4/3",
+                "raw_event_id": 211,
+                "timestamp": "0",
+                "raw_weight": "25853658536585367/100000000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  17,
+                  22,
+                  23,
+                  27
+                ],
+                "head": [
+                  5,
+                  15,
+                  20
+                ],
+                "parameter": "event_287",
+                "gain": "4/3",
+                "raw_event_id": 287,
+                "timestamp": "0",
+                "raw_weight": "3231707317073171/125000000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  12,
+                  17,
+                  22
+                ],
+                "head": [
+                  20,
+                  24,
+                  27
+                ],
+                "parameter": "event_288",
+                "gain": "4/3",
+                "raw_event_id": 288,
+                "timestamp": "0",
+                "raw_weight": "3231707317073171/125000000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              }
+            ],
+            [
+              {
+                "tail": [
+                  0,
+                  16,
+                  21
+                ],
+                "head": [
+                  19,
+                  26
+                ],
+                "parameter": "event_313",
+                "gain": "2/3",
+                "raw_event_id": 313,
+                "timestamp": "1",
+                "raw_weight": "4198606271777003/1000000000000000000",
+                "gain_factor": "2/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  1,
+                  17,
+                  22
+                ],
+                "head": [
+                  2,
+                  20
+                ],
+                "parameter": "event_358",
+                "gain": "2/3",
+                "raw_event_id": 358,
+                "timestamp": "1",
+                "raw_weight": "3231707317073171/125000000000000000",
+                "gain_factor": "2/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  3,
+                  20
+                ],
+                "head": [
+                  4,
+                  9,
+                  17,
+                  22
+                ],
+                "parameter": "event_359",
+                "gain": "2/3",
+                "raw_event_id": 359,
+                "timestamp": "1",
+                "raw_weight": "3231707317073171/125000000000000000",
+                "gain_factor": "2/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  17,
+                  22,
+                  28
+                ],
+                "head": [
+                  20,
+                  29
+                ],
+                "parameter": "event_360",
+                "gain": "2/3",
+                "raw_event_id": 360,
+                "timestamp": "1",
+                "raw_weight": "3231707317073171/125000000000000000",
+                "gain_factor": "2/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  2,
+                  17,
+                  22,
+                  23
+                ],
+                "head": [
+                  3,
+                  15,
+                  20
+                ],
+                "parameter": "event_361",
+                "gain": "2/3",
+                "raw_event_id": 361,
+                "timestamp": "1",
+                "raw_weight": "3231707317073171/125000000000000000",
+                "gain_factor": "2/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  4,
+                  20,
+                  23
+                ],
+                "head": [
+                  9,
+                  17,
+                  22,
+                  28
+                ],
+                "parameter": "event_362",
+                "gain": "2/3",
+                "raw_event_id": 362,
+                "timestamp": "1",
+                "raw_weight": "3231707317073171/125000000000000000",
+                "gain_factor": "2/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  9
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_377",
+                "gain": "2/3",
+                "raw_event_id": 377,
+                "timestamp": "1",
+                "raw_weight": "3231707317073171/62500000000000000",
+                "gain_factor": "2/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  8
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_378",
+                "gain": "2/3",
+                "raw_event_id": 378,
+                "timestamp": "1",
+                "raw_weight": "4652270495307939/10000000000000000",
+                "gain_factor": "2/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  10
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_379",
+                "gain": "2/3",
+                "raw_event_id": 379,
+                "timestamp": "1",
+                "raw_weight": "7756097560975611/50000000000000000",
+                "gain_factor": "2/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  29
+                ],
+                "head": [
+                  6
+                ],
+                "parameter": "event_412",
+                "gain": "2/3",
+                "raw_event_id": 412,
+                "timestamp": "1",
+                "raw_weight": "3231707317073171/125000000000000000",
+                "gain_factor": "2/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  13
+                ],
+                "head": [
+                  12
+                ],
+                "parameter": "event_427",
+                "gain": "2/3",
+                "raw_event_id": 427,
+                "timestamp": "1",
+                "raw_weight": "3231707317073171/62500000000000000",
+                "gain_factor": "2/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  14,
+                  18
+                ],
+                "head": [
+                  13,
+                  25
+                ],
+                "parameter": "event_452",
+                "gain": "2/3",
+                "raw_event_id": 452,
+                "timestamp": "1",
+                "raw_weight": "3231707317073171/62500000000000000",
+                "gain_factor": "2/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  16
+                ],
+                "head": [
+                  17
+                ],
+                "parameter": "event_473",
+                "gain": "2/3",
+                "raw_event_id": 473,
+                "timestamp": "1",
+                "raw_weight": "9048780487804879/50000000000000000",
+                "gain_factor": "2/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  6,
+                  17,
+                  22,
+                  23
+                ],
+                "head": [
+                  11,
+                  15,
+                  20
+                ],
+                "parameter": "event_484",
+                "gain": "2/3",
+                "raw_event_id": 484,
+                "timestamp": "1",
+                "raw_weight": "3231707317073171/125000000000000000",
+                "gain_factor": "2/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  21
+                ],
+                "head": [
+                  22
+                ],
+                "parameter": "event_509",
+                "gain": "2/3",
+                "raw_event_id": 509,
+                "timestamp": "1",
+                "raw_weight": "2585365853658537/10000000000000000",
+                "gain_factor": "2/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  20
+                ],
+                "head": [
+                  19
+                ],
+                "parameter": "event_511",
+                "gain": "2/3",
+                "raw_event_id": 511,
+                "timestamp": "1",
+                "raw_weight": "2585365853658537/10000000000000000",
+                "gain_factor": "2/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  17,
+                  22,
+                  23,
+                  27
+                ],
+                "head": [
+                  5,
+                  15,
+                  20
+                ],
+                "parameter": "event_595",
+                "gain": "2/3",
+                "raw_event_id": 595,
+                "timestamp": "1",
+                "raw_weight": "3231707317073171/125000000000000000",
+                "gain_factor": "2/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  12,
+                  17,
+                  22
+                ],
+                "head": [
+                  20,
+                  24,
+                  27
+                ],
+                "parameter": "event_596",
+                "gain": "2/3",
+                "raw_event_id": 596,
+                "timestamp": "1",
+                "raw_weight": "3231707317073171/125000000000000000",
+                "gain_factor": "2/3",
+                "free": true
+              }
+            ],
+            [
+              {
+                "tail": [
+                  0,
+                  16,
+                  21
+                ],
+                "head": [
+                  19,
+                  26
+                ],
+                "parameter": "event_628",
+                "gain": "4/3",
+                "raw_event_id": 628,
+                "timestamp": "2",
+                "raw_weight": "1049651567944251/250000000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  1,
+                  17,
+                  22
+                ],
+                "head": [
+                  2,
+                  20
+                ],
+                "parameter": "event_685",
+                "gain": "4/3",
+                "raw_event_id": 685,
+                "timestamp": "2",
+                "raw_weight": "3231707317073171/125000000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  3,
+                  20
+                ],
+                "head": [
+                  4,
+                  9,
+                  17,
+                  22
+                ],
+                "parameter": "event_686",
+                "gain": "4/3",
+                "raw_event_id": 686,
+                "timestamp": "2",
+                "raw_weight": "3231707317073171/125000000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  17,
+                  22,
+                  28
+                ],
+                "head": [
+                  20,
+                  29
+                ],
+                "parameter": "event_687",
+                "gain": "4/3",
+                "raw_event_id": 687,
+                "timestamp": "2",
+                "raw_weight": "3231707317073171/125000000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  2,
+                  17,
+                  22,
+                  23
+                ],
+                "head": [
+                  3,
+                  15,
+                  20
+                ],
+                "parameter": "event_688",
+                "gain": "4/3",
+                "raw_event_id": 688,
+                "timestamp": "2",
+                "raw_weight": "3231707317073171/125000000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  4,
+                  20,
+                  23
+                ],
+                "head": [
+                  9,
+                  17,
+                  22,
+                  28
+                ],
+                "parameter": "event_689",
+                "gain": "4/3",
+                "raw_event_id": 689,
+                "timestamp": "2",
+                "raw_weight": "3231707317073171/125000000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  9
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_703",
+                "gain": "4/3",
+                "raw_event_id": 703,
+                "timestamp": "2",
+                "raw_weight": "3231707317073171/62500000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  8
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_704",
+                "gain": "4/3",
+                "raw_event_id": 704,
+                "timestamp": "2",
+                "raw_weight": "862857561586457/312500000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  10
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_705",
+                "gain": "4/3",
+                "raw_event_id": 705,
+                "timestamp": "2",
+                "raw_weight": "7756097560975611/50000000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  29
+                ],
+                "head": [
+                  6
+                ],
+                "parameter": "event_737",
+                "gain": "4/3",
+                "raw_event_id": 737,
+                "timestamp": "2",
+                "raw_weight": "3231707317073171/125000000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  13
+                ],
+                "head": [
+                  12
+                ],
+                "parameter": "event_755",
+                "gain": "4/3",
+                "raw_event_id": 755,
+                "timestamp": "2",
+                "raw_weight": "3231707317073171/62500000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  14,
+                  18
+                ],
+                "head": [
+                  13,
+                  25
+                ],
+                "parameter": "event_784",
+                "gain": "4/3",
+                "raw_event_id": 784,
+                "timestamp": "2",
+                "raw_weight": "3231707317073171/62500000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  16
+                ],
+                "head": [
+                  17
+                ],
+                "parameter": "event_804",
+                "gain": "4/3",
+                "raw_event_id": 804,
+                "timestamp": "2",
+                "raw_weight": "113109756097561/625000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  6,
+                  17,
+                  22,
+                  23
+                ],
+                "head": [
+                  11,
+                  15,
+                  20
+                ],
+                "parameter": "event_815",
+                "gain": "4/3",
+                "raw_event_id": 815,
+                "timestamp": "2",
+                "raw_weight": "3231707317073171/125000000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  21
+                ],
+                "head": [
+                  22
+                ],
+                "parameter": "event_837",
+                "gain": "4/3",
+                "raw_event_id": 837,
+                "timestamp": "2",
+                "raw_weight": "2585365853658537/10000000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  20
+                ],
+                "head": [
+                  19
+                ],
+                "parameter": "event_839",
+                "gain": "4/3",
+                "raw_event_id": 839,
+                "timestamp": "2",
+                "raw_weight": "25853658536585367/100000000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  17,
+                  22,
+                  23,
+                  27
+                ],
+                "head": [
+                  5,
+                  15,
+                  20
+                ],
+                "parameter": "event_926",
+                "gain": "4/3",
+                "raw_event_id": 926,
+                "timestamp": "2",
+                "raw_weight": "3231707317073171/125000000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              },
+              {
+                "tail": [
+                  12,
+                  17,
+                  22
+                ],
+                "head": [
+                  20,
+                  24,
+                  27
+                ],
+                "parameter": "event_927",
+                "gain": "4/3",
+                "raw_event_id": 927,
+                "timestamp": "2",
+                "raw_weight": "3231707317073171/125000000000000000",
+                "gain_factor": "4/3",
+                "free": true
+              }
+            ]
+          ],
+          "durations": [
+            "3/4",
+            "3/2",
+            "3/4"
+          ],
+          "drivers": [
+            0,
+            1,
+            6,
+            8,
+            10,
+            13,
+            14,
+            16,
+            18,
+            20,
+            21,
+            23,
+            24,
+            29
+          ],
+          "metadata": {
+            "occurrence_parameter_scale": "inverse_dwell",
+            "source": "empirical",
+            "dataset": "ep_DFA_hyperedges_naive_n30_q1_native_roles",
+            "provenance": {
+              "path": "/home/qiyimeng/workspace/Switching_Hypergraph_V17/dataset/DFA_hyperedges.csv",
+              "sha256": "8b97275a3a06df6d0c4fead85227cb0ab8658068f0a7b5b0bb6e3de1b835418b",
+              "format": "dfa_csv",
+              "condition_filter": "naive",
+              "native_directed": true,
+              "node_labels": {
+                "0": "10fthf[c]",
+                "1": "13dampp[c]",
+                "2": "13dpg[c]",
+                "3": "1pyr5c[c]",
+                "4": "1pyr5c[m]",
+                "5": "2dr1p[c]",
+                "6": "2dr5p[c]",
+                "7": "2hb[c]",
+                "8": "2hb[e]",
+                "9": "2kmb[c]",
+                "10": "2mcit[c]",
+                "11": "2mcit[e]",
+                "12": "2obut[c]",
+                "13": "2oxoadp[c]",
+                "14": "2oxoadp[m]",
+                "15": "34hpp[c]",
+                "16": "3dsphgn[c]",
+                "17": "3hbcoa[m]",
+                "18": "3mb2coa[m]",
+                "19": "3mgcoa[m]",
+                "20": "3pg[c]",
+                "21": "3php[c]",
+                "22": "3sala[c]",
+                "23": "3snpyr[c]",
+                "24": "44mctr[r]",
+                "25": "44mzym[r]",
+                "26": "4abut[c]",
+                "27": "4abut[m]",
+                "28": "4abutn[c]",
+                "29": "4fumacac[c]",
+                "30": "4mlacac[c]",
+                "31": "4mop[m]",
+                "32": "4mzym_int1[r]",
+                "33": "4mzym_int2[r]",
+                "34": "4ppan[c]",
+                "35": "4ppcys[c]",
+                "36": "56dura[c]",
+                "37": "5dpmev[x]",
+                "38": "5mdr1p[c]",
+                "39": "5mdru1p[c]",
+                "40": "5mta[c]",
+                "41": "5mthf[c]",
+                "42": "5oxpro[c]",
+                "43": "5pmev[x]",
+                "44": "6pgc[c]",
+                "45": "6pgl[c]",
+                "46": "L2aadp6sa[m]",
+                "47": "L2aadp[c]",
+                "48": "L2aadp[m]",
+                "49": "R1coa_hs[c]",
+                "50": "R3coa_hs[c]",
+                "51": "Rtotal2[c]",
+                "52": "Rtotal2[e]",
+                "53": "Rtotal2coa[c]",
+                "54": "Rtotal3coa[c]",
+                "55": "Rtotal[c]",
+                "56": "Rtotalcoa[c]",
+                "57": "Rtotalcoa[m]",
+                "58": "Rtotalcrn[c]",
+                "59": "Rtotalcrn[m]",
+                "60": "Sfglutth[c]",
+                "61": "Ssq23epx[r]",
+                "62": "Tyr-ggn[c]",
+                "63": "aacoa[c]",
+                "64": "aacoa[m]",
+                "65": "ac[c]",
+                "66": "ac[m]",
+                "67": "acac[c]",
+                "68": "acald[c]",
+                "69": "acald[m]",
+                "70": "accoa[c]",
+                "71": "accoa[m]",
+                "72": "acgam1p[c]",
+                "73": "acgam6p[c]",
+                "74": "ade[c]",
+                "75": "ade[e]",
+                "76": "adn[c]",
+                "77": "adn[e]",
+                "78": "adp[c]",
+                "79": "adp[m]",
+                "80": "adp[n]",
+                "81": "adp[x]",
+                "82": "adpglc[c]",
+                "83": "adprib[c]",
+                "84": "adprib[e]",
+                "85": "ahcys[c]",
+                "86": "ahcys[m]",
+                "87": "akg[c]",
+                "88": "akg[m]",
+                "89": "ala-B[c]",
+                "90": "ala-B[m]",
+                "91": "ala-L[c]",
+                "92": "ala-L[e]",
+                "93": "alpa_hs[c]",
+                "94": "alpro[m]",
+                "95": "amet[c]",
+                "96": "amet[m]",
+                "97": "ametam[c]",
+                "98": "amp[c]",
+                "99": "amp[m]",
+                "100": "arg-L[c]",
+                "101": "arg-L[e]",
+                "102": "argsuc[c]",
+                "103": "asn-L[c]",
+                "104": "asn-L[e]",
+                "105": "asn-L[m]",
+                "106": "asp-L[c]",
+                "107": "asp-L[e]",
+                "108": "asp-L[m]",
+                "109": "atp[c]",
+                "110": "atp[m]",
+                "111": "atp[n]",
+                "112": "atp[x]",
+                "113": "b2coa[m]",
+                "114": "bamppald[c]",
+                "115": "betald[m]",
+                "116": "ca2[c]",
+                "117": "ca2[e]",
+                "118": "cala[c]",
+                "119": "cbasp[c]",
+                "120": "cbp[c]",
+                "121": "cbp[m]",
+                "122": "cdp[c]",
+                "123": "cdp[m]",
+                "124": "cdp[n]",
+                "125": "cdpchol[c]",
+                "126": "cdpdag_hs[c]",
+                "127": "cdpea[c]",
+                "128": "cgly[e]",
+                "129": "chlstol[r]",
+                "130": "chol[c]",
+                "131": "chol[e]",
+                "132": "chol[m]",
+                "133": "cholp[c]",
+                "134": "chsterol[c]",
+                "135": "chsterol[m]",
+                "136": "chsterol[r]",
+                "137": "cit[c]",
+                "138": "cit[m]",
+                "139": "citr-L[c]",
+                "140": "citr-L[m]",
+                "141": "cl[c]",
+                "142": "cl[e]",
+                "143": "clpn_hs[c]",
+                "144": "cmp[c]",
+                "145": "cmp[m]",
+                "146": "cmp[n]",
+                "147": "co2[c]",
+                "148": "co2[e]",
+                "149": "co2[m]",
+                "150": "co2[r]",
+                "151": "co2[x]",
+                "152": "coa[c]",
+                "153": "coa[m]",
+                "154": "coa[x]",
+                "155": "crm_hs[c]",
+                "156": "crmp_hs[c]",
+                "157": "crmp_hs[e]",
+                "158": "crn[c]",
+                "159": "crn[e]",
+                "160": "crn[m]",
+                "161": "csn[c]",
+                "162": "csn[e]",
+                "163": "ctp[c]",
+                "164": "ctp[m]",
+                "165": "ctp[n]",
+                "166": "cys-L[c]",
+                "167": "cys-L[e]",
+                "168": "cyst-L[c]",
+                "169": "cytd[c]",
+                "170": "dad-2[c]",
+                "171": "dadp[c]",
+                "172": "dag_hs[c]",
+                "173": "damp[c]",
+                "174": "datp[c]",
+                "175": "dcacoa[c]",
+                "176": "dcamp[c]",
+                "177": "dcdp[c]",
+                "178": "dcdp[n]",
+                "179": "dcmp[c]",
+                "180": "dcmp[n]",
+                "181": "dctp[c]",
+                "182": "dctp[n]",
+                "183": "dcyt[c]",
+                "184": "dcyt[e]",
+                "185": "ddcacoa[c]",
+                "186": "ddsmsterol[r]",
+                "187": "dgdp[c]",
+                "188": "dgmp[c]",
+                "189": "dgsn[c]",
+                "190": "dgtp[c]",
+                "191": "dhap[c]",
+                "192": "dhbpt[c]",
+                "193": "dhcrm_hs[c]",
+                "194": "dhf[c]",
+                "195": "dhlpro[m]",
+                "196": "din[c]",
+                "197": "dkmpp[c]",
+                "198": "dmgly[c]",
+                "199": "dmgly[m]",
+                "200": "dmpp[x]",
+                "201": "dpcoa[c]",
+                "202": "drib[c]",
+                "203": "dsmsterol[r]",
+                "204": "dtdp[c]",
+                "205": "dtdp[m]",
+                "206": "dtmp[c]",
+                "207": "dtmp[m]",
+                "208": "dttp[m]",
+                "209": "duri[c]",
+                "210": "e4p[c]",
+                "211": "etfox[m]",
+                "212": "etfrd[m]",
+                "213": "etha[c]",
+                "214": "ethamp[c]",
+                "215": "f6p[c]",
+                "216": "fad[c]",
+                "217": "fad[m]",
+                "218": "fad[r]",
+                "219": "fadh2[c]",
+                "220": "fadh2[m]",
+                "221": "fadh2[r]",
+                "222": "fald[c]",
+                "223": "fald[m]",
+                "224": "fdp[c]",
+                "225": "ficytC[m]",
+                "226": "focytC[m]",
+                "227": "fol[c]",
+                "228": "fol[e]",
+                "229": "for[c]",
+                "230": "for[e]",
+                "231": "for[r]",
+                "232": "frdp[r]",
+                "233": "frdp[x]",
+                "234": "fum[c]",
+                "235": "fum[m]",
+                "236": "g1p[c]",
+                "237": "g3p[c]",
+                "238": "g6p[c]",
+                "239": "gam6p[c]",
+                "240": "gam[c]",
+                "241": "gdp[c]",
+                "242": "gdp[m]",
+                "243": "ggn[c]",
+                "244": "glc-D[c]",
+                "245": "glc-D[e]",
+                "246": "gln-L[c]",
+                "247": "gln-L[e]",
+                "248": "gln-L[m]",
+                "249": "glu-L[c]",
+                "250": "glu-L[e]",
+                "251": "glu-L[m]",
+                "252": "glu5p[m]",
+                "253": "glu5sa[m]",
+                "254": "gluala[e]",
+                "255": "glutcoa[m]",
+                "256": "gly[c]",
+                "257": "gly[e]",
+                "258": "gly[m]",
+                "259": "glyb[c]",
+                "260": "glyb[m]",
+                "261": "glyc3p[c]",
+                "262": "glygn1[c]",
+                "263": "gmp[c]",
+                "264": "gmp[m]",
+                "265": "grdp[x]",
+                "266": "gsn[c]",
+                "267": "gsn[e]",
+                "268": "gsn[m]",
+                "269": "gthox[c]",
+                "270": "gthox[m]",
+                "271": "gthrd[c]",
+                "272": "gthrd[m]",
+                "273": "gtp[c]",
+                "274": "gtp[m]",
+                "275": "gua[c]",
+                "276": "gua[e]",
+                "277": "h2co3[c]",
+                "278": "h2o2[c]",
+                "279": "h2o2[e]",
+                "280": "h2o2[m]",
+                "281": "h2o2[x]",
+                "282": "h2o[c]",
+                "283": "h2o[e]",
+                "284": "h2o[m]",
+                "285": "h2o[r]",
+                "286": "h2o[x]",
+                "287": "h[c]",
+                "288": "h[e]",
+                "289": "h[m]",
+                "290": "h[r]",
+                "291": "h[x]",
+                "292": "hco3[c]",
+                "293": "hco3[e]",
+                "294": "hco3[m]",
+                "295": "hcys-L[c]",
+                "296": "hdd2coa[c]",
+                "297": "hdd2coa[m]",
+                "298": "hdd2coa[x]",
+                "299": "hdd2crn[c]",
+                "300": "hdd2crn[m]",
+                "301": "hgentis[c]",
+                "302": "his-L[c]",
+                "303": "his-L[e]",
+                "304": "hmgcoa[c]",
+                "305": "hmgcoa[m]",
+                "306": "hmgcoa[x]",
+                "307": "hom-L[c]",
+                "308": "hom-L[e]",
+                "309": "hxan[c]",
+                "310": "hxan[e]",
+                "311": "icit[c]",
+                "312": "icit[m]",
+                "313": "ile-L[c]",
+                "314": "ile-L[e]",
+                "315": "imp[c]",
+                "316": "inost[c]",
+                "317": "inost[e]",
+                "318": "ins[c]",
+                "319": "ipdp[x]",
+                "320": "ivcoa[m]",
+                "321": "k[c]",
+                "322": "k[e]",
+                "323": "lac-L[c]",
+                "324": "lac-L[m]",
+                "325": "lanost[r]",
+                "326": "leu-L[c]",
+                "327": "leu-L[e]",
+                "328": "leu-L[m]",
+                "329": "lpchol_hs[c]",
+                "330": "lpro[m]",
+                "331": "lys-L[c]",
+                "332": "lys-L[e]",
+                "333": "lys-L[m]",
+                "334": "mag_hs[c]",
+                "335": "mal-L[c]",
+                "336": "mal-L[m]",
+                "337": "malcoa[c]",
+                "338": "meoh[c]",
+                "339": "meoh[e]",
+                "340": "mercplac[c]",
+                "341": "mercplaccys[c]",
+                "342": "mercplaccys[e]",
+                "343": "mercppyr[c]",
+                "344": "met-L[c]",
+                "345": "met-L[e]",
+                "346": "methf[c]",
+                "347": "mev-R[x]",
+                "348": "mi1p-D[c]",
+                "349": "mlthf[c]",
+                "350": "mlthf[m]",
+                "351": "msa[m]",
+                "352": "mthgxl[c]",
+                "353": "na1[c]",
+                "354": "na1[e]",
+                "355": "nad[c]",
+                "356": "nad[m]",
+                "357": "nadh[c]",
+                "358": "nadh[m]",
+                "359": "nadp[c]",
+                "360": "nadp[m]",
+                "361": "nadp[r]",
+                "362": "nadp[x]",
+                "363": "nadph[c]",
+                "364": "nadph[m]",
+                "365": "nadph[r]",
+                "366": "nadph[x]",
+                "367": "ncam[c]",
+                "368": "ncam[e]",
+                "369": "nh4[c]",
+                "370": "nh4[e]",
+                "371": "nh4[m]",
+                "372": "o2[c]",
+                "373": "o2[e]",
+                "374": "o2[m]",
+                "375": "o2[r]",
+                "376": "o2[x]",
+                "377": "o2s[m]",
+                "378": "oaa[c]",
+                "379": "oaa[m]",
+                "380": "occoa[c]",
+                "381": "occoa[m]",
+                "382": "oh1[c]",
+                "383": "oh1[e]",
+                "384": "orn[c]",
+                "385": "orn[m]",
+                "386": "pa_hs[c]",
+                "387": "pail_hs[c]",
+                "388": "pan4p[c]",
+                "389": "pchol_hs[c]",
+                "390": "pchol_hs[m]",
+                "391": "pe_hs[c]",
+                "392": "pe_hs[m]",
+                "393": "pep[c]",
+                "394": "pglyc_hs[c]",
+                "395": "pgp_hs[c]",
+                "396": "phe-L[c]",
+                "397": "phe-L[e]",
+                "398": "pi[c]",
+                "399": "pi[e]",
+                "400": "pi[m]",
+                "401": "pi[r]",
+                "402": "pi[x]",
+                "403": "pmtcoa[c]",
+                "404": "pmtcoa[m]",
+                "405": "pmtcoa[x]",
+                "406": "pnto-R[c]",
+                "407": "pnto-R[e]",
+                "408": "ppcoa[c]",
+                "409": "ppi[c]",
+                "410": "ppi[m]",
+                "411": "ppi[r]",
+                "412": "ppi[x]",
+                "413": "pro-L[c]",
+                "414": "pro-L[m]",
+                "415": "prpp[c]",
+                "416": "ps_hs[c]",
+                "417": "ps_hs[m]",
+                "418": "pser-L[c]",
+                "419": "ptrc[c]",
+                "420": "pyr[c]",
+                "421": "pyr[m]",
+                "422": "q10[m]",
+                "423": "q10h2[m]",
+                "424": "r1p[c]",
+                "425": "r5p[c]",
+                "426": "retfa[c]",
+                "427": "retfa[e]",
+                "428": "retinol[c]",
+                "429": "retinol[e]",
+                "430": "ru5p-D[c]",
+                "431": "s7p[c]",
+                "432": "saccrp-L[m]",
+                "433": "sarcs[m]",
+                "434": "ser-L[c]",
+                "435": "ser-L[e]",
+                "436": "ser-L[m]",
+                "437": "so3[c]",
+                "438": "so4[c]",
+                "439": "so4[e]",
+                "440": "sphgn[c]",
+                "441": "sphmyln_hs[c]",
+                "442": "spmd[c]",
+                "443": "sprm[c]",
+                "444": "sql[r]",
+                "445": "stcoa[c]",
+                "446": "succ[c]",
+                "447": "succ[e]",
+                "448": "succ[m]",
+                "449": "sucsal[m]",
+                "450": "tag_hs[c]",
+                "451": "tdcoa[c]",
+                "452": "thbpt4acam[c]",
+                "453": "thbpt[c]",
+                "454": "thf[c]",
+                "455": "thf[e]",
+                "456": "thf[m]",
+                "457": "thr-L[c]",
+                "458": "thr-L[e]",
+                "459": "thym[c]",
+                "460": "thym[e]",
+                "461": "thymd[c]",
+                "462": "thymd[m]",
+                "463": "trdox[c]",
+                "464": "trdrd[c]",
+                "465": "trp-L[c]",
+                "466": "trp-L[e]",
+                "467": "tyr-L[c]",
+                "468": "tyr-L[e]",
+                "469": "udp[c]",
+                "470": "udp[m]",
+                "471": "udp[n]",
+                "472": "udpg[c]",
+                "473": "ump[c]",
+                "474": "ump[m]",
+                "475": "ump[n]",
+                "476": "ura[c]",
+                "477": "ura[e]",
+                "478": "urea[c]",
+                "479": "urea[e]",
+                "480": "uri[c]",
+                "481": "uri[e]",
+                "482": "uri[m]",
+                "483": "utp[c]",
+                "484": "utp[m]",
+                "485": "utp[n]",
+                "486": "val-L[c]",
+                "487": "val-L[e]",
+                "488": "xolest_hs[c]",
+                "489": "xu5p-D[c]",
+                "490": "zym_int2[r]",
+                "491": "zymst[r]"
+              },
+              "window_schedule": [
+                {
+                  "index": 0,
+                  "condition": "naive",
+                  "t_start": "0",
+                  "t_end": "1/2",
+                  "sigma": 1
+                },
+                {
+                  "index": 1,
+                  "condition": "naive",
+                  "t_start": "1/2",
+                  "t_end": "1",
+                  "sigma": 2
+                },
+                {
+                  "index": 2,
+                  "condition": "naive",
+                  "t_start": "1",
+                  "t_end": "2",
+                  "sigma": 3
+                }
+              ],
+              "audit": {
+                "condition_rows": 949,
+                "raw_rows_retained": 949,
+                "negative_flux_reversed": 190,
+                "zero_flux_skipped": 0
+              },
+              "dataset": "DFA_hyperedges_naive",
+              "source_family": "DFA"
+            },
+            "audit": {
+              "interaction_nodes": 30,
+              "isolated_state_nodes": 0,
+              "interaction_retention": 1.0,
+              "raw_events": 54,
+              "raw_nodes": 30,
+              "state_nodes": 30,
+              "induced_core_k": null,
+              "induced_core_policy": "explicit_node_induced_complete_interactions",
+              "interaction_occurrences": 54,
+              "dropped_outside_core_events": 0,
+              "noninteraction_observation_ids": [],
+              "group_size_histogram": {
+                "5": 9,
+                "6": 6,
+                "7": 12,
+                "2": 24,
+                "4": 3
+              },
+              "all_nodes_preserved": false,
+              "all_observations_preserved": false,
+              "duplicates_preserved": true,
+              "core_members_retained_even_if_isolated": true,
+              "time_ties_split": false
+            },
+            "source_family": "DFA",
+            "model_node_labels": [
+              "3dsphgn[c]",
+              "44mctr[r]",
+              "44mzym[r]",
+              "4mzym_int1[r]",
+              "4mzym_int2[r]",
+              "Ssq23epx[r]",
+              "chlstol[r]",
+              "co2[c]",
+              "co2[m]",
+              "co2[r]",
+              "co2[x]",
+              "ddsmsterol[r]",
+              "frdp[r]",
+              "frdp[x]",
+              "grdp[x]",
+              "h2o[r]",
+              "h[c]",
+              "h[r]",
+              "ipdp[x]",
+              "nadp[c]",
+              "nadp[r]",
+              "nadph[c]",
+              "nadph[r]",
+              "o2[r]",
+              "ppi[r]",
+              "ppi[x]",
+              "sphgn[c]",
+              "sql[r]",
+              "zym_int2[r]",
+              "zymst[r]"
+            ],
+            "node_label_semantics": "derived_event_node_labels",
+            "window_event_ids": [
+              [
+                4,
+                54,
+                58,
+                59,
+                60,
+                61,
+                78,
+                79,
+                80,
+                113,
+                128,
+                151,
+                174,
+                187,
+                209,
+                211,
+                287,
+                288
+              ],
+              [
+                313,
+                358,
+                359,
+                360,
+                361,
+                362,
+                377,
+                378,
+                379,
+                412,
+                427,
+                452,
+                473,
+                484,
+                509,
+                511,
+                595,
+                596
+              ],
+              [
+                628,
+                685,
+                686,
+                687,
+                688,
+                689,
+                703,
+                704,
+                705,
+                737,
+                755,
+                784,
+                804,
+                815,
+                837,
+                839,
+                926,
+                927
+              ]
+            ],
+            "orientation_law": "native_roles",
+            "orientation_seed": 14865275075519248892,
+            "orientation_is_observed": true,
+            "role_persistence": "observed",
+            "parameter_family": "independent_occurrence_parameters; declared_positive_realization",
+            "binning": "event_count_physical",
+            "boundaries": [
+              "0",
+              "1/2",
+              "3/2",
+              "2"
+            ],
+            "exposure": "integrated_occurrence_one",
+            "event_count_basis": "retained_complete_interactions",
+            "noninteraction_policy": "retain_observations",
+            "window_semantics": "all_assigned_interactions_active_for_entire_model_window",
+            "total_duration": "3",
+            "orientation_repair": {
+              "archive_dynamic_sha256": "2a03af1dadda0682ff1dcfb115dc8c9733ad8c833bea0aab295fafcb7ceaf678",
+              "raw_source_sha256": "8b97275a3a06df6d0c4fead85227cb0ab8658068f0a7b5b0bb6e3de1b835418b",
+              "rule": "use the existing recorded tail and head without another sign reversal",
+              "repaired_occurrences": 9
+            }
+          },
+          "schema": "paper_e1_e6_full_state_v2"
+        },
+        "record": {
+          "case_sha256": "aa2e728d26926aaaf9ff932fd45bd7af39b8c6ea8460a1b0402f77d68895e6dc",
+          "n": 30,
+          "drivers": [
+            0,
+            1,
+            6,
+            8,
+            10,
+            13,
+            14,
+            16,
+            18,
+            20,
+            21,
+            23,
+            24,
+            29
+          ],
+          "rho_lower": 28,
+          "rho_upper": 28,
+          "necessary": {
+            "rho_upper": 28,
+            "activation": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29
+              ]
+            ],
+            "active_incidence_rank": 14,
+            "active_columns": 54,
+            "scope": "fixed_realization_all_admissible_controls"
+          },
+          "upper_proof_kind": "graph_screen",
+          "certificates": [
+            {
+              "kind": "feedback_amplitude_jet",
+              "case_sha256": "aa2e728d26926aaaf9ff932fd45bd7af39b8c6ea8460a1b0402f77d68895e6dc",
+              "rank_lower": 28,
+              "scope": "fixed_duration_dimension_lower_bound",
+              "rank_strategy": "row_precision",
+              "pivot_rows": [
+                0,
+                1,
+                6,
+                7,
+                8,
+                10,
+                12,
+                13,
+                14,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                29,
+                25,
+                2,
+                26,
+                27,
+                11,
+                15,
+                3,
+                4,
+                9
+              ],
+              "pivot_columns": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                17,
+                5,
+                19,
+                6,
+                7,
+                21,
+                8,
+                9,
+                23,
+                10,
+                24,
+                11,
+                12,
+                13,
+                20,
+                15,
+                14,
+                33,
+                16,
+                25,
+                29,
+                35,
+                37
+              ],
+              "reduced_jet": {
+                "kind": "fixed_amplitude_jet",
+                "case_sha256": "1b62f5d423977ba7f444e1b20d3719b8651c4b488783728b12c36708747efb7e",
+                "rank_lower": 28,
+                "prime": 65521,
+                "order": 12,
+                "max_degree": 4096,
+                "witness": [
+                  [
+                    {
+                      "length": "3/4",
+                      "amplitudes": [
+                        "1",
+                        "-1/2",
+                        "1",
+                        "2",
+                        "-1",
+                        "1",
+                        "-2/3",
+                        "-1",
+                        "-3",
+                        "2/3",
+                        "1",
+                        "-1",
+                        "-1",
+                        "3"
+                      ]
+                    }
+                  ],
+                  [
+                    {
+                      "length": "3/2",
+                      "amplitudes": [
+                        "-2",
+                        "3",
+                        "-2/3",
+                        "2/3",
+                        "-1",
+                        "-1",
+                        "-1",
+                        "-1",
+                        "-2/3",
+                        "1/3",
+                        "-3/2",
+                        "-1",
+                        "-1/3",
+                        "1"
+                      ]
+                    }
+                  ],
+                  [
+                    {
+                      "length": "3/4",
+                      "amplitudes": [
+                        "1/3",
+                        "-1",
+                        "-3/2",
+                        "-1/3",
+                        "-2",
+                        "-2/3",
+                        "1",
+                        "3/2",
+                        "3/2",
+                        "-2/3",
+                        "1",
+                        "1",
+                        "-1/2",
+                        "-1"
+                      ]
+                    }
+                  ]
+                ],
+                "scope": "fixed_duration_dimension_lower_bound",
+                "rank_strategy": "row_precision",
+                "pivot_rows": [
+                  0,
+                  1,
+                  6,
+                  7,
+                  8,
+                  10,
+                  12,
+                  13,
+                  14,
+                  16,
+                  17,
+                  18,
+                  19,
+                  20,
+                  21,
+                  22,
+                  23,
+                  24,
+                  29,
+                  25,
+                  2,
+                  26,
+                  27,
+                  11,
+                  15,
+                  3,
+                  4,
+                  9
+                ],
+                "pivot_columns": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  17,
+                  5,
+                  19,
+                  6,
+                  7,
+                  21,
+                  8,
+                  9,
+                  23,
+                  10,
+                  24,
+                  11,
+                  12,
+                  13,
+                  20,
+                  15,
+                  14,
+                  33,
+                  16,
+                  25,
+                  29,
+                  35,
+                  37
+                ]
+              }
+            }
+          ],
+          "failures": [],
+          "status": "certified_inaccessible"
+        }
+      }
+    ],
+    "scope": "point",
+    "upper_proof": "screen"
+  }
+}

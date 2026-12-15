@@ -1,0 +1,6531 @@
+{
+  "case_id": "ep_contact-primary-school_n50_q3_uniform_partition",
+  "case_sha256": "0d2f9956c2176280168cec2d298fd76478ad4db2299697bc75d299b3b61c279f",
+  "case_metadata_sha256": "b519a7bf61352ba3ba10a28614ce28d6a4eebb0f5899ecaa8b83a79aa28ca6dd",
+  "metric": "extend60s_shared",
+  "replicate": 0,
+  "scope": "point",
+  "drivers": [
+    10,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    20,
+    23,
+    25,
+    26,
+    27,
+    28,
+    32,
+    36,
+    48,
+    49
+  ],
+  "rank_record": {
+    "lower": 38,
+    "upper": 49,
+    "drivers": [
+      10,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      20,
+      23,
+      25,
+      26,
+      27,
+      28,
+      32,
+      36,
+      48,
+      49
+    ],
+    "proofs": [
+      {
+        "case": {
+          "n": 50,
+          "node_ids": [
+            3,
+            4,
+            5,
+            9,
+            17,
+            19,
+            71,
+            80,
+            81,
+            101,
+            102,
+            120,
+            124,
+            125,
+            129,
+            130,
+            133,
+            134,
+            135,
+            136,
+            137,
+            140,
+            141,
+            142,
+            145,
+            146,
+            147,
+            157,
+            158,
+            160,
+            163,
+            164,
+            167,
+            174,
+            176,
+            177,
+            179,
+            184,
+            186,
+            187,
+            188,
+            190,
+            191,
+            192,
+            193,
+            194,
+            195,
+            199,
+            210,
+            240
+          ],
+          "snapshots": [
+            [
+              {
+                "tail": [
+                  12
+                ],
+                "head": [
+                  8
+                ],
+                "parameter": "event_98001",
+                "gain": "33/38",
+                "raw_event_id": 98001,
+                "timestamp": "143080",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  9
+                ],
+                "head": [
+                  28
+                ],
+                "parameter": "event_98003",
+                "gain": "33/38",
+                "raw_event_id": 98003,
+                "timestamp": "143080",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  25
+                ],
+                "head": [
+                  19
+                ],
+                "parameter": "event_98006",
+                "gain": "33/38",
+                "raw_event_id": 98006,
+                "timestamp": "143080",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  25
+                ],
+                "head": [
+                  17
+                ],
+                "parameter": "event_98011",
+                "gain": "33/38",
+                "raw_event_id": 98011,
+                "timestamp": "143080",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  10
+                ],
+                "head": [
+                  18
+                ],
+                "parameter": "event_98016",
+                "gain": "33/38",
+                "raw_event_id": 98016,
+                "timestamp": "143080",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  25
+                ],
+                "head": [
+                  20
+                ],
+                "parameter": "event_98017",
+                "gain": "33/38",
+                "raw_event_id": 98017,
+                "timestamp": "143080",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  20
+                ],
+                "head": [
+                  10
+                ],
+                "parameter": "event_98019",
+                "gain": "33/38",
+                "raw_event_id": 98019,
+                "timestamp": "143080",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  48
+                ],
+                "head": [
+                  21
+                ],
+                "parameter": "event_98026",
+                "gain": "33/38",
+                "raw_event_id": 98026,
+                "timestamp": "143100",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  9
+                ],
+                "head": [
+                  28
+                ],
+                "parameter": "event_98029",
+                "gain": "33/38",
+                "raw_event_id": 98029,
+                "timestamp": "143100",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  25
+                ],
+                "head": [
+                  19
+                ],
+                "parameter": "event_98031",
+                "gain": "33/38",
+                "raw_event_id": 98031,
+                "timestamp": "143100",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  17
+                ],
+                "head": [
+                  19
+                ],
+                "parameter": "event_98032",
+                "gain": "33/38",
+                "raw_event_id": 98032,
+                "timestamp": "143100",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  23
+                ],
+                "head": [
+                  10,
+                  18
+                ],
+                "parameter": "event_98038",
+                "gain": "33/38",
+                "raw_event_id": 98038,
+                "timestamp": "143100",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  47
+                ],
+                "head": [
+                  30
+                ],
+                "parameter": "event_98041",
+                "gain": "33/38",
+                "raw_event_id": 98041,
+                "timestamp": "143100",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  36
+                ],
+                "head": [
+                  43
+                ],
+                "parameter": "event_98054",
+                "gain": "33/38",
+                "raw_event_id": 98054,
+                "timestamp": "143100",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  20
+                ],
+                "head": [
+                  10
+                ],
+                "parameter": "event_98055",
+                "gain": "33/38",
+                "raw_event_id": 98055,
+                "timestamp": "143100",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  40
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_98059",
+                "gain": "33/38",
+                "raw_event_id": 98059,
+                "timestamp": "143100",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  2
+                ],
+                "head": [
+                  31
+                ],
+                "parameter": "event_98066",
+                "gain": "33/38",
+                "raw_event_id": 98066,
+                "timestamp": "143100",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  9
+                ],
+                "head": [
+                  28
+                ],
+                "parameter": "event_98070",
+                "gain": "33/38",
+                "raw_event_id": 98070,
+                "timestamp": "143120",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  23
+                ],
+                "head": [
+                  18
+                ],
+                "parameter": "event_98082",
+                "gain": "33/38",
+                "raw_event_id": 98082,
+                "timestamp": "143120",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  33
+                ],
+                "head": [
+                  34
+                ],
+                "parameter": "event_98085",
+                "gain": "33/38",
+                "raw_event_id": 98085,
+                "timestamp": "143120",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  10
+                ],
+                "head": [
+                  18
+                ],
+                "parameter": "event_98095",
+                "gain": "33/38",
+                "raw_event_id": 98095,
+                "timestamp": "143120",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  38
+                ],
+                "head": [
+                  4
+                ],
+                "parameter": "event_98097",
+                "gain": "33/38",
+                "raw_event_id": 98097,
+                "timestamp": "143120",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  41
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_98102",
+                "gain": "33/38",
+                "raw_event_id": 98102,
+                "timestamp": "143120",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  49
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_98103",
+                "gain": "33/38",
+                "raw_event_id": 98103,
+                "timestamp": "143120",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  40
+                ],
+                "head": [
+                  41
+                ],
+                "parameter": "event_98104",
+                "gain": "33/38",
+                "raw_event_id": 98104,
+                "timestamp": "143120",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  37
+                ],
+                "head": [
+                  35
+                ],
+                "parameter": "event_98109",
+                "gain": "33/38",
+                "raw_event_id": 98109,
+                "timestamp": "143120",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  35
+                ],
+                "head": [
+                  38
+                ],
+                "parameter": "event_98111",
+                "gain": "33/38",
+                "raw_event_id": 98111,
+                "timestamp": "143120",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  10
+                ],
+                "head": [
+                  8
+                ],
+                "parameter": "event_98116",
+                "gain": "33/38",
+                "raw_event_id": 98116,
+                "timestamp": "143140",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  18
+                ],
+                "head": [
+                  9
+                ],
+                "parameter": "event_98117",
+                "gain": "33/38",
+                "raw_event_id": 98117,
+                "timestamp": "143140",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  9
+                ],
+                "head": [
+                  28
+                ],
+                "parameter": "event_98118",
+                "gain": "33/38",
+                "raw_event_id": 98118,
+                "timestamp": "143140",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  11
+                ],
+                "head": [
+                  19
+                ],
+                "parameter": "event_98123",
+                "gain": "33/38",
+                "raw_event_id": 98123,
+                "timestamp": "143140",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  25
+                ],
+                "head": [
+                  19
+                ],
+                "parameter": "event_98124",
+                "gain": "33/38",
+                "raw_event_id": 98124,
+                "timestamp": "143140",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  23
+                ],
+                "head": [
+                  18
+                ],
+                "parameter": "event_98125",
+                "gain": "33/38",
+                "raw_event_id": 98125,
+                "timestamp": "143140",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  3
+                ],
+                "head": [
+                  11
+                ],
+                "parameter": "event_98129",
+                "gain": "33/38",
+                "raw_event_id": 98129,
+                "timestamp": "143140",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  22
+                ],
+                "head": [
+                  23
+                ],
+                "parameter": "event_98130",
+                "gain": "33/38",
+                "raw_event_id": 98130,
+                "timestamp": "143140",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  42
+                ],
+                "head": [
+                  1
+                ],
+                "parameter": "event_98131",
+                "gain": "33/38",
+                "raw_event_id": 98131,
+                "timestamp": "143140",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  2
+                ],
+                "head": [
+                  31
+                ],
+                "parameter": "event_98134",
+                "gain": "33/38",
+                "raw_event_id": 98134,
+                "timestamp": "143140",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  48
+                ],
+                "head": [
+                  21
+                ],
+                "parameter": "event_98137",
+                "gain": "33/38",
+                "raw_event_id": 98137,
+                "timestamp": "143160",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  9
+                ],
+                "head": [
+                  28
+                ],
+                "parameter": "event_98138",
+                "gain": "33/38",
+                "raw_event_id": 98138,
+                "timestamp": "143160",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  11
+                ],
+                "head": [
+                  19
+                ],
+                "parameter": "event_98141",
+                "gain": "33/38",
+                "raw_event_id": 98141,
+                "timestamp": "143160",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  2
+                ],
+                "head": [
+                  44
+                ],
+                "parameter": "event_98143",
+                "gain": "33/38",
+                "raw_event_id": 98143,
+                "timestamp": "143160",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  23
+                ],
+                "head": [
+                  18
+                ],
+                "parameter": "event_98144",
+                "gain": "33/38",
+                "raw_event_id": 98144,
+                "timestamp": "143160",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  33
+                ],
+                "head": [
+                  34
+                ],
+                "parameter": "event_98145",
+                "gain": "33/38",
+                "raw_event_id": 98145,
+                "timestamp": "143160",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  31
+                ],
+                "head": [
+                  1
+                ],
+                "parameter": "event_98153",
+                "gain": "33/38",
+                "raw_event_id": 98153,
+                "timestamp": "143160",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  2
+                ],
+                "head": [
+                  1
+                ],
+                "parameter": "event_98154",
+                "gain": "33/38",
+                "raw_event_id": 98154,
+                "timestamp": "143160",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  42
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_98157",
+                "gain": "33/38",
+                "raw_event_id": 98157,
+                "timestamp": "143160",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  37
+                ],
+                "head": [
+                  6
+                ],
+                "parameter": "event_98161",
+                "gain": "33/38",
+                "raw_event_id": 98161,
+                "timestamp": "143160",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  37
+                ],
+                "head": [
+                  38
+                ],
+                "parameter": "event_98162",
+                "gain": "33/38",
+                "raw_event_id": 98162,
+                "timestamp": "143160",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  35
+                ],
+                "head": [
+                  38
+                ],
+                "parameter": "event_98163",
+                "gain": "33/38",
+                "raw_event_id": 98163,
+                "timestamp": "143160",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  48
+                ],
+                "head": [
+                  21
+                ],
+                "parameter": "event_98164",
+                "gain": "33/38",
+                "raw_event_id": 98164,
+                "timestamp": "143180",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  9
+                ],
+                "head": [
+                  28
+                ],
+                "parameter": "event_98166",
+                "gain": "33/38",
+                "raw_event_id": 98166,
+                "timestamp": "143180",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  44
+                ],
+                "head": [
+                  6
+                ],
+                "parameter": "event_98171",
+                "gain": "33/38",
+                "raw_event_id": 98171,
+                "timestamp": "143180",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  32
+                ],
+                "head": [
+                  47
+                ],
+                "parameter": "event_98175",
+                "gain": "33/38",
+                "raw_event_id": 98175,
+                "timestamp": "143180",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  33
+                ],
+                "head": [
+                  34
+                ],
+                "parameter": "event_98177",
+                "gain": "33/38",
+                "raw_event_id": 98177,
+                "timestamp": "143180",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  41
+                ],
+                "head": [
+                  45
+                ],
+                "parameter": "event_98180",
+                "gain": "33/38",
+                "raw_event_id": 98180,
+                "timestamp": "143180",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  13
+                ],
+                "head": [
+                  8
+                ],
+                "parameter": "event_98185",
+                "gain": "33/38",
+                "raw_event_id": 98185,
+                "timestamp": "143180",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  1
+                ],
+                "head": [
+                  0
+                ],
+                "parameter": "event_98187",
+                "gain": "33/38",
+                "raw_event_id": 98187,
+                "timestamp": "143180",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  14
+                ],
+                "head": [
+                  24
+                ],
+                "parameter": "event_98188",
+                "gain": "33/38",
+                "raw_event_id": 98188,
+                "timestamp": "143180",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  40
+                ],
+                "head": [
+                  41
+                ],
+                "parameter": "event_98194",
+                "gain": "33/38",
+                "raw_event_id": 98194,
+                "timestamp": "143180",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  3
+                ],
+                "head": [
+                  11
+                ],
+                "parameter": "event_98196",
+                "gain": "33/38",
+                "raw_event_id": 98196,
+                "timestamp": "143180",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  37
+                ],
+                "head": [
+                  38
+                ],
+                "parameter": "event_98198",
+                "gain": "33/38",
+                "raw_event_id": 98198,
+                "timestamp": "143180",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  2
+                ],
+                "head": [
+                  31
+                ],
+                "parameter": "event_98199",
+                "gain": "33/38",
+                "raw_event_id": 98199,
+                "timestamp": "143180",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  9
+                ],
+                "head": [
+                  28
+                ],
+                "parameter": "event_98201",
+                "gain": "33/38",
+                "raw_event_id": 98201,
+                "timestamp": "143200",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  19
+                ],
+                "head": [
+                  8
+                ],
+                "parameter": "event_98206",
+                "gain": "33/38",
+                "raw_event_id": 98206,
+                "timestamp": "143200",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  3
+                ],
+                "head": [
+                  11
+                ],
+                "parameter": "event_98231",
+                "gain": "33/38",
+                "raw_event_id": 98231,
+                "timestamp": "143200",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  36
+                ],
+                "head": [
+                  30
+                ],
+                "parameter": "event_98232",
+                "gain": "33/38",
+                "raw_event_id": 98232,
+                "timestamp": "143200",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  6,
+                  35
+                ],
+                "head": [
+                  38
+                ],
+                "parameter": "event_98233",
+                "gain": "33/38",
+                "raw_event_id": 98233,
+                "timestamp": "143200",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  6,
+                  37
+                ],
+                "head": [
+                  38
+                ],
+                "parameter": "event_98234",
+                "gain": "33/38",
+                "raw_event_id": 98234,
+                "timestamp": "143200",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  6
+                ],
+                "head": [
+                  2
+                ],
+                "parameter": "event_98235",
+                "gain": "33/38",
+                "raw_event_id": 98235,
+                "timestamp": "143200",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  9
+                ],
+                "head": [
+                  28
+                ],
+                "parameter": "event_98237",
+                "gain": "33/38",
+                "raw_event_id": 98237,
+                "timestamp": "143220",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  29
+                ],
+                "head": [
+                  43
+                ],
+                "parameter": "event_98240",
+                "gain": "33/38",
+                "raw_event_id": 98240,
+                "timestamp": "143220",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  44
+                ],
+                "head": [
+                  42
+                ],
+                "parameter": "event_98244",
+                "gain": "33/38",
+                "raw_event_id": 98244,
+                "timestamp": "143220",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  23
+                ],
+                "head": [
+                  18
+                ],
+                "parameter": "event_98248",
+                "gain": "33/38",
+                "raw_event_id": 98248,
+                "timestamp": "143220",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  46
+                ],
+                "head": [
+                  13
+                ],
+                "parameter": "event_98257",
+                "gain": "33/38",
+                "raw_event_id": 98257,
+                "timestamp": "143220",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  38
+                ],
+                "head": [
+                  42
+                ],
+                "parameter": "event_98266",
+                "gain": "33/38",
+                "raw_event_id": 98266,
+                "timestamp": "143220",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  42
+                ],
+                "head": [
+                  35
+                ],
+                "parameter": "event_98267",
+                "gain": "33/38",
+                "raw_event_id": 98267,
+                "timestamp": "143220",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  9
+                ],
+                "head": [
+                  28
+                ],
+                "parameter": "event_98269",
+                "gain": "33/38",
+                "raw_event_id": 98269,
+                "timestamp": "143240",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  11
+                ],
+                "head": [
+                  19
+                ],
+                "parameter": "event_98270",
+                "gain": "33/38",
+                "raw_event_id": 98270,
+                "timestamp": "143240",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  25
+                ],
+                "head": [
+                  19
+                ],
+                "parameter": "event_98271",
+                "gain": "33/38",
+                "raw_event_id": 98271,
+                "timestamp": "143240",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  1
+                ],
+                "head": [
+                  44
+                ],
+                "parameter": "event_98278",
+                "gain": "33/38",
+                "raw_event_id": 98278,
+                "timestamp": "143240",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  10
+                ],
+                "head": [
+                  23
+                ],
+                "parameter": "event_98282",
+                "gain": "33/38",
+                "raw_event_id": 98282,
+                "timestamp": "143240",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  20
+                ],
+                "head": [
+                  23
+                ],
+                "parameter": "event_98283",
+                "gain": "33/38",
+                "raw_event_id": 98283,
+                "timestamp": "143240",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  1
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_98301",
+                "gain": "33/38",
+                "raw_event_id": 98301,
+                "timestamp": "143240",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  24
+                ],
+                "head": [
+                  11
+                ],
+                "parameter": "event_98302",
+                "gain": "33/38",
+                "raw_event_id": 98302,
+                "timestamp": "143240",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  41
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_98306",
+                "gain": "33/38",
+                "raw_event_id": 98306,
+                "timestamp": "143240",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  37
+                ],
+                "head": [
+                  42
+                ],
+                "parameter": "event_98309",
+                "gain": "33/38",
+                "raw_event_id": 98309,
+                "timestamp": "143240",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  37
+                ],
+                "head": [
+                  38
+                ],
+                "parameter": "event_98310",
+                "gain": "33/38",
+                "raw_event_id": 98310,
+                "timestamp": "143240",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  9
+                ],
+                "head": [
+                  28
+                ],
+                "parameter": "event_98312",
+                "gain": "33/38",
+                "raw_event_id": 98312,
+                "timestamp": "143260",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  44
+                ],
+                "head": [
+                  31
+                ],
+                "parameter": "event_98320",
+                "gain": "33/38",
+                "raw_event_id": 98320,
+                "timestamp": "143260",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  23
+                ],
+                "head": [
+                  18
+                ],
+                "parameter": "event_98321",
+                "gain": "33/38",
+                "raw_event_id": 98321,
+                "timestamp": "143260",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  41
+                ],
+                "head": [
+                  1
+                ],
+                "parameter": "event_98339",
+                "gain": "33/38",
+                "raw_event_id": 98339,
+                "timestamp": "143260",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  24
+                ],
+                "head": [
+                  11
+                ],
+                "parameter": "event_98340",
+                "gain": "33/38",
+                "raw_event_id": 98340,
+                "timestamp": "143260",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  14
+                ],
+                "head": [
+                  24
+                ],
+                "parameter": "event_98341",
+                "gain": "33/38",
+                "raw_event_id": 98341,
+                "timestamp": "143260",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  31
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_98344",
+                "gain": "33/38",
+                "raw_event_id": 98344,
+                "timestamp": "143260",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  37
+                ],
+                "head": [
+                  42
+                ],
+                "parameter": "event_98346",
+                "gain": "33/38",
+                "raw_event_id": 98346,
+                "timestamp": "143260",
+                "gain_factor": "33/38",
+                "free": true
+              },
+              {
+                "tail": [
+                  35
+                ],
+                "head": [
+                  38
+                ],
+                "parameter": "event_98348",
+                "gain": "33/38",
+                "raw_event_id": 98348,
+                "timestamp": "143260",
+                "gain_factor": "33/38",
+                "free": true
+              }
+            ],
+            [
+              {
+                "tail": [
+                  9
+                ],
+                "head": [
+                  28
+                ],
+                "parameter": "event_98351",
+                "gain": "11/12",
+                "raw_event_id": 98351,
+                "timestamp": "143280",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  31
+                ],
+                "head": [
+                  7,
+                  44
+                ],
+                "parameter": "event_98359",
+                "gain": "11/12",
+                "raw_event_id": 98359,
+                "timestamp": "143280",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  41
+                ],
+                "head": [
+                  1
+                ],
+                "parameter": "event_98378",
+                "gain": "11/12",
+                "raw_event_id": 98378,
+                "timestamp": "143280",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  24
+                ],
+                "head": [
+                  11
+                ],
+                "parameter": "event_98379",
+                "gain": "11/12",
+                "raw_event_id": 98379,
+                "timestamp": "143280",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  14
+                ],
+                "head": [
+                  24
+                ],
+                "parameter": "event_98380",
+                "gain": "11/12",
+                "raw_event_id": 98380,
+                "timestamp": "143280",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  3
+                ],
+                "head": [
+                  11
+                ],
+                "parameter": "event_98384",
+                "gain": "11/12",
+                "raw_event_id": 98384,
+                "timestamp": "143280",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  37
+                ],
+                "head": [
+                  42
+                ],
+                "parameter": "event_98386",
+                "gain": "11/12",
+                "raw_event_id": 98386,
+                "timestamp": "143280",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  35
+                ],
+                "head": [
+                  38
+                ],
+                "parameter": "event_98388",
+                "gain": "11/12",
+                "raw_event_id": 98388,
+                "timestamp": "143280",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  42
+                ],
+                "head": [
+                  2,
+                  31
+                ],
+                "parameter": "event_98390",
+                "gain": "11/12",
+                "raw_event_id": 98390,
+                "timestamp": "143280",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  9
+                ],
+                "head": [
+                  28
+                ],
+                "parameter": "event_98392",
+                "gain": "11/12",
+                "raw_event_id": 98392,
+                "timestamp": "143300",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  25
+                ],
+                "head": [
+                  19
+                ],
+                "parameter": "event_98395",
+                "gain": "11/12",
+                "raw_event_id": 98395,
+                "timestamp": "143300",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  31
+                ],
+                "head": [
+                  7,
+                  44
+                ],
+                "parameter": "event_98399",
+                "gain": "11/12",
+                "raw_event_id": 98399,
+                "timestamp": "143300",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  30
+                ],
+                "head": [
+                  29
+                ],
+                "parameter": "event_98402",
+                "gain": "11/12",
+                "raw_event_id": 98402,
+                "timestamp": "143300",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  25
+                ],
+                "head": [
+                  17
+                ],
+                "parameter": "event_98403",
+                "gain": "11/12",
+                "raw_event_id": 98403,
+                "timestamp": "143300",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  10
+                ],
+                "head": [
+                  23
+                ],
+                "parameter": "event_98407",
+                "gain": "11/12",
+                "raw_event_id": 98407,
+                "timestamp": "143300",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  46
+                ],
+                "head": [
+                  13
+                ],
+                "parameter": "event_98417",
+                "gain": "11/12",
+                "raw_event_id": 98417,
+                "timestamp": "143300",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  26
+                ],
+                "head": [
+                  20
+                ],
+                "parameter": "event_98421",
+                "gain": "11/12",
+                "raw_event_id": 98421,
+                "timestamp": "143300",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  3
+                ],
+                "head": [
+                  11
+                ],
+                "parameter": "event_98425",
+                "gain": "11/12",
+                "raw_event_id": 98425,
+                "timestamp": "143300",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  26
+                ],
+                "head": [
+                  21
+                ],
+                "parameter": "event_98426",
+                "gain": "11/12",
+                "raw_event_id": 98426,
+                "timestamp": "143300",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  37
+                ],
+                "head": [
+                  42
+                ],
+                "parameter": "event_98427",
+                "gain": "11/12",
+                "raw_event_id": 98427,
+                "timestamp": "143300",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  42
+                ],
+                "head": [
+                  2,
+                  31
+                ],
+                "parameter": "event_98429",
+                "gain": "11/12",
+                "raw_event_id": 98429,
+                "timestamp": "143300",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  44
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_98433",
+                "gain": "11/12",
+                "raw_event_id": 98433,
+                "timestamp": "143320",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  10
+                ],
+                "head": [
+                  23
+                ],
+                "parameter": "event_98434",
+                "gain": "11/12",
+                "raw_event_id": 98434,
+                "timestamp": "143320",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  46
+                ],
+                "head": [
+                  13
+                ],
+                "parameter": "event_98443",
+                "gain": "11/12",
+                "raw_event_id": 98443,
+                "timestamp": "143320",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  24
+                ],
+                "head": [
+                  11
+                ],
+                "parameter": "event_98445",
+                "gain": "11/12",
+                "raw_event_id": 98445,
+                "timestamp": "143320",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  14
+                ],
+                "head": [
+                  24
+                ],
+                "parameter": "event_98446",
+                "gain": "11/12",
+                "raw_event_id": 98446,
+                "timestamp": "143320",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  3
+                ],
+                "head": [
+                  11
+                ],
+                "parameter": "event_98450",
+                "gain": "11/12",
+                "raw_event_id": 98450,
+                "timestamp": "143320",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  31
+                ],
+                "head": [
+                  6
+                ],
+                "parameter": "event_98451",
+                "gain": "11/12",
+                "raw_event_id": 98451,
+                "timestamp": "143320",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  37
+                ],
+                "head": [
+                  6
+                ],
+                "parameter": "event_98452",
+                "gain": "11/12",
+                "raw_event_id": 98452,
+                "timestamp": "143320",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  37
+                ],
+                "head": [
+                  38
+                ],
+                "parameter": "event_98453",
+                "gain": "11/12",
+                "raw_event_id": 98453,
+                "timestamp": "143320",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  42
+                ],
+                "head": [
+                  2,
+                  31
+                ],
+                "parameter": "event_98454",
+                "gain": "11/12",
+                "raw_event_id": 98454,
+                "timestamp": "143320",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  48
+                ],
+                "head": [
+                  21
+                ],
+                "parameter": "event_98456",
+                "gain": "11/12",
+                "raw_event_id": 98456,
+                "timestamp": "143340",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  44
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_98460",
+                "gain": "11/12",
+                "raw_event_id": 98460,
+                "timestamp": "143340",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  38
+                ],
+                "head": [
+                  44
+                ],
+                "parameter": "event_98461",
+                "gain": "11/12",
+                "raw_event_id": 98461,
+                "timestamp": "143340",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  44
+                ],
+                "head": [
+                  31
+                ],
+                "parameter": "event_98462",
+                "gain": "11/12",
+                "raw_event_id": 98462,
+                "timestamp": "143340",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  10
+                ],
+                "head": [
+                  23
+                ],
+                "parameter": "event_98464",
+                "gain": "11/12",
+                "raw_event_id": 98464,
+                "timestamp": "143340",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  24
+                ],
+                "head": [
+                  11
+                ],
+                "parameter": "event_98478",
+                "gain": "11/12",
+                "raw_event_id": 98478,
+                "timestamp": "143340",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  14
+                ],
+                "head": [
+                  24
+                ],
+                "parameter": "event_98479",
+                "gain": "11/12",
+                "raw_event_id": 98479,
+                "timestamp": "143340",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  30
+                ],
+                "head": [
+                  43
+                ],
+                "parameter": "event_98480",
+                "gain": "11/12",
+                "raw_event_id": 98480,
+                "timestamp": "143340",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  3
+                ],
+                "head": [
+                  11
+                ],
+                "parameter": "event_98484",
+                "gain": "11/12",
+                "raw_event_id": 98484,
+                "timestamp": "143340",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  31
+                ],
+                "head": [
+                  37
+                ],
+                "parameter": "event_98485",
+                "gain": "11/12",
+                "raw_event_id": 98485,
+                "timestamp": "143340",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  42
+                ],
+                "head": [
+                  31
+                ],
+                "parameter": "event_98486",
+                "gain": "11/12",
+                "raw_event_id": 98486,
+                "timestamp": "143340",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  2
+                ],
+                "head": [
+                  31
+                ],
+                "parameter": "event_98487",
+                "gain": "11/12",
+                "raw_event_id": 98487,
+                "timestamp": "143340",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  48
+                ],
+                "head": [
+                  21
+                ],
+                "parameter": "event_98489",
+                "gain": "11/12",
+                "raw_event_id": 98489,
+                "timestamp": "143360",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  44
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_98494",
+                "gain": "11/12",
+                "raw_event_id": 98494,
+                "timestamp": "143360",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  10
+                ],
+                "head": [
+                  23
+                ],
+                "parameter": "event_98495",
+                "gain": "11/12",
+                "raw_event_id": 98495,
+                "timestamp": "143360",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  45
+                ],
+                "head": [
+                  1
+                ],
+                "parameter": "event_98497",
+                "gain": "11/12",
+                "raw_event_id": 98497,
+                "timestamp": "143360",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  24
+                ],
+                "head": [
+                  11
+                ],
+                "parameter": "event_98502",
+                "gain": "11/12",
+                "raw_event_id": 98502,
+                "timestamp": "143360",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  14
+                ],
+                "head": [
+                  24
+                ],
+                "parameter": "event_98503",
+                "gain": "11/12",
+                "raw_event_id": 98503,
+                "timestamp": "143360",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  31
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_98506",
+                "gain": "11/12",
+                "raw_event_id": 98506,
+                "timestamp": "143360",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  49
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_98507",
+                "gain": "11/12",
+                "raw_event_id": 98507,
+                "timestamp": "143360",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  2
+                ],
+                "head": [
+                  42
+                ],
+                "parameter": "event_98512",
+                "gain": "11/12",
+                "raw_event_id": 98512,
+                "timestamp": "143360",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  2
+                ],
+                "head": [
+                  31
+                ],
+                "parameter": "event_98513",
+                "gain": "11/12",
+                "raw_event_id": 98513,
+                "timestamp": "143360",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  12
+                ],
+                "head": [
+                  46
+                ],
+                "parameter": "event_98514",
+                "gain": "11/12",
+                "raw_event_id": 98514,
+                "timestamp": "143380",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  26
+                ],
+                "head": [
+                  48
+                ],
+                "parameter": "event_98515",
+                "gain": "11/12",
+                "raw_event_id": 98515,
+                "timestamp": "143380",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  48
+                ],
+                "head": [
+                  21
+                ],
+                "parameter": "event_98516",
+                "gain": "11/12",
+                "raw_event_id": 98516,
+                "timestamp": "143380",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  44
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_98523",
+                "gain": "11/12",
+                "raw_event_id": 98523,
+                "timestamp": "143380",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  10
+                ],
+                "head": [
+                  23
+                ],
+                "parameter": "event_98524",
+                "gain": "11/12",
+                "raw_event_id": 98524,
+                "timestamp": "143380",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  1
+                ],
+                "head": [
+                  39
+                ],
+                "parameter": "event_98532",
+                "gain": "11/12",
+                "raw_event_id": 98532,
+                "timestamp": "143380",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  38
+                ],
+                "head": [
+                  4
+                ],
+                "parameter": "event_98533",
+                "gain": "11/12",
+                "raw_event_id": 98533,
+                "timestamp": "143380",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  35
+                ],
+                "head": [
+                  1
+                ],
+                "parameter": "event_98535",
+                "gain": "11/12",
+                "raw_event_id": 98535,
+                "timestamp": "143380",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  38
+                ],
+                "head": [
+                  1
+                ],
+                "parameter": "event_98536",
+                "gain": "11/12",
+                "raw_event_id": 98536,
+                "timestamp": "143380",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  24
+                ],
+                "head": [
+                  11
+                ],
+                "parameter": "event_98537",
+                "gain": "11/12",
+                "raw_event_id": 98537,
+                "timestamp": "143380",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  14
+                ],
+                "head": [
+                  24
+                ],
+                "parameter": "event_98538",
+                "gain": "11/12",
+                "raw_event_id": 98538,
+                "timestamp": "143380",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  30
+                ],
+                "head": [
+                  43
+                ],
+                "parameter": "event_98539",
+                "gain": "11/12",
+                "raw_event_id": 98539,
+                "timestamp": "143380",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  31
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_98543",
+                "gain": "11/12",
+                "raw_event_id": 98543,
+                "timestamp": "143380",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  49
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_98544",
+                "gain": "11/12",
+                "raw_event_id": 98544,
+                "timestamp": "143380",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  38
+                ],
+                "head": [
+                  41
+                ],
+                "parameter": "event_98545",
+                "gain": "11/12",
+                "raw_event_id": 98545,
+                "timestamp": "143380",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  3
+                ],
+                "head": [
+                  11
+                ],
+                "parameter": "event_98547",
+                "gain": "11/12",
+                "raw_event_id": 98547,
+                "timestamp": "143380",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  2
+                ],
+                "head": [
+                  42
+                ],
+                "parameter": "event_98552",
+                "gain": "11/12",
+                "raw_event_id": 98552,
+                "timestamp": "143380",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  2
+                ],
+                "head": [
+                  31
+                ],
+                "parameter": "event_98553",
+                "gain": "11/12",
+                "raw_event_id": 98553,
+                "timestamp": "143380",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  48
+                ],
+                "head": [
+                  21
+                ],
+                "parameter": "event_98554",
+                "gain": "11/12",
+                "raw_event_id": 98554,
+                "timestamp": "143400",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  10
+                ],
+                "head": [
+                  23
+                ],
+                "parameter": "event_98564",
+                "gain": "11/12",
+                "raw_event_id": 98564,
+                "timestamp": "143400",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  31
+                ],
+                "head": [
+                  1
+                ],
+                "parameter": "event_98576",
+                "gain": "11/12",
+                "raw_event_id": 98576,
+                "timestamp": "143400",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  14
+                ],
+                "head": [
+                  24
+                ],
+                "parameter": "event_98577",
+                "gain": "11/12",
+                "raw_event_id": 98577,
+                "timestamp": "143400",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  31
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_98581",
+                "gain": "11/12",
+                "raw_event_id": 98581,
+                "timestamp": "143400",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  41
+                ],
+                "head": [
+                  35
+                ],
+                "parameter": "event_98582",
+                "gain": "11/12",
+                "raw_event_id": 98582,
+                "timestamp": "143400",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  3
+                ],
+                "head": [
+                  11
+                ],
+                "parameter": "event_98584",
+                "gain": "11/12",
+                "raw_event_id": 98584,
+                "timestamp": "143400",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  46
+                ],
+                "head": [
+                  8
+                ],
+                "parameter": "event_98585",
+                "gain": "11/12",
+                "raw_event_id": 98585,
+                "timestamp": "143400",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  37
+                ],
+                "head": [
+                  42
+                ],
+                "parameter": "event_98587",
+                "gain": "11/12",
+                "raw_event_id": 98587,
+                "timestamp": "143400",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  42
+                ],
+                "head": [
+                  2,
+                  31
+                ],
+                "parameter": "event_98592",
+                "gain": "11/12",
+                "raw_event_id": 98592,
+                "timestamp": "143400",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  25
+                ],
+                "head": [
+                  17
+                ],
+                "parameter": "event_98593",
+                "gain": "11/12",
+                "raw_event_id": 98593,
+                "timestamp": "143420",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  44
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_98597",
+                "gain": "11/12",
+                "raw_event_id": 98597,
+                "timestamp": "143420",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  10
+                ],
+                "head": [
+                  23
+                ],
+                "parameter": "event_98598",
+                "gain": "11/12",
+                "raw_event_id": 98598,
+                "timestamp": "143420",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  1,
+                  41
+                ],
+                "head": [
+                  35
+                ],
+                "parameter": "event_98606",
+                "gain": "11/12",
+                "raw_event_id": 98606,
+                "timestamp": "143420",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  31
+                ],
+                "head": [
+                  1
+                ],
+                "parameter": "event_98607",
+                "gain": "11/12",
+                "raw_event_id": 98607,
+                "timestamp": "143420",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  24
+                ],
+                "head": [
+                  11
+                ],
+                "parameter": "event_98609",
+                "gain": "11/12",
+                "raw_event_id": 98609,
+                "timestamp": "143420",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  14
+                ],
+                "head": [
+                  24
+                ],
+                "parameter": "event_98610",
+                "gain": "11/12",
+                "raw_event_id": 98610,
+                "timestamp": "143420",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  49
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_98616",
+                "gain": "11/12",
+                "raw_event_id": 98616,
+                "timestamp": "143420",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  3
+                ],
+                "head": [
+                  11
+                ],
+                "parameter": "event_98618",
+                "gain": "11/12",
+                "raw_event_id": 98618,
+                "timestamp": "143420",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  27
+                ],
+                "head": [
+                  8
+                ],
+                "parameter": "event_98619",
+                "gain": "11/12",
+                "raw_event_id": 98619,
+                "timestamp": "143420",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  42
+                ],
+                "head": [
+                  2,
+                  6,
+                  31
+                ],
+                "parameter": "event_98620",
+                "gain": "11/12",
+                "raw_event_id": 98620,
+                "timestamp": "143420",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  25
+                ],
+                "head": [
+                  17
+                ],
+                "parameter": "event_98624",
+                "gain": "11/12",
+                "raw_event_id": 98624,
+                "timestamp": "143440",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  44
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_98628",
+                "gain": "11/12",
+                "raw_event_id": 98628,
+                "timestamp": "143440",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  23
+                ],
+                "head": [
+                  16
+                ],
+                "parameter": "event_98629",
+                "gain": "11/12",
+                "raw_event_id": 98629,
+                "timestamp": "143440",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  23
+                ],
+                "head": [
+                  21
+                ],
+                "parameter": "event_98630",
+                "gain": "11/12",
+                "raw_event_id": 98630,
+                "timestamp": "143440",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  45
+                ],
+                "head": [
+                  39
+                ],
+                "parameter": "event_98636",
+                "gain": "11/12",
+                "raw_event_id": 98636,
+                "timestamp": "143440",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  35
+                ],
+                "head": [
+                  1
+                ],
+                "parameter": "event_98640",
+                "gain": "11/12",
+                "raw_event_id": 98640,
+                "timestamp": "143440",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  31
+                ],
+                "head": [
+                  1
+                ],
+                "parameter": "event_98641",
+                "gain": "11/12",
+                "raw_event_id": 98641,
+                "timestamp": "143440",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  14
+                ],
+                "head": [
+                  24
+                ],
+                "parameter": "event_98643",
+                "gain": "11/12",
+                "raw_event_id": 98643,
+                "timestamp": "143440",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  20
+                ],
+                "head": [
+                  10
+                ],
+                "parameter": "event_98644",
+                "gain": "11/12",
+                "raw_event_id": 98644,
+                "timestamp": "143440",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  3
+                ],
+                "head": [
+                  11
+                ],
+                "parameter": "event_98648",
+                "gain": "11/12",
+                "raw_event_id": 98648,
+                "timestamp": "143440",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  8
+                ],
+                "head": [
+                  3
+                ],
+                "parameter": "event_98649",
+                "gain": "11/12",
+                "raw_event_id": 98649,
+                "timestamp": "143440",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  6
+                ],
+                "head": [
+                  2,
+                  31
+                ],
+                "parameter": "event_98651",
+                "gain": "11/12",
+                "raw_event_id": 98651,
+                "timestamp": "143440",
+                "gain_factor": "11/12",
+                "free": true
+              },
+              {
+                "tail": [
+                  42
+                ],
+                "head": [
+                  31
+                ],
+                "parameter": "event_98652",
+                "gain": "11/12",
+                "raw_event_id": 98652,
+                "timestamp": "143440",
+                "gain_factor": "11/12",
+                "free": true
+              }
+            ],
+            [
+              {
+                "tail": [
+                  12
+                ],
+                "head": [
+                  13
+                ],
+                "parameter": "event_98654",
+                "gain": "33/28",
+                "raw_event_id": 98654,
+                "timestamp": "143460",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  30
+                ],
+                "head": [
+                  29
+                ],
+                "parameter": "event_98658",
+                "gain": "33/28",
+                "raw_event_id": 98658,
+                "timestamp": "143460",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  39
+                ],
+                "head": [
+                  44
+                ],
+                "parameter": "event_98661",
+                "gain": "33/28",
+                "raw_event_id": 98661,
+                "timestamp": "143460",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  44
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_98662",
+                "gain": "33/28",
+                "raw_event_id": 98662,
+                "timestamp": "143460",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  0
+                ],
+                "head": [
+                  44
+                ],
+                "parameter": "event_98663",
+                "gain": "33/28",
+                "raw_event_id": 98663,
+                "timestamp": "143460",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  23
+                ],
+                "head": [
+                  16
+                ],
+                "parameter": "event_98664",
+                "gain": "33/28",
+                "raw_event_id": 98664,
+                "timestamp": "143460",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  10
+                ],
+                "head": [
+                  23
+                ],
+                "parameter": "event_98665",
+                "gain": "33/28",
+                "raw_event_id": 98665,
+                "timestamp": "143460",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  49
+                ],
+                "head": [
+                  39
+                ],
+                "parameter": "event_98670",
+                "gain": "33/28",
+                "raw_event_id": 98670,
+                "timestamp": "143460",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  31
+                ],
+                "head": [
+                  1
+                ],
+                "parameter": "event_98671",
+                "gain": "33/28",
+                "raw_event_id": 98671,
+                "timestamp": "143460",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  11
+                ],
+                "head": [
+                  3,
+                  24
+                ],
+                "parameter": "event_98673",
+                "gain": "33/28",
+                "raw_event_id": 98673,
+                "timestamp": "143460",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  14,
+                  24
+                ],
+                "head": [
+                  3
+                ],
+                "parameter": "event_98674",
+                "gain": "33/28",
+                "raw_event_id": 98674,
+                "timestamp": "143460",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  20
+                ],
+                "head": [
+                  10
+                ],
+                "parameter": "event_98676",
+                "gain": "33/28",
+                "raw_event_id": 98676,
+                "timestamp": "143460",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  6
+                ],
+                "head": [
+                  2,
+                  31
+                ],
+                "parameter": "event_98682",
+                "gain": "33/28",
+                "raw_event_id": 98682,
+                "timestamp": "143460",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  12
+                ],
+                "head": [
+                  18
+                ],
+                "parameter": "event_98684",
+                "gain": "33/28",
+                "raw_event_id": 98684,
+                "timestamp": "143480",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  9
+                ],
+                "head": [
+                  28
+                ],
+                "parameter": "event_98687",
+                "gain": "33/28",
+                "raw_event_id": 98687,
+                "timestamp": "143480",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  44
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_98691",
+                "gain": "33/28",
+                "raw_event_id": 98691,
+                "timestamp": "143480",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  23
+                ],
+                "head": [
+                  16
+                ],
+                "parameter": "event_98692",
+                "gain": "33/28",
+                "raw_event_id": 98692,
+                "timestamp": "143480",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  10
+                ],
+                "head": [
+                  23
+                ],
+                "parameter": "event_98693",
+                "gain": "33/28",
+                "raw_event_id": 98693,
+                "timestamp": "143480",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  23
+                ],
+                "head": [
+                  21
+                ],
+                "parameter": "event_98694",
+                "gain": "33/28",
+                "raw_event_id": 98694,
+                "timestamp": "143480",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  20
+                ],
+                "head": [
+                  23
+                ],
+                "parameter": "event_98695",
+                "gain": "33/28",
+                "raw_event_id": 98695,
+                "timestamp": "143480",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  49
+                ],
+                "head": [
+                  39
+                ],
+                "parameter": "event_98705",
+                "gain": "33/28",
+                "raw_event_id": 98705,
+                "timestamp": "143480",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  18
+                ],
+                "head": [
+                  8
+                ],
+                "parameter": "event_98706",
+                "gain": "33/28",
+                "raw_event_id": 98706,
+                "timestamp": "143480",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  38
+                ],
+                "head": [
+                  4
+                ],
+                "parameter": "event_98707",
+                "gain": "33/28",
+                "raw_event_id": 98707,
+                "timestamp": "143480",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  35
+                ],
+                "head": [
+                  1
+                ],
+                "parameter": "event_98708",
+                "gain": "33/28",
+                "raw_event_id": 98708,
+                "timestamp": "143480",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  14
+                ],
+                "head": [
+                  24
+                ],
+                "parameter": "event_98710",
+                "gain": "33/28",
+                "raw_event_id": 98710,
+                "timestamp": "143480",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  31
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_98716",
+                "gain": "33/28",
+                "raw_event_id": 98716,
+                "timestamp": "143480",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  31
+                ],
+                "head": [
+                  6,
+                  42
+                ],
+                "parameter": "event_98718",
+                "gain": "33/28",
+                "raw_event_id": 98718,
+                "timestamp": "143480",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  6
+                ],
+                "head": [
+                  2,
+                  31
+                ],
+                "parameter": "event_98719",
+                "gain": "33/28",
+                "raw_event_id": 98719,
+                "timestamp": "143480",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  14
+                ],
+                "head": [
+                  8
+                ],
+                "parameter": "event_98722",
+                "gain": "33/28",
+                "raw_event_id": 98722,
+                "timestamp": "143480",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  12
+                ],
+                "head": [
+                  46
+                ],
+                "parameter": "event_98723",
+                "gain": "33/28",
+                "raw_event_id": 98723,
+                "timestamp": "143500",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  12
+                ],
+                "head": [
+                  13
+                ],
+                "parameter": "event_98724",
+                "gain": "33/28",
+                "raw_event_id": 98724,
+                "timestamp": "143500",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  27
+                ],
+                "head": [
+                  12
+                ],
+                "parameter": "event_98725",
+                "gain": "33/28",
+                "raw_event_id": 98725,
+                "timestamp": "143500",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  9
+                ],
+                "head": [
+                  28
+                ],
+                "parameter": "event_98727",
+                "gain": "33/28",
+                "raw_event_id": 98727,
+                "timestamp": "143500",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  44
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_98728",
+                "gain": "33/28",
+                "raw_event_id": 98728,
+                "timestamp": "143500",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  0
+                ],
+                "head": [
+                  44
+                ],
+                "parameter": "event_98729",
+                "gain": "33/28",
+                "raw_event_id": 98729,
+                "timestamp": "143500",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  23
+                ],
+                "head": [
+                  16
+                ],
+                "parameter": "event_98730",
+                "gain": "33/28",
+                "raw_event_id": 98730,
+                "timestamp": "143500",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  10
+                ],
+                "head": [
+                  23
+                ],
+                "parameter": "event_98731",
+                "gain": "33/28",
+                "raw_event_id": 98731,
+                "timestamp": "143500",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  23
+                ],
+                "head": [
+                  21
+                ],
+                "parameter": "event_98732",
+                "gain": "33/28",
+                "raw_event_id": 98732,
+                "timestamp": "143500",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  20
+                ],
+                "head": [
+                  23
+                ],
+                "parameter": "event_98733",
+                "gain": "33/28",
+                "raw_event_id": 98733,
+                "timestamp": "143500",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  45
+                ],
+                "head": [
+                  1
+                ],
+                "parameter": "event_98736",
+                "gain": "33/28",
+                "raw_event_id": 98736,
+                "timestamp": "143500",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  45
+                ],
+                "head": [
+                  37
+                ],
+                "parameter": "event_98737",
+                "gain": "33/28",
+                "raw_event_id": 98737,
+                "timestamp": "143500",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  39
+                ],
+                "head": [
+                  38
+                ],
+                "parameter": "event_98742",
+                "gain": "33/28",
+                "raw_event_id": 98742,
+                "timestamp": "143500",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  24
+                ],
+                "head": [
+                  11
+                ],
+                "parameter": "event_98745",
+                "gain": "33/28",
+                "raw_event_id": 98745,
+                "timestamp": "143500",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  21
+                ],
+                "head": [
+                  22
+                ],
+                "parameter": "event_98748",
+                "gain": "33/28",
+                "raw_event_id": 98748,
+                "timestamp": "143500",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  41
+                ],
+                "head": [
+                  37
+                ],
+                "parameter": "event_98751",
+                "gain": "33/28",
+                "raw_event_id": 98751,
+                "timestamp": "143500",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  6
+                ],
+                "head": [
+                  2,
+                  31
+                ],
+                "parameter": "event_98756",
+                "gain": "33/28",
+                "raw_event_id": 98756,
+                "timestamp": "143500",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  11
+                ],
+                "head": [
+                  8
+                ],
+                "parameter": "event_98757",
+                "gain": "33/28",
+                "raw_event_id": 98757,
+                "timestamp": "143500",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  14
+                ],
+                "head": [
+                  8
+                ],
+                "parameter": "event_98759",
+                "gain": "33/28",
+                "raw_event_id": 98759,
+                "timestamp": "143500",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  35
+                ],
+                "head": [
+                  38
+                ],
+                "parameter": "event_98761",
+                "gain": "33/28",
+                "raw_event_id": 98761,
+                "timestamp": "143500",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  12
+                ],
+                "head": [
+                  46
+                ],
+                "parameter": "event_98762",
+                "gain": "33/28",
+                "raw_event_id": 98762,
+                "timestamp": "143520",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  12
+                ],
+                "head": [
+                  13
+                ],
+                "parameter": "event_98763",
+                "gain": "33/28",
+                "raw_event_id": 98763,
+                "timestamp": "143520",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  27
+                ],
+                "head": [
+                  12
+                ],
+                "parameter": "event_98764",
+                "gain": "33/28",
+                "raw_event_id": 98764,
+                "timestamp": "143520",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  9
+                ],
+                "head": [
+                  28
+                ],
+                "parameter": "event_98766",
+                "gain": "33/28",
+                "raw_event_id": 98766,
+                "timestamp": "143520",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  25
+                ],
+                "head": [
+                  19
+                ],
+                "parameter": "event_98767",
+                "gain": "33/28",
+                "raw_event_id": 98767,
+                "timestamp": "143520",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  44
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_98769",
+                "gain": "33/28",
+                "raw_event_id": 98769,
+                "timestamp": "143520",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  10
+                ],
+                "head": [
+                  23
+                ],
+                "parameter": "event_98770",
+                "gain": "33/28",
+                "raw_event_id": 98770,
+                "timestamp": "143520",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  42
+                ],
+                "head": [
+                  45
+                ],
+                "parameter": "event_98775",
+                "gain": "33/28",
+                "raw_event_id": 98775,
+                "timestamp": "143520",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  39
+                ],
+                "head": [
+                  38
+                ],
+                "parameter": "event_98782",
+                "gain": "33/28",
+                "raw_event_id": 98782,
+                "timestamp": "143520",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  24
+                ],
+                "head": [
+                  11
+                ],
+                "parameter": "event_98785",
+                "gain": "33/28",
+                "raw_event_id": 98785,
+                "timestamp": "143520",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  31
+                ],
+                "head": [
+                  7
+                ],
+                "parameter": "event_98790",
+                "gain": "33/28",
+                "raw_event_id": 98790,
+                "timestamp": "143520",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  40
+                ],
+                "head": [
+                  41
+                ],
+                "parameter": "event_98791",
+                "gain": "33/28",
+                "raw_event_id": 98791,
+                "timestamp": "143520",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  12
+                ],
+                "head": [
+                  13
+                ],
+                "parameter": "event_98795",
+                "gain": "33/28",
+                "raw_event_id": 98795,
+                "timestamp": "143540",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  27
+                ],
+                "head": [
+                  12
+                ],
+                "parameter": "event_98796",
+                "gain": "33/28",
+                "raw_event_id": 98796,
+                "timestamp": "143540",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  8
+                ],
+                "head": [
+                  48
+                ],
+                "parameter": "event_98797",
+                "gain": "33/28",
+                "raw_event_id": 98797,
+                "timestamp": "143540",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  25
+                ],
+                "head": [
+                  48
+                ],
+                "parameter": "event_98798",
+                "gain": "33/28",
+                "raw_event_id": 98798,
+                "timestamp": "143540",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  48
+                ],
+                "head": [
+                  24
+                ],
+                "parameter": "event_98799",
+                "gain": "33/28",
+                "raw_event_id": 98799,
+                "timestamp": "143540",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  48
+                ],
+                "head": [
+                  21
+                ],
+                "parameter": "event_98800",
+                "gain": "33/28",
+                "raw_event_id": 98800,
+                "timestamp": "143540",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  44
+                ],
+                "head": [
+                  7,
+                  45
+                ],
+                "parameter": "event_98805",
+                "gain": "33/28",
+                "raw_event_id": 98805,
+                "timestamp": "143540",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  22
+                ],
+                "head": [
+                  23
+                ],
+                "parameter": "event_98806",
+                "gain": "33/28",
+                "raw_event_id": 98806,
+                "timestamp": "143540",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  34
+                ],
+                "head": [
+                  30
+                ],
+                "parameter": "event_98809",
+                "gain": "33/28",
+                "raw_event_id": 98809,
+                "timestamp": "143540",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  31
+                ],
+                "head": [
+                  45
+                ],
+                "parameter": "event_98811",
+                "gain": "33/28",
+                "raw_event_id": 98811,
+                "timestamp": "143540",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  38
+                ],
+                "head": [
+                  4
+                ],
+                "parameter": "event_98821",
+                "gain": "33/28",
+                "raw_event_id": 98821,
+                "timestamp": "143540",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  24
+                ],
+                "head": [
+                  11
+                ],
+                "parameter": "event_98824",
+                "gain": "33/28",
+                "raw_event_id": 98824,
+                "timestamp": "143540",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  36
+                ],
+                "head": [
+                  5
+                ],
+                "parameter": "event_98833",
+                "gain": "33/28",
+                "raw_event_id": 98833,
+                "timestamp": "143540",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  2,
+                  37
+                ],
+                "head": [
+                  6
+                ],
+                "parameter": "event_98834",
+                "gain": "33/28",
+                "raw_event_id": 98834,
+                "timestamp": "143540",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  2
+                ],
+                "head": [
+                  42
+                ],
+                "parameter": "event_98836",
+                "gain": "33/28",
+                "raw_event_id": 98836,
+                "timestamp": "143540",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  8
+                ],
+                "head": [
+                  48
+                ],
+                "parameter": "event_98838",
+                "gain": "33/28",
+                "raw_event_id": 98838,
+                "timestamp": "143560",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  48
+                ],
+                "head": [
+                  21
+                ],
+                "parameter": "event_98839",
+                "gain": "33/28",
+                "raw_event_id": 98839,
+                "timestamp": "143560",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  34
+                ],
+                "head": [
+                  29
+                ],
+                "parameter": "event_98842",
+                "gain": "33/28",
+                "raw_event_id": 98842,
+                "timestamp": "143560",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  11
+                ],
+                "head": [
+                  19
+                ],
+                "parameter": "event_98843",
+                "gain": "33/28",
+                "raw_event_id": 98843,
+                "timestamp": "143560",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  45
+                ],
+                "head": [
+                  44
+                ],
+                "parameter": "event_98846",
+                "gain": "33/28",
+                "raw_event_id": 98846,
+                "timestamp": "143560",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  22
+                ],
+                "head": [
+                  23
+                ],
+                "parameter": "event_98848",
+                "gain": "33/28",
+                "raw_event_id": 98848,
+                "timestamp": "143560",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  34
+                ],
+                "head": [
+                  30
+                ],
+                "parameter": "event_98852",
+                "gain": "33/28",
+                "raw_event_id": 98852,
+                "timestamp": "143560",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  7
+                ],
+                "head": [
+                  45
+                ],
+                "parameter": "event_98854",
+                "gain": "33/28",
+                "raw_event_id": 98854,
+                "timestamp": "143560",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  31
+                ],
+                "head": [
+                  45
+                ],
+                "parameter": "event_98855",
+                "gain": "33/28",
+                "raw_event_id": 98855,
+                "timestamp": "143560",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  14
+                ],
+                "head": [
+                  24
+                ],
+                "parameter": "event_98862",
+                "gain": "33/28",
+                "raw_event_id": 98862,
+                "timestamp": "143560",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  2
+                ],
+                "head": [
+                  41
+                ],
+                "parameter": "event_98869",
+                "gain": "33/28",
+                "raw_event_id": 98869,
+                "timestamp": "143560",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  37
+                ],
+                "head": [
+                  6
+                ],
+                "parameter": "event_98872",
+                "gain": "33/28",
+                "raw_event_id": 98872,
+                "timestamp": "143560",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  37
+                ],
+                "head": [
+                  2
+                ],
+                "parameter": "event_98873",
+                "gain": "33/28",
+                "raw_event_id": 98873,
+                "timestamp": "143560",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  27
+                ],
+                "head": [
+                  12
+                ],
+                "parameter": "event_98876",
+                "gain": "33/28",
+                "raw_event_id": 98876,
+                "timestamp": "143580",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  48
+                ],
+                "head": [
+                  21
+                ],
+                "parameter": "event_98878",
+                "gain": "33/28",
+                "raw_event_id": 98878,
+                "timestamp": "143580",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  34
+                ],
+                "head": [
+                  29,
+                  30
+                ],
+                "parameter": "event_98881",
+                "gain": "33/28",
+                "raw_event_id": 98881,
+                "timestamp": "143580",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  11
+                ],
+                "head": [
+                  19
+                ],
+                "parameter": "event_98882",
+                "gain": "33/28",
+                "raw_event_id": 98882,
+                "timestamp": "143580",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  44
+                ],
+                "head": [
+                  42
+                ],
+                "parameter": "event_98885",
+                "gain": "33/28",
+                "raw_event_id": 98885,
+                "timestamp": "143580",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  2
+                ],
+                "head": [
+                  37,
+                  44
+                ],
+                "parameter": "event_98886",
+                "gain": "33/28",
+                "raw_event_id": 98886,
+                "timestamp": "143580",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  8
+                ],
+                "head": [
+                  23
+                ],
+                "parameter": "event_98887",
+                "gain": "33/28",
+                "raw_event_id": 98887,
+                "timestamp": "143580",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  31
+                ],
+                "head": [
+                  45
+                ],
+                "parameter": "event_98890",
+                "gain": "33/28",
+                "raw_event_id": 98890,
+                "timestamp": "143580",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  7
+                ],
+                "head": [
+                  39
+                ],
+                "parameter": "event_98894",
+                "gain": "33/28",
+                "raw_event_id": 98894,
+                "timestamp": "143580",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  39
+                ],
+                "head": [
+                  38
+                ],
+                "parameter": "event_98895",
+                "gain": "33/28",
+                "raw_event_id": 98895,
+                "timestamp": "143580",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  0
+                ],
+                "head": [
+                  4
+                ],
+                "parameter": "event_98899",
+                "gain": "33/28",
+                "raw_event_id": 98899,
+                "timestamp": "143580",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  20
+                ],
+                "head": [
+                  10
+                ],
+                "parameter": "event_98904",
+                "gain": "33/28",
+                "raw_event_id": 98904,
+                "timestamp": "143580",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  26
+                ],
+                "head": [
+                  8
+                ],
+                "parameter": "event_98913",
+                "gain": "33/28",
+                "raw_event_id": 98913,
+                "timestamp": "143580",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  6
+                ],
+                "head": [
+                  42
+                ],
+                "parameter": "event_98915",
+                "gain": "33/28",
+                "raw_event_id": 98915,
+                "timestamp": "143580",
+                "gain_factor": "33/28",
+                "free": true
+              },
+              {
+                "tail": [
+                  2,
+                  37
+                ],
+                "head": [
+                  6
+                ],
+                "parameter": "event_98916",
+                "gain": "33/28",
+                "raw_event_id": 98916,
+                "timestamp": "143580",
+                "gain_factor": "33/28",
+                "free": true
+              }
+            ],
+            [
+              {
+                "tail": [
+                  48
+                ],
+                "head": [
+                  21
+                ],
+                "parameter": "event_98919",
+                "gain": "11/10",
+                "raw_event_id": 98919,
+                "timestamp": "143600",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  9
+                ],
+                "head": [
+                  28
+                ],
+                "parameter": "event_98921",
+                "gain": "11/10",
+                "raw_event_id": 98921,
+                "timestamp": "143600",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  25
+                ],
+                "head": [
+                  19
+                ],
+                "parameter": "event_98923",
+                "gain": "11/10",
+                "raw_event_id": 98923,
+                "timestamp": "143600",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  30
+                ],
+                "head": [
+                  29
+                ],
+                "parameter": "event_98924",
+                "gain": "11/10",
+                "raw_event_id": 98924,
+                "timestamp": "143600",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  44
+                ],
+                "head": [
+                  6
+                ],
+                "parameter": "event_98927",
+                "gain": "11/10",
+                "raw_event_id": 98927,
+                "timestamp": "143600",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  23
+                ],
+                "head": [
+                  16
+                ],
+                "parameter": "event_98928",
+                "gain": "11/10",
+                "raw_event_id": 98928,
+                "timestamp": "143600",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  10
+                ],
+                "head": [
+                  23
+                ],
+                "parameter": "event_98929",
+                "gain": "11/10",
+                "raw_event_id": 98929,
+                "timestamp": "143600",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  23
+                ],
+                "head": [
+                  21
+                ],
+                "parameter": "event_98930",
+                "gain": "11/10",
+                "raw_event_id": 98930,
+                "timestamp": "143600",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  20
+                ],
+                "head": [
+                  23
+                ],
+                "parameter": "event_98931",
+                "gain": "11/10",
+                "raw_event_id": 98931,
+                "timestamp": "143600",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  33
+                ],
+                "head": [
+                  34
+                ],
+                "parameter": "event_98933",
+                "gain": "11/10",
+                "raw_event_id": 98933,
+                "timestamp": "143600",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  34
+                ],
+                "head": [
+                  30
+                ],
+                "parameter": "event_98934",
+                "gain": "11/10",
+                "raw_event_id": 98934,
+                "timestamp": "143600",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  31
+                ],
+                "head": [
+                  45
+                ],
+                "parameter": "event_98936",
+                "gain": "11/10",
+                "raw_event_id": 98936,
+                "timestamp": "143600",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  39
+                ],
+                "head": [
+                  38
+                ],
+                "parameter": "event_98940",
+                "gain": "11/10",
+                "raw_event_id": 98940,
+                "timestamp": "143600",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  46
+                ],
+                "head": [
+                  13
+                ],
+                "parameter": "event_98942",
+                "gain": "11/10",
+                "raw_event_id": 98942,
+                "timestamp": "143600",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  3
+                ],
+                "head": [
+                  24
+                ],
+                "parameter": "event_98945",
+                "gain": "11/10",
+                "raw_event_id": 98945,
+                "timestamp": "143600",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  14
+                ],
+                "head": [
+                  24
+                ],
+                "parameter": "event_98946",
+                "gain": "11/10",
+                "raw_event_id": 98946,
+                "timestamp": "143600",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  22
+                ],
+                "head": [
+                  26
+                ],
+                "parameter": "event_98950",
+                "gain": "11/10",
+                "raw_event_id": 98950,
+                "timestamp": "143600",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  37
+                ],
+                "head": [
+                  2
+                ],
+                "parameter": "event_98955",
+                "gain": "11/10",
+                "raw_event_id": 98955,
+                "timestamp": "143600",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  27
+                ],
+                "head": [
+                  12
+                ],
+                "parameter": "event_98958",
+                "gain": "11/10",
+                "raw_event_id": 98958,
+                "timestamp": "143620",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  48
+                ],
+                "head": [
+                  21
+                ],
+                "parameter": "event_98959",
+                "gain": "11/10",
+                "raw_event_id": 98959,
+                "timestamp": "143620",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  8
+                ],
+                "head": [
+                  9,
+                  28
+                ],
+                "parameter": "event_98960",
+                "gain": "11/10",
+                "raw_event_id": 98960,
+                "timestamp": "143620",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  11
+                ],
+                "head": [
+                  19
+                ],
+                "parameter": "event_98961",
+                "gain": "11/10",
+                "raw_event_id": 98961,
+                "timestamp": "143620",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  45
+                ],
+                "head": [
+                  44
+                ],
+                "parameter": "event_98965",
+                "gain": "11/10",
+                "raw_event_id": 98965,
+                "timestamp": "143620",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  30
+                ],
+                "head": [
+                  29
+                ],
+                "parameter": "event_98966",
+                "gain": "11/10",
+                "raw_event_id": 98966,
+                "timestamp": "143620",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  23
+                ],
+                "head": [
+                  16
+                ],
+                "parameter": "event_98967",
+                "gain": "11/10",
+                "raw_event_id": 98967,
+                "timestamp": "143620",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  10
+                ],
+                "head": [
+                  23
+                ],
+                "parameter": "event_98968",
+                "gain": "11/10",
+                "raw_event_id": 98968,
+                "timestamp": "143620",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  22
+                ],
+                "head": [
+                  23
+                ],
+                "parameter": "event_98969",
+                "gain": "11/10",
+                "raw_event_id": 98969,
+                "timestamp": "143620",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  33
+                ],
+                "head": [
+                  34
+                ],
+                "parameter": "event_98971",
+                "gain": "11/10",
+                "raw_event_id": 98971,
+                "timestamp": "143620",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  9
+                ],
+                "head": [
+                  13
+                ],
+                "parameter": "event_98976",
+                "gain": "11/10",
+                "raw_event_id": 98976,
+                "timestamp": "143620",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  24
+                ],
+                "head": [
+                  11
+                ],
+                "parameter": "event_98979",
+                "gain": "11/10",
+                "raw_event_id": 98979,
+                "timestamp": "143620",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  22
+                ],
+                "head": [
+                  26
+                ],
+                "parameter": "event_98982",
+                "gain": "11/10",
+                "raw_event_id": 98982,
+                "timestamp": "143620",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  9
+                ],
+                "head": [
+                  26
+                ],
+                "parameter": "event_98985",
+                "gain": "11/10",
+                "raw_event_id": 98985,
+                "timestamp": "143620",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  46
+                ],
+                "head": [
+                  27
+                ],
+                "parameter": "event_98987",
+                "gain": "11/10",
+                "raw_event_id": 98987,
+                "timestamp": "143620",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  2
+                ],
+                "head": [
+                  42
+                ],
+                "parameter": "event_98995",
+                "gain": "11/10",
+                "raw_event_id": 98995,
+                "timestamp": "143620",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  2
+                ],
+                "head": [
+                  35
+                ],
+                "parameter": "event_98996",
+                "gain": "11/10",
+                "raw_event_id": 98996,
+                "timestamp": "143620",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  27
+                ],
+                "head": [
+                  12
+                ],
+                "parameter": "event_98998",
+                "gain": "11/10",
+                "raw_event_id": 98998,
+                "timestamp": "143640",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  48
+                ],
+                "head": [
+                  21
+                ],
+                "parameter": "event_98999",
+                "gain": "11/10",
+                "raw_event_id": 98999,
+                "timestamp": "143640",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  9
+                ],
+                "head": [
+                  28
+                ],
+                "parameter": "event_99002",
+                "gain": "11/10",
+                "raw_event_id": 99002,
+                "timestamp": "143640",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  25
+                ],
+                "head": [
+                  17
+                ],
+                "parameter": "event_99003",
+                "gain": "11/10",
+                "raw_event_id": 99003,
+                "timestamp": "143640",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  23
+                ],
+                "head": [
+                  18
+                ],
+                "parameter": "event_99006",
+                "gain": "11/10",
+                "raw_event_id": 99006,
+                "timestamp": "143640",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  23
+                ],
+                "head": [
+                  21
+                ],
+                "parameter": "event_99007",
+                "gain": "11/10",
+                "raw_event_id": 99007,
+                "timestamp": "143640",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  33
+                ],
+                "head": [
+                  34
+                ],
+                "parameter": "event_99011",
+                "gain": "11/10",
+                "raw_event_id": 99011,
+                "timestamp": "143640",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  31
+                ],
+                "head": [
+                  45
+                ],
+                "parameter": "event_99013",
+                "gain": "11/10",
+                "raw_event_id": 99013,
+                "timestamp": "143640",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  45
+                ],
+                "head": [
+                  37
+                ],
+                "parameter": "event_99014",
+                "gain": "11/10",
+                "raw_event_id": 99014,
+                "timestamp": "143640",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  39
+                ],
+                "head": [
+                  38
+                ],
+                "parameter": "event_99017",
+                "gain": "11/10",
+                "raw_event_id": 99017,
+                "timestamp": "143640",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  26
+                ],
+                "head": [
+                  13
+                ],
+                "parameter": "event_99018",
+                "gain": "11/10",
+                "raw_event_id": 99018,
+                "timestamp": "143640",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  9
+                ],
+                "head": [
+                  8
+                ],
+                "parameter": "event_99026",
+                "gain": "11/10",
+                "raw_event_id": 99026,
+                "timestamp": "143640",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  37
+                ],
+                "head": [
+                  6
+                ],
+                "parameter": "event_99028",
+                "gain": "11/10",
+                "raw_event_id": 99028,
+                "timestamp": "143640",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  6
+                ],
+                "head": [
+                  2
+                ],
+                "parameter": "event_99029",
+                "gain": "11/10",
+                "raw_event_id": 99029,
+                "timestamp": "143640",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  37
+                ],
+                "head": [
+                  42
+                ],
+                "parameter": "event_99030",
+                "gain": "11/10",
+                "raw_event_id": 99030,
+                "timestamp": "143640",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  2
+                ],
+                "head": [
+                  42
+                ],
+                "parameter": "event_99033",
+                "gain": "11/10",
+                "raw_event_id": 99033,
+                "timestamp": "143640",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  48
+                ],
+                "head": [
+                  21
+                ],
+                "parameter": "event_99035",
+                "gain": "11/10",
+                "raw_event_id": 99035,
+                "timestamp": "143660",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  9
+                ],
+                "head": [
+                  28
+                ],
+                "parameter": "event_99037",
+                "gain": "11/10",
+                "raw_event_id": 99037,
+                "timestamp": "143660",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  25
+                ],
+                "head": [
+                  19
+                ],
+                "parameter": "event_99039",
+                "gain": "11/10",
+                "raw_event_id": 99039,
+                "timestamp": "143660",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  41
+                ],
+                "head": [
+                  44
+                ],
+                "parameter": "event_99042",
+                "gain": "11/10",
+                "raw_event_id": 99042,
+                "timestamp": "143660",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  23
+                ],
+                "head": [
+                  18
+                ],
+                "parameter": "event_99044",
+                "gain": "11/10",
+                "raw_event_id": 99044,
+                "timestamp": "143660",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  23
+                ],
+                "head": [
+                  21
+                ],
+                "parameter": "event_99045",
+                "gain": "11/10",
+                "raw_event_id": 99045,
+                "timestamp": "143660",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  9
+                ],
+                "head": [
+                  23
+                ],
+                "parameter": "event_99046",
+                "gain": "11/10",
+                "raw_event_id": 99046,
+                "timestamp": "143660",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  22
+                ],
+                "head": [
+                  23
+                ],
+                "parameter": "event_99047",
+                "gain": "11/10",
+                "raw_event_id": 99047,
+                "timestamp": "143660",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  33
+                ],
+                "head": [
+                  34
+                ],
+                "parameter": "event_99050",
+                "gain": "11/10",
+                "raw_event_id": 99050,
+                "timestamp": "143660",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  26
+                ],
+                "head": [
+                  13
+                ],
+                "parameter": "event_99057",
+                "gain": "11/10",
+                "raw_event_id": 99057,
+                "timestamp": "143660",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  7
+                ],
+                "head": [
+                  0
+                ],
+                "parameter": "event_99065",
+                "gain": "11/10",
+                "raw_event_id": 99065,
+                "timestamp": "143660",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  37
+                ],
+                "head": [
+                  2
+                ],
+                "parameter": "event_99066",
+                "gain": "11/10",
+                "raw_event_id": 99066,
+                "timestamp": "143660",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  2
+                ],
+                "head": [
+                  42
+                ],
+                "parameter": "event_99070",
+                "gain": "11/10",
+                "raw_event_id": 99070,
+                "timestamp": "143660",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  27
+                ],
+                "head": [
+                  12
+                ],
+                "parameter": "event_99071",
+                "gain": "11/10",
+                "raw_event_id": 99071,
+                "timestamp": "143680",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  48
+                ],
+                "head": [
+                  21
+                ],
+                "parameter": "event_99072",
+                "gain": "11/10",
+                "raw_event_id": 99072,
+                "timestamp": "143680",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  48
+                ],
+                "head": [
+                  22
+                ],
+                "parameter": "event_99073",
+                "gain": "11/10",
+                "raw_event_id": 99073,
+                "timestamp": "143680",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  11
+                ],
+                "head": [
+                  19
+                ],
+                "parameter": "event_99077",
+                "gain": "11/10",
+                "raw_event_id": 99077,
+                "timestamp": "143680",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  25
+                ],
+                "head": [
+                  19
+                ],
+                "parameter": "event_99078",
+                "gain": "11/10",
+                "raw_event_id": 99078,
+                "timestamp": "143680",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  0
+                ],
+                "head": [
+                  44
+                ],
+                "parameter": "event_99082",
+                "gain": "11/10",
+                "raw_event_id": 99082,
+                "timestamp": "143680",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  9
+                ],
+                "head": [
+                  23
+                ],
+                "parameter": "event_99084",
+                "gain": "11/10",
+                "raw_event_id": 99084,
+                "timestamp": "143680",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  22
+                ],
+                "head": [
+                  23
+                ],
+                "parameter": "event_99085",
+                "gain": "11/10",
+                "raw_event_id": 99085,
+                "timestamp": "143680",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  33
+                ],
+                "head": [
+                  34
+                ],
+                "parameter": "event_99089",
+                "gain": "11/10",
+                "raw_event_id": 99089,
+                "timestamp": "143680",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  39
+                ],
+                "head": [
+                  0
+                ],
+                "parameter": "event_99095",
+                "gain": "11/10",
+                "raw_event_id": 99095,
+                "timestamp": "143680",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  3
+                ],
+                "head": [
+                  11
+                ],
+                "parameter": "event_99106",
+                "gain": "11/10",
+                "raw_event_id": 99106,
+                "timestamp": "143680",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  37
+                ],
+                "head": [
+                  2,
+                  42
+                ],
+                "parameter": "event_99109",
+                "gain": "11/10",
+                "raw_event_id": 99109,
+                "timestamp": "143680",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  48
+                ],
+                "head": [
+                  21
+                ],
+                "parameter": "event_99112",
+                "gain": "11/10",
+                "raw_event_id": 99112,
+                "timestamp": "143700",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  11
+                ],
+                "head": [
+                  19
+                ],
+                "parameter": "event_99116",
+                "gain": "11/10",
+                "raw_event_id": 99116,
+                "timestamp": "143700",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  31,
+                  40
+                ],
+                "head": [
+                  44
+                ],
+                "parameter": "event_99120",
+                "gain": "11/10",
+                "raw_event_id": 99120,
+                "timestamp": "143700",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  22
+                ],
+                "head": [
+                  23
+                ],
+                "parameter": "event_99123",
+                "gain": "11/10",
+                "raw_event_id": 99123,
+                "timestamp": "143700",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  38
+                ],
+                "head": [
+                  4
+                ],
+                "parameter": "event_99131",
+                "gain": "11/10",
+                "raw_event_id": 99131,
+                "timestamp": "143700",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  2
+                ],
+                "head": [
+                  40
+                ],
+                "parameter": "event_99141",
+                "gain": "11/10",
+                "raw_event_id": 99141,
+                "timestamp": "143700",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  3
+                ],
+                "head": [
+                  11
+                ],
+                "parameter": "event_99142",
+                "gain": "11/10",
+                "raw_event_id": 99142,
+                "timestamp": "143700",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  27
+                ],
+                "head": [
+                  8
+                ],
+                "parameter": "event_99143",
+                "gain": "11/10",
+                "raw_event_id": 99143,
+                "timestamp": "143700",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  37
+                ],
+                "head": [
+                  6
+                ],
+                "parameter": "event_99145",
+                "gain": "11/10",
+                "raw_event_id": 99145,
+                "timestamp": "143700",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  37
+                ],
+                "head": [
+                  42
+                ],
+                "parameter": "event_99146",
+                "gain": "11/10",
+                "raw_event_id": 99146,
+                "timestamp": "143700",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  48
+                ],
+                "head": [
+                  21
+                ],
+                "parameter": "event_99148",
+                "gain": "11/10",
+                "raw_event_id": 99148,
+                "timestamp": "143720",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  9
+                ],
+                "head": [
+                  28
+                ],
+                "parameter": "event_99149",
+                "gain": "11/10",
+                "raw_event_id": 99149,
+                "timestamp": "143720",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  11
+                ],
+                "head": [
+                  19
+                ],
+                "parameter": "event_99150",
+                "gain": "11/10",
+                "raw_event_id": 99150,
+                "timestamp": "143720",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  23
+                ],
+                "head": [
+                  21
+                ],
+                "parameter": "event_99155",
+                "gain": "11/10",
+                "raw_event_id": 99155,
+                "timestamp": "143720",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  9
+                ],
+                "head": [
+                  23
+                ],
+                "parameter": "event_99156",
+                "gain": "11/10",
+                "raw_event_id": 99156,
+                "timestamp": "143720",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  30
+                ],
+                "head": [
+                  33,
+                  34
+                ],
+                "parameter": "event_99159",
+                "gain": "11/10",
+                "raw_event_id": 99159,
+                "timestamp": "143720",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  24
+                ],
+                "head": [
+                  46
+                ],
+                "parameter": "event_99168",
+                "gain": "11/10",
+                "raw_event_id": 99168,
+                "timestamp": "143720",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  27
+                ],
+                "head": [
+                  8
+                ],
+                "parameter": "event_99173",
+                "gain": "11/10",
+                "raw_event_id": 99173,
+                "timestamp": "143720",
+                "gain_factor": "11/10",
+                "free": true
+              },
+              {
+                "tail": [
+                  27
+                ],
+                "head": [
+                  12
+                ],
+                "parameter": "event_99177",
+                "gain": "11/10",
+                "raw_event_id": 99177,
+                "timestamp": "143740",
+                "gain_factor": "11/10",
+                "free": true
+              }
+            ]
+          ],
+          "durations": [
+            "38/33",
+            "12/11",
+            "28/33",
+            "10/11"
+          ],
+          "drivers": [
+            10,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            20,
+            23,
+            25,
+            26,
+            27,
+            28,
+            32,
+            36,
+            48,
+            49
+          ],
+          "metadata": {
+            "occurrence_parameter_scale": "inverse_dwell",
+            "source": "empirical",
+            "dataset": "ep_contact-primary-school_n50_q3_uniform_partition",
+            "provenance": {
+              "path": "/home/qiyimeng/workspace/Switching_Hypergraph_V17/dataset/contact-primary-school.tar.gz",
+              "sha256": "61586d1f66c00a55f084c072266ebb3bfc5de4cb30672ec535264d3bdf009e26",
+              "selection": "archive_precedence",
+              "streams": {
+                "nverts.txt": "contact-primary-school/contact-primary-school-nverts.txt",
+                "simplices.txt": "contact-primary-school/contact-primary-school-simplices.txt",
+                "times.txt": "contact-primary-school/contact-primary-school-times.txt"
+              },
+              "dataset": "contact-primary-school",
+              "source_family": "contact-primary-school"
+            },
+            "audit": {
+              "interaction_nodes": 49,
+              "isolated_state_nodes": 1,
+              "interaction_retention": 1.0,
+              "raw_events": 400,
+              "raw_nodes": 50,
+              "state_nodes": 50,
+              "induced_core_k": null,
+              "induced_core_policy": "explicit_node_induced_complete_interactions",
+              "interaction_occurrences": 400,
+              "dropped_outside_core_events": 0,
+              "noninteraction_observation_ids": [],
+              "group_size_histogram": {
+                "2": 373,
+                "3": 26,
+                "4": 1
+              },
+              "all_nodes_preserved": false,
+              "all_observations_preserved": false,
+              "duplicates_preserved": true,
+              "core_members_retained_even_if_isolated": true,
+              "time_ties_split": false
+            },
+            "source_family": "contact-primary-school",
+            "model_node_labels": [
+              "3",
+              "4",
+              "5",
+              "9",
+              "17",
+              "19",
+              "71",
+              "80",
+              "81",
+              "101",
+              "102",
+              "120",
+              "124",
+              "125",
+              "129",
+              "130",
+              "133",
+              "134",
+              "135",
+              "136",
+              "137",
+              "140",
+              "141",
+              "142",
+              "145",
+              "146",
+              "147",
+              "157",
+              "158",
+              "160",
+              "163",
+              "164",
+              "167",
+              "174",
+              "176",
+              "177",
+              "179",
+              "184",
+              "186",
+              "187",
+              "188",
+              "190",
+              "191",
+              "192",
+              "193",
+              "194",
+              "195",
+              "199",
+              "210",
+              "240"
+            ],
+            "node_label_semantics": "source_event_node_ids",
+            "window_event_ids": [
+              [
+                98001,
+                98003,
+                98006,
+                98011,
+                98016,
+                98017,
+                98019,
+                98026,
+                98029,
+                98031,
+                98032,
+                98038,
+                98041,
+                98054,
+                98055,
+                98059,
+                98066,
+                98070,
+                98082,
+                98085,
+                98095,
+                98097,
+                98102,
+                98103,
+                98104,
+                98109,
+                98111,
+                98116,
+                98117,
+                98118,
+                98123,
+                98124,
+                98125,
+                98129,
+                98130,
+                98131,
+                98134,
+                98137,
+                98138,
+                98141,
+                98143,
+                98144,
+                98145,
+                98153,
+                98154,
+                98157,
+                98161,
+                98162,
+                98163,
+                98164,
+                98166,
+                98171,
+                98175,
+                98177,
+                98180,
+                98185,
+                98187,
+                98188,
+                98194,
+                98196,
+                98198,
+                98199,
+                98201,
+                98206,
+                98231,
+                98232,
+                98233,
+                98234,
+                98235,
+                98237,
+                98240,
+                98244,
+                98248,
+                98257,
+                98266,
+                98267,
+                98269,
+                98270,
+                98271,
+                98278,
+                98282,
+                98283,
+                98301,
+                98302,
+                98306,
+                98309,
+                98310,
+                98312,
+                98320,
+                98321,
+                98339,
+                98340,
+                98341,
+                98344,
+                98346,
+                98348
+              ],
+              [
+                98351,
+                98359,
+                98378,
+                98379,
+                98380,
+                98384,
+                98386,
+                98388,
+                98390,
+                98392,
+                98395,
+                98399,
+                98402,
+                98403,
+                98407,
+                98417,
+                98421,
+                98425,
+                98426,
+                98427,
+                98429,
+                98433,
+                98434,
+                98443,
+                98445,
+                98446,
+                98450,
+                98451,
+                98452,
+                98453,
+                98454,
+                98456,
+                98460,
+                98461,
+                98462,
+                98464,
+                98478,
+                98479,
+                98480,
+                98484,
+                98485,
+                98486,
+                98487,
+                98489,
+                98494,
+                98495,
+                98497,
+                98502,
+                98503,
+                98506,
+                98507,
+                98512,
+                98513,
+                98514,
+                98515,
+                98516,
+                98523,
+                98524,
+                98532,
+                98533,
+                98535,
+                98536,
+                98537,
+                98538,
+                98539,
+                98543,
+                98544,
+                98545,
+                98547,
+                98552,
+                98553,
+                98554,
+                98564,
+                98576,
+                98577,
+                98581,
+                98582,
+                98584,
+                98585,
+                98587,
+                98592,
+                98593,
+                98597,
+                98598,
+                98606,
+                98607,
+                98609,
+                98610,
+                98616,
+                98618,
+                98619,
+                98620,
+                98624,
+                98628,
+                98629,
+                98630,
+                98636,
+                98640,
+                98641,
+                98643,
+                98644,
+                98648,
+                98649,
+                98651,
+                98652
+              ],
+              [
+                98654,
+                98658,
+                98661,
+                98662,
+                98663,
+                98664,
+                98665,
+                98670,
+                98671,
+                98673,
+                98674,
+                98676,
+                98682,
+                98684,
+                98687,
+                98691,
+                98692,
+                98693,
+                98694,
+                98695,
+                98705,
+                98706,
+                98707,
+                98708,
+                98710,
+                98716,
+                98718,
+                98719,
+                98722,
+                98723,
+                98724,
+                98725,
+                98727,
+                98728,
+                98729,
+                98730,
+                98731,
+                98732,
+                98733,
+                98736,
+                98737,
+                98742,
+                98745,
+                98748,
+                98751,
+                98756,
+                98757,
+                98759,
+                98761,
+                98762,
+                98763,
+                98764,
+                98766,
+                98767,
+                98769,
+                98770,
+                98775,
+                98782,
+                98785,
+                98790,
+                98791,
+                98795,
+                98796,
+                98797,
+                98798,
+                98799,
+                98800,
+                98805,
+                98806,
+                98809,
+                98811,
+                98821,
+                98824,
+                98833,
+                98834,
+                98836,
+                98838,
+                98839,
+                98842,
+                98843,
+                98846,
+                98848,
+                98852,
+                98854,
+                98855,
+                98862,
+                98869,
+                98872,
+                98873,
+                98876,
+                98878,
+                98881,
+                98882,
+                98885,
+                98886,
+                98887,
+                98890,
+                98894,
+                98895,
+                98899,
+                98904,
+                98913,
+                98915,
+                98916
+              ],
+              [
+                98919,
+                98921,
+                98923,
+                98924,
+                98927,
+                98928,
+                98929,
+                98930,
+                98931,
+                98933,
+                98934,
+                98936,
+                98940,
+                98942,
+                98945,
+                98946,
+                98950,
+                98955,
+                98958,
+                98959,
+                98960,
+                98961,
+                98965,
+                98966,
+                98967,
+                98968,
+                98969,
+                98971,
+                98976,
+                98979,
+                98982,
+                98985,
+                98987,
+                98995,
+                98996,
+                98998,
+                98999,
+                99002,
+                99003,
+                99006,
+                99007,
+                99011,
+                99013,
+                99014,
+                99017,
+                99018,
+                99026,
+                99028,
+                99029,
+                99030,
+                99033,
+                99035,
+                99037,
+                99039,
+                99042,
+                99044,
+                99045,
+                99046,
+                99047,
+                99050,
+                99057,
+                99065,
+                99066,
+                99070,
+                99071,
+                99072,
+                99073,
+                99077,
+                99078,
+                99082,
+                99084,
+                99085,
+                99089,
+                99095,
+                99106,
+                99109,
+                99112,
+                99116,
+                99120,
+                99123,
+                99131,
+                99141,
+                99142,
+                99143,
+                99145,
+                99146,
+                99148,
+                99149,
+                99150,
+                99155,
+                99156,
+                99159,
+                99168,
+                99173,
+                99177
+              ]
+            ],
+            "orientation_law": "uniform_partition",
+            "orientation_seed": 18117863605589156381,
+            "orientation_is_observed": false,
+            "role_persistence": "stable_within_group",
+            "parameter_family": "independent_occurrence_parameters; declared_positive_realization",
+            "binning": "event_count_physical",
+            "boundaries": [
+              "143080",
+              "143270",
+              "143450",
+              "143590",
+              "143740"
+            ],
+            "exposure": "integrated_occurrence_one",
+            "event_count_basis": "retained_complete_interactions",
+            "noninteraction_policy": "retain_observations",
+            "window_semantics": "all_assigned_interactions_active_for_entire_model_window",
+            "total_duration": "4"
+          },
+          "schema": "paper_e1_e6_full_state_v2"
+        },
+        "record": {
+          "case_sha256": "51b1b1f7d9040fa57a532e812cb832c2fd9b9eb6c80426f7c7d94edc6b328a2f",
+          "n": 50,
+          "drivers": [
+            10,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            20,
+            23,
+            25,
+            26,
+            27,
+            28,
+            32,
+            36,
+            48,
+            49
+          ],
+          "rho_lower": 38,
+          "rho_upper": 49,
+          "necessary": {
+            "rho_upper": 49,
+            "activation": [
+              [
+                7,
+                8,
+                9,
+                10,
+                11,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                30,
+                32,
+                36,
+                43,
+                47,
+                48,
+                49
+              ],
+              [
+                3,
+                7,
+                8,
+                9,
+                10,
+                11,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                32,
+                36,
+                43,
+                47,
+                48,
+                49
+              ],
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                36,
+                37,
+                38,
+                39,
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                48,
+                49
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                48,
+                49
+              ]
+            ],
+            "active_incidence_rank": 32,
+            "active_columns": 93,
+            "scope": "fixed_realization_all_admissible_controls"
+          },
+          "upper_proof_kind": "graph_screen",
+          "certificates": [
+            {
+              "kind": "within_window_kalman",
+              "case_sha256": "51b1b1f7d9040fa57a532e812cb832c2fd9b9eb6c80426f7c7d94edc6b328a2f",
+              "rank_lower": 38,
+              "R": [],
+              "suffix": 0,
+              "best_window_offset": 2,
+              "full_state_n": 50,
+              "scope": "fixed_duration_dimension_lower_bound"
+            }
+          ],
+          "failures": [
+            {
+              "module": "dag",
+              "status": "not_applicable",
+              "error": "snapshot has a directed dependency cycle"
+            },
+            {
+              "module": "clamp",
+              "status": "unresolved",
+              "error": "cooperative_wall_time"
+            },
+            {
+              "module": "nonlinear",
+              "status": "witness_unresolved",
+              "error": "cooperative_wall_time"
+            },
+            {
+              "module": "nonlinear",
+              "status": "unresolved",
+              "error": "cooperative_wall_time"
+            }
+          ],
+          "status": "certified_inaccessible",
+          "invariants": {
+            "rho_upper": 50,
+            "degree_searched": 1,
+            "linear_independent_constraints": 0,
+            "scope": "exact_common_linear_first_integrals_via_left_kernel_dimension"
+          }
+        }
+      }
+    ],
+    "scope": "point",
+    "upper_proof": "screen"
+  }
+}

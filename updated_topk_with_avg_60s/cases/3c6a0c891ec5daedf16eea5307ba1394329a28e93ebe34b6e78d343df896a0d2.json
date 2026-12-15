@@ -1,0 +1,356 @@
+{
+  "n": 20,
+  "node_ids": [
+    132,
+    225,
+    310,
+    429,
+    449,
+    1499,
+    1506,
+    1535,
+    1537,
+    1557,
+    1573,
+    1575,
+    1599,
+    1615,
+    1625,
+    1627,
+    1630,
+    1632,
+    1643,
+    1650
+  ],
+  "snapshots": [
+    [
+      {
+        "tail": [
+          3
+        ],
+        "head": [
+          8
+        ],
+        "parameter": "event_181377",
+        "gain": "18/13",
+        "raw_event_id": 181377,
+        "timestamp": "724931",
+        "gain_factor": "18/13",
+        "free": true
+      },
+      {
+        "tail": [
+          3
+        ],
+        "head": [
+          8
+        ],
+        "parameter": "event_224977",
+        "gain": "18/13",
+        "raw_event_id": 224977,
+        "timestamp": "724935",
+        "gain_factor": "18/13",
+        "free": true
+      },
+      {
+        "tail": [
+          19
+        ],
+        "head": [
+          5
+        ],
+        "parameter": "event_225025",
+        "gain": "18/13",
+        "raw_event_id": 225025,
+        "timestamp": "724937",
+        "gain_factor": "18/13",
+        "free": true
+      }
+    ],
+    [
+      {
+        "tail": [
+          5,
+          7
+        ],
+        "head": [
+          9
+        ],
+        "parameter": "event_225028",
+        "gain": "18/7",
+        "raw_event_id": 225028,
+        "timestamp": "724938",
+        "gain_factor": "18/7",
+        "free": true
+      },
+      {
+        "tail": [
+          14
+        ],
+        "head": [
+          6,
+          12,
+          15,
+          17
+        ],
+        "parameter": "event_225044",
+        "gain": "18/7",
+        "raw_event_id": 225044,
+        "timestamp": "724938",
+        "gain_factor": "18/7",
+        "free": true
+      },
+      {
+        "tail": [
+          1
+        ],
+        "head": [
+          4
+        ],
+        "parameter": "event_225050",
+        "gain": "18/7",
+        "raw_event_id": 225050,
+        "timestamp": "724939",
+        "gain_factor": "18/7",
+        "free": true
+      },
+      {
+        "tail": [
+          18
+        ],
+        "head": [
+          2
+        ],
+        "parameter": "event_225071",
+        "gain": "18/7",
+        "raw_event_id": 225071,
+        "timestamp": "724939",
+        "gain_factor": "18/7",
+        "free": true
+      },
+      {
+        "tail": [
+          1
+        ],
+        "head": [
+          4
+        ],
+        "parameter": "event_225072",
+        "gain": "18/7",
+        "raw_event_id": 225072,
+        "timestamp": "724939",
+        "gain_factor": "18/7",
+        "free": true
+      }
+    ],
+    [
+      {
+        "tail": [
+          15
+        ],
+        "head": [
+          18
+        ],
+        "parameter": "event_225091",
+        "gain": "18/17",
+        "raw_event_id": 225091,
+        "timestamp": "724943",
+        "gain_factor": "18/17",
+        "free": true
+      },
+      {
+        "tail": [
+          10
+        ],
+        "head": [
+          14,
+          15
+        ],
+        "parameter": "event_225126",
+        "gain": "18/17",
+        "raw_event_id": 225126,
+        "timestamp": "724949",
+        "gain_factor": "18/17",
+        "free": true
+      }
+    ],
+    [
+      {
+        "tail": [
+          3,
+          5,
+          8,
+          10
+        ],
+        "head": [
+          16
+        ],
+        "parameter": "event_225134",
+        "gain": "18/35",
+        "raw_event_id": 225134,
+        "timestamp": "724950",
+        "gain_factor": "18/35",
+        "free": true
+      },
+      {
+        "tail": [
+          16
+        ],
+        "head": [
+          1
+        ],
+        "parameter": "event_221755",
+        "gain": "18/35",
+        "raw_event_id": 221755,
+        "timestamp": "724964",
+        "gain_factor": "18/35",
+        "free": true
+      },
+      {
+        "tail": [
+          8
+        ],
+        "head": [
+          0
+        ],
+        "parameter": "event_221760",
+        "gain": "18/35",
+        "raw_event_id": 221760,
+        "timestamp": "724965",
+        "gain_factor": "18/35",
+        "free": true
+      },
+      {
+        "tail": [
+          13
+        ],
+        "head": [
+          0,
+          2,
+          11
+        ],
+        "parameter": "event_221813",
+        "gain": "18/35",
+        "raw_event_id": 221813,
+        "timestamp": "724967",
+        "gain_factor": "18/35",
+        "free": true
+      }
+    ]
+  ],
+  "durations": [
+    "13/18",
+    "7/18",
+    "17/18",
+    "35/18"
+  ],
+  "drivers": [],
+  "metadata": {
+    "occurrence_parameter_scale": "inverse_dwell",
+    "source": "empirical",
+    "dataset": "ep_congress-bills_n20_q2_uniform_partition",
+    "provenance": {
+      "path": "/home/qiyimeng/workspace/Switching_Hypergraph_V17/dataset/congress-bills.tar.gz",
+      "sha256": "e5a43bcc2815f86c96e8f6e64802bdcb19adcfd630106aba91b282eb746049cf",
+      "selection": "archive_precedence",
+      "streams": {
+        "nverts.txt": "congress-bills/congress-bills-nverts.txt",
+        "simplices.txt": "congress-bills/congress-bills-simplices.txt",
+        "times.txt": "congress-bills/congress-bills-times.txt"
+      },
+      "dataset": "congress-bills",
+      "source_family": "congress-bills"
+    },
+    "audit": {
+      "interaction_nodes": 20,
+      "isolated_state_nodes": 0,
+      "interaction_retention": 1.0,
+      "raw_events": 14,
+      "raw_nodes": 20,
+      "state_nodes": 20,
+      "induced_core_k": null,
+      "induced_core_policy": "explicit_node_induced_complete_interactions",
+      "interaction_occurrences": 14,
+      "dropped_outside_core_events": 0,
+      "noninteraction_observation_ids": [],
+      "group_size_histogram": {
+        "2": 9,
+        "3": 2,
+        "5": 2,
+        "4": 1
+      },
+      "all_nodes_preserved": false,
+      "all_observations_preserved": false,
+      "duplicates_preserved": true,
+      "core_members_retained_even_if_isolated": true,
+      "time_ties_split": false
+    },
+    "source_family": "congress-bills",
+    "model_node_labels": [
+      "132",
+      "225",
+      "310",
+      "429",
+      "449",
+      "1499",
+      "1506",
+      "1535",
+      "1537",
+      "1557",
+      "1573",
+      "1575",
+      "1599",
+      "1615",
+      "1625",
+      "1627",
+      "1630",
+      "1632",
+      "1643",
+      "1650"
+    ],
+    "node_label_semantics": "source_event_node_ids",
+    "window_event_ids": [
+      [
+        181377,
+        224977,
+        225025
+      ],
+      [
+        225028,
+        225044,
+        225050,
+        225071,
+        225072
+      ],
+      [
+        225091,
+        225126
+      ],
+      [
+        225134,
+        221755,
+        221760,
+        221813
+      ]
+    ],
+    "orientation_law": "uniform_partition",
+    "orientation_seed": 590883782469529697,
+    "orientation_is_observed": false,
+    "role_persistence": "stable_within_group",
+    "parameter_family": "independent_occurrence_parameters; declared_positive_realization",
+    "binning": "event_count_physical",
+    "boundaries": [
+      "724931",
+      "1449875/2",
+      "724941",
+      "1449899/2",
+      "724967"
+    ],
+    "exposure": "integrated_occurrence_one",
+    "event_count_basis": "retained_complete_interactions",
+    "noninteraction_policy": "retain_observations",
+    "window_semantics": "all_assigned_interactions_active_for_entire_model_window",
+    "total_duration": "4"
+  },
+  "schema": "paper_e1_e6_full_state_v2"
+}

@@ -1,0 +1,9 @@
+metric,scope,planned_cases,verified_cases,mean_rho_lower_pct,mean_rho_upper_pct,full_rank_rate_pct,possible_full_rank_rate_pct,exact_rate_pct,paired_vs_union_hyperdegree_cases,gain_vs_union_hyperdegree_lower_pp,gain_vs_union_hyperdegree_upper_pp,paired_vs_thac_static_cases,gain_vs_thac_static_lower_pp,gain_vs_thac_static_upper_pp,paired_vs_random_cases,gain_vs_random_lower_pp,gain_vs_random_upper_pp
+thac_forward,point,156,139,87.693,90.0192,13.6691,23.741,71.9424,139,5.8489,10.223,139,-1.0911,4.1607,139,5.8198,11.893
+thac_static,point,156,139,85.8345,88.8082,10.0719,15.1079,71.223,139,3.9904,9.012,139,0.0,0.0,139,3.9613,10.682
+net_exposure,point,156,139,85.3717,86.8106,12.2302,12.9496,83.4532,139,3.5276,7.0144,139,-3.4365,0.976,139,3.4985,8.6844
+temporal_broadcast_ratio,point,156,139,85.2878,86.7746,9.3525,10.7914,84.1727,139,3.4436,6.9784,139,-3.5204,0.94,139,3.4146,8.6484
+union_hyperdegree,point,156,139,79.7962,81.8441,2.1583,7.1942,76.259,139,0.0,0.0,139,-9.012,-3.9904,139,-2.077,3.7179
+temporal_closeness,point,156,139,78.789,81.7026,3.5971,8.6331,71.9424,139,-2.9832,1.8345,139,-9.9472,-4.2038,139,-3.0842,3.5764
+random,point,156,139,78.1262,81.8732,5.2158,11.3309,72.1223,139,-3.7179,2.077,139,-10.682,-3.9613,139,0.0,0.0
+activation_closeness,point,156,139,77.9592,81.7146,2.1583,9.3525,79.1367,139,-3.8849,1.9185,139,-10.8489,-4.1199,139,-3.914,3.5884

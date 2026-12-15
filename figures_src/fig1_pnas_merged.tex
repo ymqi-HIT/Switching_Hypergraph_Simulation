@@ -1,12 +1,12 @@
 \documentclass[10pt]{article}
-\usepackage[paperwidth=184mm,paperheight=98mm,margin=2.5mm]{geometry}
+\usepackage[paperwidth=184mm,paperheight=100mm,margin=2.5mm]{geometry}
 \usepackage{tikz}
 \pagestyle{empty}
 \usepackage{amsmath,amssymb}
 \usepackage{mathptmx}
 \usetikzlibrary{arrows.meta,calc,positioning}
 
-% Exact PNAS palette anchored to Fig. 2 (Dong algorithm benchmark)
+% Exact PNAS palette anchored to Fig. 4
 \definecolor{pnasnavy}{HTML}{1B4965}
 \definecolor{pnasblue}{HTML}{3B7EA1}
 \definecolor{pnasbluebg}{HTML}{EAF3F8}
@@ -26,12 +26,12 @@
     font=\rmfamily,
     drv/.style={circle,draw=pnasnavy,fill=pnasbluebg,line width=0.85pt,double=white,double distance=1.1pt,minimum size=5.2mm,inner sep=0pt,font=\scriptsize\bfseries,text=pnasnavy},
     act/.style={circle,draw=pnasink,fill=white,line width=0.8pt,minimum size=5.0mm,inner sep=0pt,font=\scriptsize\bfseries,text=pnasink},
-    rest/.style={circle,draw=pnasmuted,fill=white,densely dashed,line width=0.65pt,minimum size=5.0mm,inner sep=0pt,font=\scriptsize,text=pnasmuted},
+    zero/.style={circle,draw=pnasmuted,fill=white,densely dashed,line width=0.65pt,minimum size=5.0mm,inner sep=0pt,font=\scriptsize,text=pnasmuted},
     lock/.style={circle,draw=pnasred,fill=pnasredbg,line width=0.8pt,minimum size=5.0mm,inner sep=0pt,font=\scriptsize\bfseries,text=pnasred},
-    sm_drv/.style={circle,draw=pnasnavy,fill=pnasbluebg,line width=0.75pt,double=white,double distance=0.85pt,minimum size=4.1mm,inner sep=0pt,font=\tiny\bfseries,text=pnasnavy},
-    sm_act/.style={circle,draw=pnasink,fill=white,line width=0.7pt,minimum size=4.0mm,inner sep=0pt,font=\tiny\bfseries,text=pnasink},
-    sm_rest/.style={circle,draw=pnasmuted,fill=white,densely dashed,line width=0.6pt,minimum size=4.0mm,inner sep=0pt,font=\tiny,text=pnasmuted},
-    sm_lock/.style={circle,draw=pnasred,fill=pnasredbg,line width=0.7pt,minimum size=4.0mm,inner sep=0pt,font=\tiny\bfseries,text=pnasred},
+    sm_drv/.style={circle,draw=pnasnavy,fill=pnasbluebg,line width=0.75pt,double=white,double distance=0.85pt,minimum size=4.4mm,inner sep=0pt,font=\scriptsize\bfseries,text=pnasnavy},
+    sm_act/.style={circle,draw=pnasink,fill=white,line width=0.7pt,minimum size=4.3mm,inner sep=0pt,font=\scriptsize\bfseries,text=pnasink},
+    sm_zero/.style={circle,draw=pnasmuted,fill=white,densely dashed,line width=0.65pt,minimum size=4.3mm,inner sep=0pt,font=\scriptsize,text=pnasmuted},
+    sm_lock/.style={circle,draw=pnasred,fill=pnasredbg,line width=0.7pt,minimum size=4.3mm,inner sep=0pt,font=\scriptsize\bfseries,text=pnasred},
     inarr/.style={-{Stealth[length=4.2pt,width=3.2pt]},draw=pnasnavy,line width=0.85pt},
     bluearr/.style={-{Stealth[length=4.2pt,width=3.2pt]},draw=pnasblue,line width=0.95pt},
     redarr/.style={-{Stealth[length=4.2pt,width=3.2pt]},draw=pnasred,line width=0.95pt},
@@ -40,12 +40,12 @@
 ]
 
 % ============================================================================
-% PANEL A: Switching polynomial hypergraph dynamics (open PNAS layout, no cards)
+% PANEL A: Switching polynomial hypergraph dynamics
 % ============================================================================
 \node[anchor=west,font=\normalsize\bfseries,text=pnasink] at (-0.35, 4.35) {A};
 \node[anchor=west,font=\small\bfseries,text=pnasink] at (0.15, 4.35) {Switching polynomial hypergraph dynamics};
 
-% Column headers (open typography, zero gray banner boxes)
+% Column headers
 \node[anchor=west,font=\footnotesize\bfseries,text=pnasnavy] at (0.20, 3.82) {$\mathcal{H}_1$};
 \node[anchor=west,font=\scriptsize,text=pnasslate] at (0.72, 3.82) {Multi-tail interaction};
 
@@ -59,7 +59,7 @@
 \draw[pnasrule,densely dotted,line width=0.7pt] (5.55, 0.95) -- (5.55, 4.02);
 \draw[pnasrule,densely dotted,line width=0.7pt] (11.25, 0.95) -- (11.25, 4.02);
 
-% --- Window H_1 (x in [0.2, 5.2]) ---
+% --- Window H_1 ---
 \fill[pnasbluebg,opacity=0.85,rounded corners=9pt]
   (0.92, 3.45) -- (3.12, 2.95) -- (3.12, 2.18) -- (0.92, 1.75) -- cycle;
 \draw[pnasblue,opacity=0.65,line width=0.7pt,rounded corners=9pt]
@@ -69,8 +69,8 @@
 \node[drv]  (h1n1) at (1.35, 3.05) {1};
 \node[drv]  (h1n2) at (1.35, 2.12) {2};
 \node[act]  (h1n3) at (2.75, 2.58) {3};
-\node[rest] (h1n4) at (4.45, 3.05) {4};
-\node[rest] (h1n5) at (4.45, 2.12) {5};
+\node[zero] (h1n4) at (4.45, 3.05) {4};
+\node[zero] (h1n5) at (4.45, 2.12) {5};
 
 \draw[inarr] (0.50, 3.05) -- (h1n1);
 \draw[inarr] (0.50, 2.12) -- (h1n2);
@@ -85,7 +85,7 @@
 
 \node[font=\scriptsize,text=pnasink] at (2.70, 1.38) {$\dot{x}_3 = \theta_1 x_1 x_2$};
 
-% --- Window H_2 (x in [5.9, 10.9]) ---
+% --- Window H_2 ---
 \fill[pnasredbg,opacity=0.85,rounded corners=9pt]
   (6.65, 1.76) -- (8.10, 2.92) -- (10.52, 3.45) -- (10.52, 1.75) -- cycle;
 \draw[pnasred,opacity=0.65,line width=0.7pt,rounded corners=9pt]
@@ -112,7 +112,7 @@
 
 \node[font=\scriptsize,text=pnasink] at (8.40, 1.38) {$\dot{x}_4 = \dot{x}_5 = \theta_2 x_2 x_3$};
 
-% --- Window H_3 (x in [11.6, 16.6]) ---
+% --- Window H_3 ---
 \fill[pnasamberbg,opacity=0.90,rounded corners=9pt]
   (13.62, 2.95) -- (16.22, 3.45) -- (16.22, 1.75) -- (13.62, 2.18) -- cycle;
 \draw[pnasamber,opacity=0.75,line width=0.75pt,rounded corners=9pt]
@@ -148,14 +148,14 @@
 \node[fill=white,inner sep=2pt,font=\footnotesize,text=pnasslate] at (8.40, 0.78) {$\tau_2$};
 \node[fill=white,inner sep=2pt,font=\footnotesize,text=pnasslate] at (13.92, 0.78) {$\tau_3$};
 
-% --- Compact Single-Line Legend for Panel A (3-color hyperedge hull swatches) ---
+% --- Compact Single-Line Legend for Panel A ---
 \node[drv,minimum size=3.4mm,double distance=0.7pt] at (0.38, 0.06) {};
 \node[anchor=west,font=\scriptsize,text=pnasslate] at (0.62, 0.06) {Driver $D=\{1,2\}$};
 
 \node[act,minimum size=3.4mm] at (2.98, 0.06) {};
 \node[anchor=west,font=\scriptsize,text=pnasslate] at (3.22, 0.06) {Active node};
 
-\node[rest,minimum size=3.4mm] at (5.00, 0.06) {};
+\node[zero,minimum size=3.4mm] at (5.00, 0.06) {};
 \node[anchor=west,font=\scriptsize,text=pnasslate] at (5.24, 0.06) {At origin ($x_v\equiv 0$)};
 
 \node[lock,minimum size=3.4mm] at (7.48, 0.06) {};
@@ -171,135 +171,135 @@
 
 % ============================================================================
 % PANEL B: Temporal order alone collapses the reachable manifold
-% Unified hyperedge visual language: shaded hulls + merged-tail junction dots
 % ============================================================================
 \node[anchor=west,font=\normalsize\bfseries,text=pnasink] at (-0.35, -0.82) {B};
 \node[anchor=west,font=\small\bfseries,text=pnasink] at (0.15, -0.82) {Temporal order alone collapses the reachable manifold ($D=\{1,2\}$)};
 
 % Subtle vertical divider between Forward (left) and Reversed (right)
-\draw[pnasrule,densely dotted,line width=0.7pt] (8.25, -3.95) -- (8.25, -1.15);
+\draw[pnasrule,densely dotted,line width=0.7pt] (8.25, -4.08) -- (8.25, -1.15);
 
-% --- LEFT HALF: Forward schedule (H^(1), H^(2)) ---
+% --- LEFT HALF: Forward schedule (H_A, H_B) ---
 \node[anchor=west,font=\footnotesize,text=pnasnavy] at (0.20, -1.32) {\textbf{Forward order $(\mathcal{H}_A, \mathcal{H}_B)$}\;\textcolor{pnasslate}{\scriptsize $\cdot$\; $x_3>0$ before switch}};
 
-% Micro-diagram H^(1): two conjunctive hyperedges {1,2}->3 and {1,2,3}->4
-\node[font=\scriptsize\bfseries,text=pnasblue] at (1.18, -1.72) {$\mathcal{H}_A$};
-% Dashed snapshot frame (distinct from Panel A single-hyperedge hulls)
+% Micro-diagram H_A: {1,2} -> 3 (theta_1) and {1,2,3} -> 4 (theta_2)
+\node[font=\scriptsize\bfseries,text=pnasblue] at (1.24, -1.70) {$\mathcal{H}_A$};
 \draw[pnasblue,densely dashed,opacity=0.60,line width=0.65pt,rounded corners=6pt,fill=white]
-  (0.12, -1.90) rectangle (2.36, -3.40);
+  (0.12, -1.88) rectangle (2.38, -3.42);
 
-\node[sm_drv] (fa1) at (0.42, -2.20) {1};
-\node[sm_drv] (fa2) at (0.42, -3.10) {2};
-\node[sm_act] (fa3) at (1.42, -2.20) {3};
-\node[sm_act] (fa4) at (2.06, -3.02) {4};
-% Hyperedge 1: {1,2} -> 3 via junction fa_m1
-\coordinate (fam1) at (0.94, -2.28);
+\node[sm_drv] (fa1) at (0.44, -2.20) {1};
+\node[sm_drv] (fa2) at (0.44, -3.12) {2};
+\node[sm_act] (fa3) at (1.46, -2.20) {3};
+\node[sm_act] (fa4) at (2.08, -3.02) {4};
+% Hyperedge 1: {1,2} -> 3 (theta_1)
+\coordinate (fam1) at (0.96, -2.26);
 \draw[pnasblue,line width=0.8pt] (fa1) to[out=-8,in=165] (fam1);
 \draw[pnasblue,line width=0.8pt] (fa2) to[out=55,in=-135] (fam1);
 \draw[bluearr,line width=0.8pt] (fam1) -- (fa3);
 \fill[pnasblue] (fam1) circle (1.2pt);
-% Hyperedge 2: {1,2,3} -> 4 via junction fa_m2
-\coordinate (fam2) at (1.40, -2.92);
+\node[font=\scriptsize,text=pnasblue] at (0.96, -2.04) {$\theta_1$};
+% Hyperedge 2: {1,2,3} -> 4 (theta_2)
+\coordinate (fam2) at (1.42, -2.94);
 \draw[pnasnavy,line width=0.75pt,opacity=0.85] (fa1) to[out=-38,in=145] (fam2);
 \draw[pnasnavy,line width=0.75pt,opacity=0.85] (fa2) to[out=8,in=-165] (fam2);
 \draw[pnasnavy,line width=0.75pt,opacity=0.85] (fa3) to[out=-85,in=85] (fam2);
 \draw[-{Stealth[length=3.6pt,width=2.8pt]},draw=pnasnavy,line width=0.8pt] (fam2) -- (fa4);
 \fill[pnasnavy] (fam2) circle (1.2pt);
+\node[font=\scriptsize,text=pnasnavy] at (1.44, -3.22) {$\theta_2$};
 
 % Transition arrow
-\draw[-{Stealth[length=4pt,width=3pt]},pnasslate,line width=0.8pt] (2.42, -2.65) -- (2.78, -2.65);
+\draw[-{Stealth[length=4pt,width=3pt]},pnasslate,line width=0.8pt] (2.44, -2.65) -- (2.78, -2.65);
 
-% Micro-diagram H^(2): single conjunctive hyperedge {1,2,3} -> 4
-\node[font=\scriptsize\bfseries,text=pnasblue] at (3.85, -1.72) {$\mathcal{H}_B$};
+% Micro-diagram H_B: {1,2,3} -> 4 (theta_3)
+\node[font=\scriptsize\bfseries,text=pnasblue] at (3.88, -1.70) {$\mathcal{H}_B$};
 \draw[pnasblue,densely dashed,opacity=0.60,line width=0.65pt,rounded corners=6pt,fill=white]
-  (2.82, -1.90) rectangle (4.94, -3.40);
+  (2.82, -1.88) rectangle (4.94, -3.42);
 
-\node[sm_drv] (fb1) at (3.12, -2.20) {1};
-\node[sm_drv] (fb2) at (3.12, -3.10) {2};
+\node[sm_drv] (fb1) at (3.14, -2.20) {1};
+\node[sm_drv] (fb2) at (3.14, -3.12) {2};
 \node[sm_act] (fb3) at (3.98, -2.20) {3};
 \node[sm_act] (fb4) at (4.62, -3.02) {4};
-% Single hyperedge {1,2,3} -> 4 via junction fb_m
 \coordinate (fbm) at (3.96, -2.86);
 \draw[pnasblue,line width=0.8pt] (fb1) to[out=-30,in=148] (fbm);
 \draw[pnasblue,line width=0.8pt] (fb2) to[out=12,in=-160] (fbm);
 \draw[pnasblue,line width=0.8pt] (fb3) to[out=-90,in=88] (fbm);
 \draw[bluearr,line width=0.85pt] (fbm) -- (fb4);
 \fill[pnasblue] (fbm) circle (1.2pt);
-\node[font=\tiny,text=pnasslate] at (3.88, -3.58) {$x_3$ fixed; $x_4$ free};
+\node[font=\scriptsize,text=pnasblue] at (3.98, -3.18) {$\theta_3$};
+\node[font=\scriptsize,text=pnasslate] at (3.88, -3.66) {$x_3$ fixed; $x_4$ free};
 
 % Projection arrow to (x_3, x_4) plane
 \draw[-{Stealth[length=4pt,width=3pt]},pnasnavy,line width=0.85pt] (5.00, -2.65) -- (5.38, -2.65);
 
-% (x_3, x_4) open patch plot with explicit origin 0
+% (x_3, x_4) open patch plot
 \begin{scope}[shift={(5.68, -3.42)}]
   \draw[-{Stealth[length=3.8pt,width=2.8pt]},pnasink,line width=0.7pt] (0,0) -- (2.05,0) node[right,font=\scriptsize] {$x_3$};
   \draw[-{Stealth[length=3.8pt,width=2.8pt]},pnasink,line width=0.7pt] (0,0) -- (0,1.55) node[above,font=\scriptsize] {$x_4$};
-  \node[font=\tiny,text=pnasslate] at (-0.11, -0.10) {$0$};
+  \node[font=\scriptsize,text=pnasslate] at (-0.13, -0.11) {$0$};
   \fill[pnasbluebg,rounded corners=5pt] (0.38, 0.30) rectangle (1.68, 1.24);
   \draw[pnasnavy,line width=0.95pt,rounded corners=5pt] (0.38, 0.30) rectangle (1.68, 1.24);
   \node[font=\scriptsize\bfseries,text=pnasnavy] at (1.03, 0.77) {2D open};
-  \node[anchor=north,font=\scriptsize\bfseries,text=pnasnavy] at (1.03, -0.17) {Full dim.\ 4 $\cdot$ $m^\star = 2$};
+  \node[anchor=north,font=\scriptsize\bfseries,text=pnasnavy] at (1.03, -0.18) {Full dim.\ 4 $\cdot$ $m^\star = 2$};
 \end{scope}
 
-% --- RIGHT HALF: Reversed schedule (H^(2), H^(1)) ---
+% --- RIGHT HALF: Reversed schedule (H_B, H_A) ---
 \node[anchor=west,font=\footnotesize,text=pnasred] at (8.60, -1.32) {\textbf{Reversed order $(\mathcal{H}_B, \mathcal{H}_A)$}\;\textcolor{pnasslate}{\scriptsize $\cdot$\; zero flux in $\mathcal{H}_B$}};
 
-% Micro-diagram H^(2) (silent hyperedge {1,2,3} -> 4; driven nodes 1,2 still evolve)
-\node[font=\scriptsize\bfseries,text=pnasmuted] at (9.62, -1.72) {$\mathcal{H}_B$};
+% Micro-diagram H_B (silent hyperedge {1,2,3} -> 4, theta_3)
+\node[font=\scriptsize\bfseries,text=pnasmuted] at (9.64, -1.70) {$\mathcal{H}_B$};
 \draw[pnasmuted,densely dashed,opacity=0.75,line width=0.65pt,rounded corners=6pt,fill=pnasrule!12!white]
-  (8.54, -1.90) rectangle (10.74, -3.40);
+  (8.54, -1.88) rectangle (10.74, -3.42);
 
-\node[sm_drv]  (rb1) at (8.84, -2.20) {1};
-\node[sm_drv]  (rb2) at (8.84, -3.10) {2};
-\node[sm_rest] (rb3) at (9.78, -2.20) {3};
-\node[sm_rest] (rb4) at (10.42, -3.02) {4};
-% Silent merged hyperedge {1,2,3} -> 4
+\node[sm_drv]  (rb1) at (8.86, -2.20) {1};
+\node[sm_drv]  (rb2) at (8.86, -3.12) {2};
+\node[sm_zero] (rb3) at (9.78, -2.20) {3};
+\node[sm_zero] (rb4) at (10.42, -3.02) {4};
 \coordinate (rbm) at (9.76, -2.86);
 \draw[pnasmuted,line width=0.75pt] (rb1) to[out=-30,in=148] (rbm);
 \draw[pnasmuted,line width=0.75pt] (rb2) to[out=12,in=-160] (rbm);
 \draw[pnasmuted,line width=0.75pt] (rb3) to[out=-90,in=88] (rbm);
 \draw[-{Stealth[length=3.4pt,width=2.6pt]},pnasmuted,line width=0.75pt] (rbm) -- (rb4);
 \fill[pnasmuted] (rbm) circle (1.15pt);
-\node[font=\tiny,text=pnasred] at (9.66, -3.58) {$(x_1,x_2)$ move; $x_3{\equiv}0$ (zero flux)};
+\node[font=\scriptsize,text=pnasmuted] at (9.78, -3.18) {$\theta_3$};
+\node[font=\scriptsize,text=pnasred] at (9.64, -3.66) {$x_3{\equiv}0$ (zero flux)};
 
 % Transition arrow
 \draw[-{Stealth[length=4pt,width=3pt]},pnasslate,line width=0.8pt] (10.80, -2.65) -- (11.16, -2.65);
 
-% Micro-diagram H^(1) (coupled hyperedges {1,2}->3 and {1,2,3}->4)
-\node[font=\scriptsize\bfseries,text=pnasred] at (12.25, -1.72) {$\mathcal{H}_A$};
+% Micro-diagram H_A (coupled hyperedges theta_1, theta_2)
+\node[font=\scriptsize\bfseries,text=pnasred] at (12.28, -1.70) {$\mathcal{H}_A$};
 \draw[pnasred,densely dashed,opacity=0.65,line width=0.65pt,rounded corners=6pt,fill=white]
-  (11.22, -1.90) rectangle (13.34, -3.40);
+  (11.22, -1.88) rectangle (13.36, -3.42);
 
-\node[sm_drv]  (ra1) at (11.52, -2.20) {1};
-\node[sm_drv]  (ra2) at (11.52, -3.10) {2};
-\node[sm_lock] (ra3) at (12.38, -2.20) {3};
-\node[sm_lock] (ra4) at (13.02, -3.02) {4};
-% Hyperedge 1: {1,2} -> 3 via junction ra_m1
-\coordinate (ram1) at (11.96, -2.28);
+\node[sm_drv]  (ra1) at (11.54, -2.20) {1};
+\node[sm_drv]  (ra2) at (11.54, -3.12) {2};
+\node[sm_lock] (ra3) at (12.40, -2.20) {3};
+\node[sm_lock] (ra4) at (13.04, -3.02) {4};
+\coordinate (ram1) at (11.98, -2.26);
 \draw[pnasred,line width=0.8pt] (ra1) to[out=-8,in=165] (ram1);
 \draw[pnasred,line width=0.8pt] (ra2) to[out=55,in=-135] (ram1);
 \draw[redarr,line width=0.8pt] (ram1) -- (ra3);
 \fill[pnasred] (ram1) circle (1.2pt);
-% Hyperedge 2: {1,2,3} -> 4 via junction ra_m2
-\coordinate (ram2) at (12.36, -2.92);
+\node[font=\scriptsize,text=pnasred] at (11.98, -2.04) {$\theta_1$};
+\coordinate (ram2) at (12.38, -2.94);
 \draw[pnasred!80!black,line width=0.75pt,opacity=0.85] (ra1) to[out=-38,in=145] (ram2);
 \draw[pnasred!80!black,line width=0.75pt,opacity=0.85] (ra2) to[out=8,in=-165] (ram2);
 \draw[pnasred!80!black,line width=0.75pt,opacity=0.85] (ra3) to[out=-85,in=85] (ram2);
 \draw[-{Stealth[length=3.6pt,width=2.8pt]},draw=pnasred!80!black,line width=0.8pt] (ram2) -- (ra4);
 \fill[pnasred!80!black] (ram2) circle (1.2pt);
-\node[font=\tiny,text=pnasslate] at (12.28, -3.58) {coupled drift};
+\node[font=\scriptsize,text=pnasred!80!black] at (12.40, -3.22) {$\theta_2$};
+\node[font=\scriptsize,text=pnasslate] at (12.28, -3.66) {coupled drift};
 
 % Projection arrow to (x_3, x_4) plane
-\draw[-{Stealth[length=4pt,width=3pt]},pnasred,line width=0.85pt] (13.40, -2.65) -- (13.78, -2.65);
+\draw[-{Stealth[length=4pt,width=3pt]},pnasred,line width=0.85pt] (13.42, -2.65) -- (13.78, -2.65);
 
-% (x_3, x_4) 1D symmetric parabola plot (x_3 \in R, x_4 >= 0) with explicit origin 0
+% (x_3, x_4) 1D symmetric parabola plot
 \begin{scope}[shift={(15.10, -3.42)}]
   \draw[-{Stealth[length=3.8pt,width=2.8pt]},pnasink,line width=0.7pt] (-1.08,0) -- (1.18,0) node[right,font=\scriptsize] {$x_3$};
   \draw[-{Stealth[length=3.8pt,width=2.8pt]},pnasink,line width=0.7pt] (0,0) -- (0,1.55) node[above,font=\scriptsize] {$x_4$};
-  \node[font=\tiny,text=pnasslate] at (-0.12, -0.11) {$0$};
+  \node[font=\scriptsize,text=pnasslate] at (-0.14, -0.12) {$0$};
   \draw[pnasred,line width=1.4pt,domain=-0.96:0.96,smooth,samples=60] plot (\x, {1.32*\x*\x});
   \node[font=\scriptsize,text=pnasred,fill=white,inner sep=1pt] at (0.72, 1.28) {$x_4 = \frac{\theta_2}{2\theta_1}x_3^2$};
-  \node[anchor=north,font=\scriptsize\bfseries,text=pnasred] at (0.05, -0.17) {Dim.\ 3 only $\cdot$ $m^\star = 3$};
+  \node[anchor=north,font=\scriptsize\bfseries,text=pnasred] at (0.05, -0.18) {Dim.\ 3 only $\cdot$ $m^\star = 3$};
 \end{scope}
 
 \end{tikzpicture}}
